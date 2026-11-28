@@ -872,8 +872,13 @@ class CameraApp:
         if not self.plugged and self.battery_level is not None and self.battery_level <= levels.shutdown:
             self.request_shutdown("low_battery")
             return
-        if self.module_present:
-            await self._wake_show()
+        if not self.module_present:
+            # Nothing to show: turn off now, not at the wake timeout. The shutdown still arms the
+            # next wake, so the slideshow carries on once a print is back on.
+            self.log("wake: no print on")
+            self.request_shutdown("slideshow")
+            return
+        await self._wake_show()
 
     def _wake_photo(self) -> str | None:
         if self.state.undeveloped and self.store.get(self.state.undeveloped):

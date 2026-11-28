@@ -373,6 +373,38 @@ def test_timed_wake_shows_next_photo_and_rearms(paths, health_url):
     run(main())
 
 
+def test_timed_wake_with_no_print_turns_off_at_once_and_rearms(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start()
+        await h.shoot()
+        await h.idle_display()
+        await h.remove_module()
+        await h.cmd("power.button")
+        await asyncio.wait_for(h.task, 10)
+        await h.stop()
+        # The alarm fires with the print off.
+        st = state.load_state(paths.state)
+        st.next_wake_utc = time.time() - 4
+        state.save_state(paths.state, st)
+        h2 = Harness(paths, health_url)
+        await h2.start(module=False, wait_ready=False)
+        try:
+            # The fake clock never moves, so the 120 s wake timeout can't be what turns it off.
+            await asyncio.wait_for(h2.task, 10)
+            assert "wake: no print on" in h2.logs
+            st = state.load_state(paths.state)
+            assert st.last_shutdown["reason"] == "slideshow"
+            assert ("poweroff",) in h2.sys.calls
+            assert h2.server.values["rtc_alarm_enabled"] == "true" and st.next_wake_utc  # the next wake
+            assert h2.epd.shown == []
+            assert h2.cam.history == []
+        finally:
+            await h2.stop()
+
+    run(main())
+
+
 def test_each_photo_keeps_its_print_and_old_ones_are_remade(paths, health_url):
     async def main():
         h = Harness(paths, health_url)
