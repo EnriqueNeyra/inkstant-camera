@@ -326,6 +326,7 @@ Every product decision, with the date it was made. The user decides product beha
 | 2026-10-17 | Case | Each print has its own printed enclosure, separate from the camera body, so it pops out like a piece of film, with pockets for optional magnets so a kept print can go on a fridge. Every part is 3D-printed, in as few parts as possible, without excessive supports. It holds together with no extra hardware: no screws, glue or inserts beyond the screws that come with the PiSugar. No light pipe or second material: the ACT LED shines out through a small opening in the case. The display isn't shaded or recessed against sunlight; that small risk is accepted. Real 3D models are used where they exist | HARDWARE.md |
 | 2026-11-09 | Display | The display is upside down by default (`display_rotation = 180`): the Inkstant case holds it that way, so setup's "Is the display module mounted upside down?" now defaults to Yes, and a missing or bad setting falls back to 180. Cameras set up earlier keep the 0 written in their device.toml until it is changed by hand or with `--reconfigure` | 15.5 |
 | 2026-11-09 | Print | Palette version 5: Pimoroni's green (58,91,70) replaces the green measured from a phone photo (85,112,103). The measured one was so grey that the dither used it as grey, and white walls printed green. Every screen image and print is rebuilt at the next start | 7.7 |
+| 2026-11-27 | Slideshow | A slideshow wake with no module on turns off at once instead of waiting out the 120 s wake timeout, and still arms the next wake, so the slideshow carries on once a module is back on. A camera put away with its print off was spending two minutes on every hourly wake | 8.11 |
 
 ### 2.2 Rejected
 
@@ -1369,7 +1370,7 @@ Decided 2026-10-15 (§1.5). 📐
    - The undeveloped one first (§1.4).
    - Otherwise, the next from the slideshow order (§5.5).
    - No photo → skip to step 5.
-4. With a module in: `SHOW(id, slideshow)`, or `DEVELOP` for the undeveloped photo. With no module: skip, unless one is inserted before the wake timeout.
+4. With a module in: `SHOW(id, slideshow)`, or `DEVELOP` for the undeveloped photo. With no module: shut down at once (reason `slideshow`) rather than at the wake timeout. The shutdown arms the next wake (§8.13) and leaves the screen alone (decided 2026-11-27). 📐
 5. As soon as the image is shown, save state and arm the next wake (§8.12) while the panel finishes powering down (the 2.4 s tail, §6.3). Then shut down (reason `slideshow`). This saves 1 to 2 s per wake. 📐
 
 **Switching to normal** (a BTN tap, double tap or hold, or PWR during `WAKE`):
@@ -2424,6 +2425,7 @@ Each measure is specified in the section listed; the savings are estimates until
 | Turn off after 10 idle minutes (setting) | All on-time after that | A full start (§1.5) for the next shot | Decided | 8.7 |
 | **Battery saver**, by hand or by itself at 20% | Shorter sleep and turn-off times, the lowest frame rate, sharing stops sooner | About 0.5 s slower refocusing (none while the normal rate is also 5 fps); more first shots wait for a wake | Decided 2026-10-15 | 8.9 |
 | Slideshow wakes skip the camera, Wi-Fi and heavy imports, with a 120 s cap | Seconds and current per wake | Nothing | 📐 | 8.11 |
+| A slideshow wake with no module on turns off at once, not at the 120 s cap | About 120 s of on-time per wake while the camera is put away with its print off | A print slid on during that wake waits for the next one | Decided 2026-11-27 | 8.11 |
 | Fast start: no missed-timer catch-up, unneeded services off, `quiet`, fewer firmware probes | Seconds per start and wake | Nothing | 📐 🧪 M8 | 13 |
 | HDMI off (`nohdmi`) | ~14 mA (KittenLabs, Zero 2 W) to ~25 mA | Nothing (no screen attached) | ✅ | 13.1 |
 | The red power LED, the camera LED, Bluetooth and audio off (the green ACT LED is the status light) | ~2 to 5 mA per LED; a few mA more | Nothing | ✅ / 📐 | 13.1 |
