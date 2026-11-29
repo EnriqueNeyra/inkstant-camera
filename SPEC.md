@@ -57,7 +57,7 @@ What the camera does and the rules it follows, from the user's side. Sections 4 
 
 ### 1.2 Controls
 
-No wiring (decided 2026-10-17): the battery board's two side buttons are the only controls, and the Pi's own green activity LED, seen through a small opening in the case, is the only light. **BTN is the shutter** and also turns sharing on and off; PWR turns the camera on and off. Until 2026-10-17 the shutter was a wired button with an LED ring, and BTN only shared. The parts and how they fit: README.md (What you need, How it fits together).
+No wiring (decided 2026-10-17): the battery board's two side buttons are the only controls, and the Pi's own green activity LED, seen through a small opening in the case, is the only light. **BTN is the shutter** and also turns sharing on and off; PWR turns the camera on and off. Until 2026-10-17 the shutter was a wired button with an LED ring, and BTN only shared. The parts and how they fit: README.md (What you need, Build it).
 
 | Control | Press | What happens |
 |---|---|---|
@@ -143,7 +143,7 @@ Each module (the "print" in the README and on the camera's screens) is a complet
 - **Refresh at least once every 24 h**, or the image can burn in. The slideshow covers this for the module in the camera. Whenever the camera won't wake itself again, it turns the screen white as it powers off instead (decided 2026-10-15, replacing a daily redraw). That happens when the slideshow is off, the clock isn't set, there are no photos, or the battery is too low. Waveshare advises storing panels white.
 - **Kept modules break these rules** (accepted, decided 2026-10-14). A module on the fridge is never refreshed, and Waveshare warns a long-held image "may burn out and be difficult to repair". Its FAQ says to store panels white, for at most 6 months.
 - After each refresh, put the panel to sleep or power it off; leaving it powered can damage it permanently. Our driver does both.
-- Rated for about 1,000,000 refreshes. Use between 0 and 50 °C by the spec table, or 0 and 40 °C by the FAQ; cold can cause a colour cast. Long direct sunlight or UV can damage the panel for good. ✅ [Waveshare wiki](https://www.waveshare.com/wiki/3.6inch_e-Paper_HAT%2B_%28E%29_Manual) The README passes all of this on to users.
+- Rated for about 1,000,000 refreshes. Use between 0 and 50 °C by the spec table, or 0 and 40 °C by the FAQ; cold can cause a colour cast. Long direct sunlight or UV can damage the panel for good. ✅ [Waveshare wiki](https://www.waveshare.com/wiki/3.6inch_e-Paper_HAT%2B_%28E%29_Manual) The README passes the care advice on to users.
 
 ### 1.5 Power, sleep and battery saver
 
