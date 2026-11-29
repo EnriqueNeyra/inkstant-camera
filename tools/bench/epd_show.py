@@ -81,7 +81,7 @@ def main() -> int:
         frame = epdfile.solid(epdfile.WHITE_CODE)
     else:
         frame = chart_frame()
-    frame = epdfile.oriented(frame, c.device().display_rotation)
+    frame = epdfile.oriented(frame, c.display_rotation())
 
     # Time each BUSY wait (reset, init, power on, refresh, power off) without changing the driver.
     waits: list[float] = []

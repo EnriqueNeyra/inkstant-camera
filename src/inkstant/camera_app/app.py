@@ -176,7 +176,8 @@ class CameraApp:
         self._last_plug_poll = -1e9
         self._last_storage = -1e9
         self._rebuild_task: asyncio.Task | None = None
-        self.display_worker = DisplayWorker(hw.epd, self._post_display, rotation=self.device.display_rotation, log=log)
+        self.display_worker = DisplayWorker(hw.epd, self._post_display, rotation=settings.display_rotation(self.settings),
+                                            log=log)
         self.loop: asyncio.AbstractEventLoop | None = None
         self.external_stop = False
         self._watchdog_off = False
@@ -350,7 +351,7 @@ class CameraApp:
         self.camera_state = "starting"
         self.update_led()
         try:
-            mode = await self.capture.open()
+            mode = await self.capture.open(settings.camera_rotate180(self.settings))
             self.camera_state = "fallback" if mode == "fallback" else "ready"
             await self.capture.set_fps(self.running_fps())
             self.errors.clear("camera")
@@ -1469,9 +1470,43 @@ class CameraApp:
         if new["dev_mode"] != old["dev_mode"]:
             await self._apply_dev_mode(new["dev_mode"])
             applied.append("dev_mode")
+        if new["flip_display"] != old["flip_display"]:
+            self._apply_display_flip()
+            applied.append("flip_display")
+        if new["flip_camera"] != old["flip_camera"]:
+            self.spawn(self._apply_camera_flip())
+            applied.append("flip_camera")
         await self.apply_saver()
         self.update_led()
         return {"settings": settings.public(new), "applied": applied}
+
+    def _apply_display_flip(self) -> None:
+        """Turn every later screen update, and redraw what the print shows now so the change shows."""
+        rotation = settings.display_rotation(self.settings)
+        self.log(f"display: rotation {rotation}{' (flipped)' if self.settings['flip_display'] else ''}")
+        self.display_worker.rotation = rotation
+        if self.lifecycle != ACTIVE or not self.module_present:
+            return
+        if self.share == "on":
+            self.spawn(self._queue_share_screen())
+        elif (self.state.display_content == "photo" and self.state.current
+              and self.store.get(self.state.current)):
+            self.queue_job(Job(SHOW, self.state.current, why="flip"))
+
+    async def _apply_camera_flip(self) -> None:
+        """Restart a running camera so the next photo takes the flip. A stopped camera takes it
+        when it next starts; a starting one, or a photo being taken, finishes first."""
+        self.log(f"camera: {'flipped' if self.settings['flip_camera'] else 'as built'}")
+        deadline = self.clock() + 30
+        while (self._camera_opening or self.capture_busy or self.camera_state == "waking") \
+                and self.clock() < deadline:
+            await asyncio.sleep(0.05)
+        if self.lifecycle != ACTIVE or self.camera_state not in ("ready", "fallback", "asleep"):
+            return
+        with contextlib.suppress(Exception):
+            await self.capture.close()
+        self.camera_state = "off"
+        await self.start_camera()
 
     async def cmd_time_set(self, epoch_ms: int = 0, tz: str | None = None) -> None:
         if not isinstance(epoch_ms, (int, float)) or epoch_ms < version.BUILD_EPOCH * 1000:

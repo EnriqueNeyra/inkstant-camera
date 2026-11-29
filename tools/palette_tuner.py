@@ -139,7 +139,7 @@ def show(frame: bytes) -> None:
     pins = gpio.Pins()
     driver = epd_mod.EpdDriver(pins, log=print)
     try:
-        driver.show(epdfile.oriented(frame, c.device().display_rotation))
+        driver.show(epdfile.oriented(frame, c.display_rotation()))
         print("Shown.")
     finally:
         driver.close()

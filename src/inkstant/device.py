@@ -1,4 +1,8 @@
-"""Per-build hardware settings, /etc/inkstant/device.toml."""
+"""Per-build hardware settings, /etc/inkstant/device.toml.
+
+Camera and print orientation aren't here: the Inkstant case fixes them, and Settings can flip
+either (settings.py). Files written by earlier installs still carry camera_hflip, camera_vflip
+and display_rotation; they're ignored, like any key this module doesn't read."""
 
 from __future__ import annotations
 
@@ -13,9 +17,6 @@ class Device:
     model: str = "unknown"
     family: str = "pi3"  # pi3 (the 3A+, 3B, 3B+ and Zero 2 W: the Pi 3 chip), pi4 or pi5
     wifi_5ghz: bool = True
-    camera_hflip: bool = False
-    camera_vflip: bool = False
-    display_rotation: int = 180  # 0 or 180; the Inkstant case holds the display upside down
     camera_port: str = "cam1"
     camera_fps: int | None = None
     errors: tuple[str, ...] = field(default=(), compare=False)
@@ -65,9 +66,6 @@ def load(path: Path) -> Device:
         model=get("model", str, "unknown"),
         family=get("family", str, "pi3", lambda v: v in ("pi3", "pi4", "pi5")),
         wifi_5ghz=get("wifi_5ghz", bool, True),
-        camera_hflip=get("camera_hflip", bool, False),
-        camera_vflip=get("camera_vflip", bool, False),
-        display_rotation=get("display_rotation", int, 180, lambda v: v in (0, 180)),
         camera_port=get("camera_port", str, "cam1", lambda v: v in ("cam0", "cam1")),
         camera_fps=fps,
         errors=tuple(errors),
@@ -82,9 +80,6 @@ def dumps(d: Device) -> str:
         f"model = {json.dumps(d.model)}",
         f"family = {json.dumps(d.family)}",
         f"wifi_5ghz = {str(d.wifi_5ghz).lower()}",
-        f"camera_hflip = {str(d.camera_hflip).lower()}",
-        f"camera_vflip = {str(d.camera_vflip).lower()}",
-        f"display_rotation = {d.display_rotation}",
         f"camera_port = {json.dumps(d.camera_port)}",
     ]
     if d.camera_fps is not None:

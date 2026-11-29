@@ -132,31 +132,12 @@ Type `yes` the first time it asks, then your password. Nothing shows while you t
 ### 3. Run the setup command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EnriqueNeyra/inkstant-camera/main/setup.sh | sudo bash -s -- --dev
+curl -fsSL https://raw.githubusercontent.com/EnriqueNeyra/inkstant-camera/main/setup.sh | sudo bash
 ```
 
-It asks a few questions (press Enter to accept each suggestion), then installs everything in about 15 to 25 minutes. At the end, **write down the camera's Wi-Fi name and password**: you'll need them to see your photos away from home. It restarts when you press Enter.
+It installs everything in about 15 to 25 minutes, then restarts the camera.
 
 If anything goes wrong, it stops and says what to fix. Running the same command again is always safe.
-
-<details>
-<summary><b>The questions, and what <code>--dev</code> does</b></summary>
-
-<br>
-
-| Question | What to answer |
-|---|---|
-| Camera Wi-Fi name | The network the camera makes when you're away from home. Enter keeps `Inkstant-XXXX` |
-| Camera Wi-Fi password | Enter keeps the random one it suggests |
-| Use "(your Wi-Fi)" for sharing at home? | Yes |
-| Wi-Fi country | Only asked if it isn't set: two letters, like `US` or `GB` |
-| Is the camera mounted upside down? | No, unless your case holds it that way |
-| Is the display module mounted upside down? | Yes, in the Inkstant case. Answer No only if your own case holds it the other way |
-| Developer mode? | Only asked without `--dev` |
-
-`--dev` turns on **developer mode**: the camera stays on your home Wi-Fi, so you can SSH back in if something needs fixing. It's a good idea for a first build. It uses a little more battery, and you can turn it off later in the gallery (Settings → Advanced). To install without it, end the command with `| sudo bash` instead.
-
-</details>
 
 ### 4. Take your first photo
 
@@ -164,19 +145,6 @@ If anything goes wrong, it stops and says what to fix. Running the same command 
 2. **Tap BTN.** The light winks, then the photo develops on the print.
 3. **Hold BTN** to share, and scan the QR code on the print with your phone.
 4. In the gallery, open **Settings → Advanced → Setup check**. Every row should have a tick; if one doesn't, it says how to fix it.
-
-<details>
-<summary><b>Checklist before you close the case</b></summary>
-
-<br>
-
-- [ ] The green light is easy to see through its opening, indoors and in daylight.
-- [ ] A print goes on straight every time, stays on when you shake the camera gently, and pulls off without bending pins.
-- [ ] With the print off, **Show on camera** in the gallery says there's no display module. Put the print back on and it works.
-- [ ] PWR and BTN press reliably through the case.
-- [ ] The PiSugar doesn't get too hot in the case while charging.
-
-</details>
 
 ---
 
@@ -294,7 +262,9 @@ In the gallery, tap the sliders icon at the top right.
 | Camera Wi-Fi | Set during setup | The camera's own network name and password. **Show** reveals the password |
 | Date & time | From the battery's clock | **Use this phone's time** sets the clock and time zone from your phone |
 | Software | | Your version, and **Check for updates** while sharing at home. An update takes 5 to 10 minutes and needs the charger in or the battery above 30% |
-| Advanced → Developer mode | Off, unless you chose it in setup | Keeps the camera on your home Wi-Fi so SSH works, leaves the Pi's USB ports and Ethernet on, and stops it turning off while charging |
+| Advanced → Flip camera | Off | Turns new photos upside down, for a camera that isn't built like the Inkstant case |
+| Advanced → Flip display | Off | Turns the picture on the print upside down, straight away |
+| Advanced → Developer mode | Off | Keeps the camera on your home Wi-Fi so SSH works, leaves the Pi's USB ports and Ethernet on, and stops it turning off while charging |
 | Advanced → Setup check | | Checks every part of the camera, with a hint for anything that fails |
 | Advanced → Logs | | Downloads the camera's logs, for reporting a problem |
 
@@ -349,7 +319,7 @@ These work once the software is installed, in developer mode or while sharing at
 Some of these end your SSH session. `share off` does, unless developer mode is on. In developer mode, when not already sharing, `share on --hotspot` moves the Wi-Fi to the camera's own network, and `dev off` turns the Wi-Fi off.
 
 - **Repair:** run the setup command again. It keeps your photos and settings.
-- **Change your setup answers:** `sudo /opt/inkstant/current/install/install.sh --reconfigure`
+- **Change a setup option later:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` with the options below
 - **Uninstall** (keeps your photos; add `--purge` to delete them): `sudo /opt/inkstant/current/install/uninstall.sh`
 - **The installer's log:** `/var/log/inkstant-install.log`
 
@@ -360,20 +330,18 @@ Some of these end your SSH session. `share off` does, unless developer mode is o
 
 <br>
 
-Options go at the end of the setup command, after `bash -s --`, for example `... | sudo bash -s -- --dev --yes`.
+Setup asks nothing: each choice below has a default, and the gallery's Settings can change all of them except the Pi 5's camera port. To set one at install, add it after `bash -s --`, for example `... | sudo bash -s -- --dev`.
 
 | Option | What it does |
 |---|---|
 | `--dev` | Developer mode: home Wi-Fi and SSH stay on |
-| `--yes` | Accept every default, and restart at the end without asking |
 | `--no-reboot` | Finish without restarting |
 | `--check` | Run the checks and change nothing |
 | `--ref <branch or tag>` | Install that branch or tag instead of the latest release |
-| `--hotspot-ssid NAME`, `--hotspot-password PW` | The camera's Wi-Fi name and password |
-| `--home-ssid NAME`, `--home-password PW`, `--no-home` | The home network for sharing |
-| `--country CC` | The Wi-Fi country |
-| `--camera-rotate 0\|180`, `--display-rotation 0\|180` | Mounted upside down |
-| `--camera-port cam0\|cam1` | Pi 5 only: which camera connector |
+| `--hotspot-ssid NAME`, `--hotspot-password PW` | The camera's Wi-Fi name and password (default `Inkstant-XXXX` and a random password) |
+| `--home-ssid NAME`, `--home-password PW`, `--no-home` | The home network for sharing (default: the Wi-Fi set up in Imager) |
+| `--country CC` | The Wi-Fi country, if Imager didn't set it (default `US`) |
+| `--camera-port cam0\|cam1` | Pi 5 only: which camera connector (default `cam1`) |
 | `--force-model` | Try anyway on a board that isn't supported |
 
 From a copy of this repository on the Pi, `sudo ./setup.sh` installs that copy.

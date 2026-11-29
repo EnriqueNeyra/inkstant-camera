@@ -25,6 +25,9 @@ DEFAULTS: dict[str, Any] = {
     "charge_limit": False,
     "hotspot": {"ssid": "Inkstant", "password": "inkstant-camera"},
     "dev_mode": False,
+    # Off is the Inkstant case as built: camera and print both mounted upside down (SPEC §6.4, §6.3).
+    "flip_camera": False,
+    "flip_display": False,
 }
 
 # What the gallery offers; the server accepts any value in range.
@@ -129,6 +132,8 @@ def validate(s: dict[str, Any]) -> dict[str, Any]:
     out["hotspot"]["ssid"] = validate_ssid(hs.get("ssid", DEFAULTS["hotspot"]["ssid"]))
     out["hotspot"]["password"] = validate_wpa_password(hs.get("password", DEFAULTS["hotspot"]["password"]))
     out["dev_mode"] = _bool("dev_mode", s.get("dev_mode", False))
+    out["flip_camera"] = _bool("flip_camera", s.get("flip_camera", False))
+    out["flip_display"] = _bool("flip_display", s.get("flip_display", False))
     out["version"] = SCHEMA_VERSION
     return out
 
@@ -180,6 +185,18 @@ def load(path: Path, log=None) -> dict[str, Any]:
 
 def save(path: Path, settings: dict[str, Any], tmp_dir: Path | None = None) -> None:
     atomic.write_json(path, validate(settings), mode=0o600, tmp_dir=tmp_dir)
+
+
+def camera_rotate180(settings: dict[str, Any]) -> bool:
+    """Whether the camera turns its frames 180°. The Inkstant case holds it upside down, so it
+    does unless the camera is flipped in Settings."""
+    return not settings["flip_camera"]
+
+
+def display_rotation(settings: dict[str, Any]) -> int:
+    """The print's rotation from the panel's native orientation. The Inkstant case holds it
+    upside down, so 180 unless the display is flipped in Settings."""
+    return 0 if settings["flip_display"] else 180
 
 
 def public(settings: dict[str, Any]) -> dict[str, Any]:
