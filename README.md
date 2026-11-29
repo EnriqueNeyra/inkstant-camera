@@ -13,6 +13,8 @@
 
 ### A Raspberry Pi instant camera. Each photo develops on a small colour e-paper print that pops off for you to keep, and is saved at full size for your phone. No app, account or internet needed.
 
+> **Building one?** The 3D-printable case and a step-by-step PDF guide to the whole build are in the **[Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack)**. The software, and everything on this page, is free.
+
 **[How it works](#how-it-works) · [What you need](#what-you-need) · [Build it](#build-it) · [Install the software](#install-the-software) · [Using Inkstant](#using-inkstant) · [Troubleshooting](#troubleshooting) · [For developers](#for-developers)**
 
 ---
@@ -40,7 +42,7 @@ No soldering and no wiring: the boards plug into each other, and the camera conn
 | **Battery** | [PiSugar 3 Plus](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series) | 5000 mAh. Its two buttons are the shutter and power |
 | **Prints** | [Waveshare 3.6" e-Paper HAT+ (E)](https://www.amazon.com/dp/B0G656R3M9) | One per print. Get the **HAT+ (E)**, not the bare screen |
 | **microSD card** | 32 GB or larger, A1-rated | |
-| **Case** | 3D-printed | Files coming soon |
+| **Case** | 3D-printed, from the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack) | STL and STEP files, with a PDF guide to printing and assembling it |
 | **Magnets** (optional) | Small disc magnets | To put a print on the fridge |
 
 You'll also need a small screwdriver, a USB-C charger, and a computer on the same Wi-Fi.
@@ -57,9 +59,9 @@ The **3B+** is the main board and the easiest to buy. The 3A+, 4B and Zero 2 W r
 | Board | Camera cable | Good to know |
 |---|---|---|
 | **Pi 3B+** | 15-to-15 pin | Recommended |
-| **Pi 3A+** | 15-to-15 pin | Smallest and lightest on the battery, but often sold out. Not tried yet |
+| **Pi 3A+** | 15-to-15 pin | Smallest and lightest on the battery, but often sold out |
 | **Pi 4B** | 15-to-15 pin | Focuses fastest, and uses the most battery |
-| **Pi Zero 2 W** | 15-to-22 pin | Buy it **with headers**. 2.4 GHz Wi-Fi only, and its light doesn't show through the case. Not tried yet |
+| **Pi Zero 2 W** | 15-to-22 pin | Buy it **with headers**. 2.4 GHz Wi-Fi only, and its light doesn't show through the case |
 
 The Pi 3B and Pi 5 also run the software. [HARDWARE.md](HARDWARE.md#other-boards) has the measurements for every board.
 
@@ -68,6 +70,8 @@ The Pi 3B and Pi 5 also run the software. [HARDWARE.md](HARDWARE.md#other-boards
 ---
 
 ## Build it
+
+This page covers the electronics and the software. For printing and assembling the case, with photos of every step, see the guide in the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack).
 
 Work with everything switched off, and touch something metal before handling the camera board: static can damage it.
 
@@ -94,7 +98,7 @@ Line the print's socket up over the Pi's header, with no pin left over at either
 
 ### 5. Close the case
 
-The case files are coming soon. To design your own, [HARDWARE.md](HARDWARE.md#what-the-case-has-to-do) has what a case needs.
+Print and assemble the case from the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack), following its PDF guide. To design your own instead, [HARDWARE.md](HARDWARE.md#what-the-case-has-to-do) has what a case needs.
 
 ---
 
@@ -387,7 +391,7 @@ Bump `VERSION`, then push a tag `v<VERSION>` (for example `v1.0.1`). CI runs the
 
 ### Project status
 
-The software is complete and tested against simulated hardware. On a real Pi 4 it has taken photos, developed them on a print, and run the light, the gallery, sharing at home and away, and the slideshow. A Pi 3B+ has run setup and had its autofocus tuned. Not tried yet: the 3A+ and Zero 2 W, battery life, the PWR button, charging, swapping prints while the camera is on, and the light through the case. The case files are coming soon.
+The software is complete, tested against simulated hardware, and supported on the Pi 3B+, 3A+, 4B and Zero 2 W. Still to try: battery life, the PWR button, charging, swapping prints while the camera is on, and the light through the case. The case files are in the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack).
 
 ---
 
@@ -398,3 +402,5 @@ The software is complete and tested against simulated hardware. On a real Pi 4 i
 - Inspired by other e-paper cameras: Strange Inventions' [*I Invented Digital Film*](https://www.youtube.com/watch?v=9giyTIqTx1w), Cameron Dowd's [ESP32 e-paper Polaroid](https://liliputing.com/this-diy-e-paper-instant-camera-is-like-a-digital-polaroid-for-ephemeral-photos/), and befinitiv's [*Digital Film Cartridge for Analog Cameras*](https://www.youtube.com/watch?v=5DdQN0NVVT0).
 
 Inkstant is free to build, use, change and share for **noncommercial** purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE): for yourself, as a gift, or with a school or club. Selling cameras, kits or the software needs permission; ask in a GitHub issue. Because it limits commercial use, it's "source-available" rather than open source.
+
+The case files in the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack) are sold separately and aren't part of this repository. They're for personal, noncommercial use: please don't re-upload or share them.
