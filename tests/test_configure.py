@@ -95,8 +95,8 @@ def cfg(root: Path, *args: str) -> subprocess.CompletedProcess:
 @pytest.fixture
 def installed(tmp_path):
     r = fake_root(tmp_path)
-    q = cfg(r, "questions", "--yes", "--hotspot-ssid", "Inkstant-TEST", "--hotspot-password", "secretpass1",
-            "--no-home", "--camera-rotate", "180")
+    q = cfg(r, "questions", "--hotspot-ssid", "Inkstant-TEST", "--hotspot-password", "secretpass1",
+            "--no-home")
     assert q.returncode == 0, q.stdout + q.stderr
     a = cfg(r, "apply", "--release", str(REPO))
     assert a.returncode == 0, a.stdout + a.stderr
@@ -125,8 +125,9 @@ def test_apply_writes_everything(installed):
     assert "BUILD_EPOCH" in (rel / "src/inkstant/_build.py").read_text()
     assert os.readlink(r / "usr/local/bin/inkstant-ctl") == "/opt/inkstant/current/bin/inkstant-ctl"
     dev = (r / "etc/inkstant/device.toml").read_text()
-    assert "camera_hflip = true" in dev and "camera_vflip = true" in dev and 'family = "pi3"' in dev
-    assert "display_rotation = 180" in dev  # --yes takes the Inkstant case's upside-down display
+    assert 'family = "pi3"' in dev
+    # No orientation in device.toml: the case fixes it, and the gallery's Settings flip it
+    assert "flip" not in dev and "rotation" not in dev
     s = json.loads((r / "var/lib/inkstant/settings.json").read_text())
     assert s["hotspot"] == {"ssid": "Inkstant-TEST", "password": "secretpass1"}
     st = json.loads((r / "var/lib/inkstant/install-state.json").read_text())
@@ -180,10 +181,10 @@ def test_summary_never_prints_the_password_to_the_log(installed):
     assert out.returncode == 0 and "secretpass1" not in out.stdout + out.stderr
 
 
-@pytest.mark.parametrize("flags", [("--update",), ("--yes",)])
+@pytest.mark.parametrize("flags", [("--update",), ()])  # the updater, and running setup again
 def test_update_and_rerun_keep_settings_changed_in_the_gallery(tmp_path, flags):
     r = fake_root(tmp_path)
-    assert cfg(r, "questions", "--yes", "--dev", "--home-ssid", "Home", "--home-password", "homepass1").returncode == 0
+    assert cfg(r, "questions", "--dev", "--home-ssid", "Home", "--home-password", "homepass1").returncode == 0
     assert cfg(r, "apply", "--release", str(REPO)).returncode == 0
     path = r / "var/lib/inkstant/settings.json"
     s = json.loads(path.read_text())
@@ -200,12 +201,29 @@ def test_update_and_rerun_keep_settings_changed_in_the_gallery(tmp_path, flags):
     assert "ssid=Renamed" in hs
 
 
+def test_setup_asks_nothing_and_takes_the_defaults(tmp_path):
+    r = fake_root(tmp_path)
+    q = cfg(r, "questions")  # stdin is /dev/null: a question would get no answer
+    assert q.returncode == 0, q.stdout + q.stderr
+    st = json.loads((r / "var/lib/inkstant/install-state.json").read_text())
+    ans = st["answers"]
+    assert ans["dev_mode"] is False and ans["home"] is None  # no Imager Wi-Fi in the fake system
+    assert ans["hotspot_ssid"].startswith("Inkstant-")
+    assert 8 <= len(st["secrets"]["hotspot_password"]) <= 63
+
+
+def test_setup_stops_on_a_bad_flag(tmp_path):
+    r = fake_root(tmp_path)
+    q = cfg(r, "questions", "--hotspot-password", "short")
+    assert q.returncode == 1 and "--hotspot-password" in q.stdout, q.stdout
+
+
 def test_rerun_with_dev_makes_the_home_network_join_at_start(tmp_path):
     r = fake_root(tmp_path)
-    assert cfg(r, "questions", "--yes", "--home-ssid", "Home", "--home-password", "homepass1").returncode == 0
+    assert cfg(r, "questions", "--home-ssid", "Home", "--home-password", "homepass1").returncode == 0
     a = cfg(r, "apply", "--release", str(REPO))
     assert a.returncode == 0 and "inkstant-home-1 (Home)" in a.stdout, a.stdout
-    assert cfg(r, "questions", "--yes", "--dev").returncode == 0
+    assert cfg(r, "questions", "--dev").returncode == 0
     a = cfg(r, "apply", "--release", str(REPO))
     assert a.returncode == 0, a.stdout
     assert "inkstant-home-1 joins at every start: yes" in a.stdout
@@ -262,7 +280,7 @@ def test_config_txt_block_per_board(board):
 
 def test_pi3b_has_no_5ghz(tmp_path):
     r = fake_root(tmp_path, model="Raspberry Pi 3 Model B Rev 1.2")
-    assert cfg(r, "questions", "--yes", "--no-home").returncode == 0
+    assert cfg(r, "questions", "--no-home").returncode == 0
     assert cfg(r, "apply", "--release", str(REPO)).returncode == 0
     assert "wifi_5ghz = false" in (r / "etc/inkstant/device.toml").read_text()
     s = json.loads((r / "var/lib/inkstant/settings.json").read_text())
@@ -280,7 +298,7 @@ def test_pi3b_has_no_5ghz(tmp_path):
 def test_supported_models(tmp_path, model, family):
     r = fake_root(tmp_path, model=model)
     assert cfg(r, "preflight").returncode == 0
-    assert cfg(r, "questions", "--yes", "--no-home").returncode == 0
+    assert cfg(r, "questions", "--no-home").returncode == 0
     assert cfg(r, "apply", "--release", str(REPO)).returncode == 0
     dev = (r / "etc/inkstant/device.toml").read_text()
     assert f'family = "{family}"' in dev

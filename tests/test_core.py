@@ -32,6 +32,16 @@ def test_settings_defaults_valid():
     assert settings.validate(settings.DEFAULTS) == settings.DEFAULTS
 
 
+def test_settings_orientation_defaults_to_the_inkstant_case():
+    s = settings.validate(settings.DEFAULTS)
+    assert s["flip_camera"] is False and s["flip_display"] is False
+    assert settings.camera_rotate180(s) is True and settings.display_rotation(s) == 180
+    flipped = settings.merge(s, {"flip_camera": True, "flip_display": True})
+    assert settings.camera_rotate180(flipped) is False and settings.display_rotation(flipped) == 0
+    with pytest.raises(settings.SettingsError):
+        settings.merge(s, {"flip_display": "yes"})
+
+
 def test_settings_merge_partial_and_errors():
     s = settings.validate(settings.DEFAULTS)
     s2 = settings.merge(s, {"slideshow": {"interval_min": 15}, "sleep_min": None})
@@ -145,8 +155,7 @@ def test_storage_thresholds(paths):
 
 # device ---------------------------------------------------------------------
 def test_device_roundtrip(tmp_path):
-    d = device.Device(model='Raspberry Pi 3 Model A Plus Rev 1.1', family="pi3", wifi_5ghz=True,
-                      camera_hflip=True, camera_vflip=True, display_rotation=180, camera_port="cam1")
+    d = device.Device(model='Raspberry Pi 3 Model A Plus Rev 1.1', family="pi3", wifi_5ghz=True, camera_port="cam1")
     f = tmp_path / "device.toml"
     f.write_text(device.dumps(d))
     assert device.load(f) == d
@@ -154,12 +163,19 @@ def test_device_roundtrip(tmp_path):
 
 def test_device_bad_values_fall_back(tmp_path):
     f = tmp_path / "device.toml"
-    f.write_text('display_rotation = 90\ncamera_fps = 99\nwifi_5ghz = "yes"\n')
+    f.write_text('camera_fps = 99\nwifi_5ghz = "yes"\n')
     d = device.load(f)
-    assert d.display_rotation == 180 and d.camera_fps is None and d.wifi_5ghz is True
-    assert len(d.errors) == 3
-    f.write_text('model = "x"\n')
-    assert device.load(f).display_rotation == 180  # missing: the Inkstant case's upside-down display
+    assert d.camera_fps is None and d.wifi_5ghz is True
+    assert len(d.errors) == 2
+
+
+def test_device_ignores_old_orientation_keys(tmp_path):
+    """Orientation moved to Settings; files from earlier installs still carry it."""
+    f = tmp_path / "device.toml"
+    f.write_text('model = "x"\ncamera_hflip = false\ncamera_vflip = false\ndisplay_rotation = 0\n')
+    d = device.load(f)
+    assert d.model == "x" and d.errors == ()
+    assert "flip" not in device.dumps(d) and "rotation" not in device.dumps(d)
 
 
 def test_family_from_model():

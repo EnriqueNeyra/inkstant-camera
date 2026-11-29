@@ -57,7 +57,7 @@ What the camera does and the rules it follows, from the user's side. Sections 4 
 
 ### 1.2 Controls
 
-No wiring (decided 2026-10-17): the battery board's two side buttons are the only controls, and the Pi's own green activity LED, seen through a small opening in the case, is the only light. **BTN is the shutter** and also turns sharing on and off; PWR turns the camera on and off. Until 2026-10-17 the shutter was a wired button with an LED ring, and BTN only shared. The parts and how they fit: README.md (What you need, How it fits together).
+No wiring (decided 2026-10-17): the battery board's two side buttons are the only controls, and the Pi's own green activity LED, seen through a small opening in the case, is the only light. **BTN is the shutter** and also turns sharing on and off; PWR turns the camera on and off. Until 2026-10-17 the shutter was a wired button with an LED ring, and BTN only shared. The parts and how they fit: README.md (What you need, Build it).
 
 | Control | Press | What happens |
 |---|---|---|
@@ -143,7 +143,7 @@ Each module (the "print" in the README and on the camera's screens) is a complet
 - **Refresh at least once every 24 h**, or the image can burn in. The slideshow covers this for the module in the camera. Whenever the camera won't wake itself again, it turns the screen white as it powers off instead (decided 2026-10-15, replacing a daily redraw). That happens when the slideshow is off, the clock isn't set, there are no photos, or the battery is too low. Waveshare advises storing panels white.
 - **Kept modules break these rules** (accepted, decided 2026-10-14). A module on the fridge is never refreshed, and Waveshare warns a long-held image "may burn out and be difficult to repair". Its FAQ says to store panels white, for at most 6 months.
 - After each refresh, put the panel to sleep or power it off; leaving it powered can damage it permanently. Our driver does both.
-- Rated for about 1,000,000 refreshes. Use between 0 and 50 °C by the spec table, or 0 and 40 °C by the FAQ; cold can cause a colour cast. Long direct sunlight or UV can damage the panel for good. ✅ [Waveshare wiki](https://www.waveshare.com/wiki/3.6inch_e-Paper_HAT%2B_%28E%29_Manual) The README passes all of this on to users.
+- Rated for about 1,000,000 refreshes. Use between 0 and 50 °C by the spec table, or 0 and 40 °C by the FAQ; cold can cause a colour cast. Long direct sunlight or UV can damage the panel for good. ✅ [Waveshare wiki](https://www.waveshare.com/wiki/3.6inch_e-Paper_HAT%2B_%28E%29_Manual) The README passes the care advice on to users.
 
 ### 1.5 Power, sleep and battery saver
 
@@ -238,6 +238,8 @@ On the gallery's settings page (decided 2026-10-14; sleep and battery saver adde
 | Home networks | The one set up in Imager | Up to five: add or forget (decided 2026-10-15) |
 | Camera Wi-Fi name and password | Set during install | Change; applies the next time sharing starts |
 | Date and time | The PiSugar's clock | "Use this phone's time", which also takes the phone's time zone (decided 2026-10-15) |
+| Flip camera (Advanced) | Off | On: new photos are turned 180° from how the Inkstant case holds the camera (decided 2026-11-28) |
+| Flip display (Advanced) | Off | On: the print's picture is turned 180° from how the Inkstant case holds it, straight away (decided 2026-11-28) |
 | Developer mode (Advanced) | Off | On: joins home Wi-Fi at every start so SSH works, and never turns off while charging (decided 2026-10-15) |
 
 - When "Sleep after" is the same as or longer than "Turn off after", the camera turns off without sleeping, and the page says so.
@@ -257,7 +259,7 @@ On the gallery's settings page (decided 2026-10-14; sleep and battery saver adde
 - **Filling the screen (decided 2026-10-14):** the screen version is the centre 3:2 of the 16:9 frame, resized to 600 × 400 and dithered to the panel's six colours. The saved original stays the full frame.
 - **Names** are a six-digit counter plus the date and time, for example `000123_20261015-143022`. Downloads are `inkstant_<name>.jpg`, and a print `inkstant_<name>_print.png`. Photos sort by the counter, so a wrong clock never breaks the order.
 - **Date taken:** each JPEG's EXIF records the shutter press time, so photos saved to a phone sort by when they were taken. With the clock unset, there's no date.
-- **Orientation:** there's no tilt sensor, so every photo is landscape relative to the camera body. Camera and display mounting (upright or upside down) are set once per build.
+- **Orientation:** there's no tilt sensor, so every photo is landscape relative to the camera body. The Inkstant case fixes how the camera and display sit (both upside down), so setup doesn't ask. Settings → Advanced can flip either (decided 2026-11-28).
 - **Storage:**
   - "Storage low" below 1 GB free, which is about 200 to 300 photos.
   - "Storage full" below 500 MB: the shutter stops. A tap gets no wink, and the gallery's banner says why (decided 2026-10-15; the light's problem pattern for it, added the same day, went on 2026-10-17).
@@ -326,6 +328,8 @@ Every product decision, with the date it was made. The user decides product beha
 | 2026-10-17 | Case | Each print has its own printed enclosure, separate from the camera body, so it pops out like a piece of film, with pockets for optional magnets so a kept print can go on a fridge. Every part is 3D-printed, in as few parts as possible, without excessive supports. It holds together with no extra hardware: no screws, glue or inserts beyond the screws that come with the PiSugar. No light pipe or second material: the ACT LED shines out through a small opening in the case. The display isn't shaded or recessed against sunlight; that small risk is accepted. Real 3D models are used where they exist | HARDWARE.md |
 | 2026-11-09 | Display | The display is upside down by default (`display_rotation = 180`): the Inkstant case holds it that way, so setup's "Is the display module mounted upside down?" now defaults to Yes, and a missing or bad setting falls back to 180. Cameras set up earlier keep the 0 written in their device.toml until it is changed by hand or with `--reconfigure` | 15.5 |
 | 2026-11-09 | Print | Palette version 5: Pimoroni's green (58,91,70) replaces the green measured from a phone photo (85,112,103). The measured one was so grey that the dither used it as grey, and white walls printed green. Every screen image and print is rebuilt at the next start | 7.7 |
+| 2026-11-28 | Setup | Setup asks no questions and reboots by itself at the end: every choice has a default that the gallery's Settings can change later, so the README's setup command drops `--dev` and its two dropdowns (the questions, and the checklist before closing the case, whose checks stay in §19.6). `--yes` is still accepted and does nothing | 15.4, 15.5, 15.6 |
+| 2026-11-28 | Orientation | Setup no longer asks whether the camera or display is upside down: the Inkstant case as assembled is the intended build, with both upside down, so the camera turns its frames 180° and the print gets 180°. Settings → Advanced has **Flip camera** (new photos) and **Flip display** (the print, redrawn at once), both off by default. device.toml no longer holds orientation, and values from earlier installs are ignored. Found on the bench 3B+ after a fresh install: photos came out upside down because setup defaulted the camera to upright | 1.9, 5.3, 5.4, 11.4, 15.5 |
 | 2026-11-27 | Slideshow | A slideshow wake with no module on turns off at once instead of waiting out the 120 s wake timeout, and still arms the next wake, so the slideshow carries on once a module is back on. A camera put away with its print off was spending two minutes on every hourly wake | 8.11 |
 
 ### 2.2 Rejected
@@ -668,15 +672,12 @@ inkstant-camera/
 
 ### 5.3 Per-build hardware settings: `/etc/inkstant/device.toml`
 
-Written by the install script (§15.6, step 9), read with `tomllib`, and changed by hand only when the build changes (§1.9: mounting is set once per build). 📐
+Written by the install script (§15.6, step 9), read with `tomllib`, and changed by hand only when the build changes. Orientation isn't here: the case fixes it, and settings flip it (§5.4, decided 2026-11-28). Keys this file no longer uses, like `camera_hflip`, `camera_vflip` and `display_rotation` from earlier installs, are ignored. 📐
 
 ```toml
 model = "Raspberry Pi 3 Model A Plus Rev 1.1"   # from /proc/device-tree/model
 family = "pi3"                # pi3, pi4 or pi5 (§15.1.2)
 wifi_5ghz = true              # false on the Pi 3B
-camera_hflip = false
-camera_vflip = false          # "camera upside down" sets both flips (a 180° rotation)
-display_rotation = 180        # 0 or 180; 180 in the Inkstant case
 camera_port = "cam1"          # Pi 5 only: "cam0" or "cam1"
 # camera_fps = 5              # optional override of the release's frame rate (§6.4), for experiments
 ```
@@ -702,6 +703,8 @@ Every field is validated on load and on every change. Defaults and options come 
 | `hotspot.ssid` | str | set at install | 1 to 32 UTF-8 bytes |
 | `hotspot.password` | str | set at install | 8 to 63 printable ASCII |
 | `dev_mode` | bool | false | §16.2 |
+| `flip_camera` | bool | false | Off: the camera turns its frames 180° (`Transform(hflip=True, vflip=True)`), as the Inkstant case holds it upside down. On: no turn. Applied by restarting the camera (§6.4) |
+| `flip_display` | bool | false | Off: frames go to the print turned 180° (`display_rotation` 180), as the case holds it upside down. On: 0°. The print is redrawn at once: the share screen while sharing, otherwise the current photo |
 
 Home Wi-Fi passwords are not kept here. NetworkManager's root-only keyfiles hold them (§6.8), and the gallery only ever sees network names.
 
@@ -825,7 +828,7 @@ config = picam2.create_still_configuration(
     lores={"size": (1152, 648), "format": "YUV420"},
     # raw: left at its default, the main size, which selects the full 10-bit sensor mode
     buffer_count=2,
-    transform=Transform(hflip=dev.camera_hflip, vflip=dev.camera_vflip),
+    transform=Transform(hflip=rotate180, vflip=rotate180),  # rotate180 = not flip_camera (§5.4)
     controls={
         "FrameDurationLimits": (70_000, 70_000),            # 14 fps to settle; then the running rate (start-up, below)
         "AfMode": controls.AfModeEnum.Continuous,
@@ -1036,7 +1039,7 @@ From the lores frame (1152 × 648 YUV420; same view as the full frame):
 3. **To RGB:** Y as an `L` image; U and V as `L` images scaled up to 972 × 648 (bilinear); `Image.merge("YCbCr", …).convert("RGB")`. Pillow's YCbCr is full-range BT.601, the same as the camera's `Sycc` stills colour space. ✅
 4. **Resize** to 600 × 400 (`Image.Resampling.LANCZOS`).
 5. **Tone for e-paper:** a mild saturation and contrast lift (`ImageEnhance`, 1.2 and 1.1), tuned together with the palette 📐. Then map 0 to 255 onto the palette's own black to white, channel by channel: the panel's white is a light grey, so without this everything brighter dithers to solid white and the highlights blow out (added 2026-10-17).
-6. **To native orientation:** `transpose(Image.Transpose.ROTATE_90)`, giving 400 × 600, as Waveshare's `getbuffer` does. The display rotation setting (0° or 180°) is applied when sending (§7.2), so the files never depend on it.
+6. **To native orientation:** `transpose(Image.Transpose.ROTATE_90)`, giving 400 × 600, as Waveshare's `getbuffer` does. The display rotation (180°, or 0° with Flip display, §5.4) is applied when sending (§7.2), so the files never depend on it.
 7. **Dither:** `img.quantize(palette=PANEL, dither=Image.Dither.FLOYDSTEINBERG)`. ✅
    - `PANEL` is a `P` image holding the panel's six real, muted colours at indices 0 to 5, in order black, white, yellow, red, blue, green. Dithering against them, instead of pure RGB, matches how the panel really looks. Waveshare recommends Floyd–Steinberg for its colour panels, and its driver uses this same Pillow call with pure colours. ✅ [driver source](https://github.com/waveshareteam/e-Paper/blob/master/E-paper_Separate_Program/3.6inch_e-Paper_E/RaspberryPi_JetsonNano/python/lib/waveshare_epd/epd3in6e.py), [Pillow docs](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.quantize)
    - **Values (palette version 5, 2026-11-09):** measured on our panel, the median of each swatch in a phone photo of the palette tuner's chart: black 24,21,38 · white 212,223,225 · yellow 229,214,67 · red 114,33,29 · blue 48,92,170. Green is Pimoroni's 58,91,70. These fall within published Spectra 6 measurements. Version 4 (2026-10-17) had our measured green, 85,112,103: so pale and grey that Floyd–Steinberg used it as the grey in light walls (24% of their pixels in a living-room photo), and on the panel those walls looked green. With Pimoroni's green they use none; they're darkened with blue and yellow, which average to neutral. ✅ Bench, Zero 2 W (2026-11-09): side by side on the panel, the user judged Pimoroni's green better. Before version 3 they were Pimoroni's measured colours for its Spectra 6 panels (black 0,0,0 · white 161,164,165 · yellow 208,190,71 · red 156,72,75 · blue 61,59,94 · green 58,91,70 ✅ [inky_e640.py](https://github.com/pimoroni/inky/blob/main/inky/inky_e640.py)).
@@ -1989,7 +1992,9 @@ Grouped sections on one scrolling page, at most 640 px wide. Labels sit above ea
 | **Storage** | Meter | Used vs free; "18.2 GB free · about 4,500 more photos"; "1,284 photos · 5.1 GB" | |
 | **Software** | Version | `1.0.0` | |
 | | Updates | **Check for updates**. Away, it's disabled with "Needs internet. Share at home to update." When there's an update: "Version 1.0.1 is available" and **Update** | |
-| **Advanced** (collapsed `<details>`) | Developer mode | Toggle, with a confirmation (§11.4.7) | Off by default |
+| **Advanced** (collapsed `<details>`) | Flip camera | Toggle | Off by default. Note: "For photos that come out upside down. Photos already taken stay as they are." |
+| | Flip display | Toggle | Off by default. Note: "For a picture that shows upside down on the print. It turns over straight away." |
+| | Developer mode | Toggle, with a confirmation (§11.4.7) | Off by default |
 | | Setup check | Each self-test check with pass or fail and a fix-it hint; **Run again** (§15.8) | |
 | | Logs | **Download logs** | |
 | | About | Model, host name, address | Read only |
@@ -2514,7 +2519,7 @@ All five are on the bench list (§19.6).
 | Where | What changes by model | How |
 |---|---|---|
 | Install: config.txt | RTC overlay on Pi 3, Zero 2 W and Pi 4 only; `,cam0` on a Pi 5 whose camera is on CAM0; `pwr_led_trigger` only on boards with a PWR LED | `[pi3]`, `[pi02]`, `[pi4]` and `[pi5]` sections (§13.1) |
-| Install: `device.toml` | `family` (`pi3`, which includes the Zero 2 W, `pi4`, `pi5`), `wifi_5ghz` (false on the 3B and Zero 2 W), `camera_port` (Pi 5) | From `/proc/device-tree/model`, and the camera-port question on a Pi 5 (§15.5) |
+| Install: `device.toml` | `family` (`pi3`, which includes the Zero 2 W, `pi4`, `pi5`), `wifi_5ghz` (false on the 3B and Zero 2 W), `camera_port` (Pi 5) | From `/proc/device-tree/model`, and `--camera-port` on a Pi 5 (§15.5) |
 | Install: checks | `rpi_apps.yaml` must exist on Pi 3 and 4 (CMA) | §15.6, step 4 |
 | Run time: clock | Kernel RTC on Pi 3 and 4, `rtc_rtc2pi` on Pi 5 | The app checks what `rtc0` is (§6.7) |
 | Run time: camera | Logs `CmaFree` on Pi 3 and 4 only | Picamera2's platform check |
@@ -2568,19 +2573,19 @@ Options go after `bash -s --`, for example `… | sudo bash -s -- --dev`. Curren
    - **No release yet** (HTTP 404 for `SHA256SUMS`): the source archive of `main` (`/archive/refs/heads/main.tar.gz`), with a line saying so. A private repository also answers 404, so if `main` fails too, it asks whether the repository is public.
    - `--ref <branch or tag>`: that ref's source archive instead (`/archive/<ref>.tar.gz`). `--ref` isn't passed on.
    - No network (`curl` status 000): stops with "check the Wi-Fi and the time".
-   - Unpacks into a temporary folder (one top folder in both kinds of archive, so `--strip-components=1`), runs its `install/install.sh` with the other options and stdin from `/dev/null` (questions go to `/dev/tty`, §15.5), removes the folder, and exits with the installer's status. The installer copies what it needs into `/opt/inkstant/releases/<version>`, writing `_build.py` for a source install (§16.1).
+   - Unpacks into a temporary folder (one top folder in both kinds of archive, so `--strip-components=1`), runs its `install/install.sh` with the other options and stdin from `/dev/null` (it asks nothing, §15.5), removes the folder, and exits with the installer's status. The installer copies what it needs into `/opt/inkstant/releases/<version>`, writing `_build.py` for a source install (§16.1).
 5. `INKSTANT_REPO` and `INKSTANT_GITHUB` override the repository and host (forks, and the tests in `tests/test_setup.py`, which serve a stand-in GitHub on localhost).
 
 **Without a published release or network access to GitHub** (bring-up and development): `git clone` the repository on the Pi and run `sudo ./setup.sh`; or run `python3 tools/build_release.py` on a computer, `scp dist/inkstant.tar.gz` to the Pi, unpack it, and run `sudo ./inkstant/install/install.sh`. `--dev` keeps SSH working after the reboot (§16.2).
 
-**Flags** (every question in §15.5 also has one):
+**Flags** (every choice in §15.5 also has one):
 
 | Flag | Effect |
 |---|---|
 | `--ref <branch or tag>` | (`setup.sh` only) Install that branch or tag instead of the latest release |
-| `--yes` | Accept every default, and reboot at the end without asking |
-| `--update` | Used by the updater: no questions, keep all existing answers, don't restart anything, reboot through the camera app (§16.1) |
-| `--reconfigure` | Ask the questions again and apply the answers; skip package installs |
+| `--yes` | Accepted and ignored: setup asks nothing since 2026-11-28, so older commands still work |
+| `--update` | Used by the updater: keep every earlier choice, don't restart anything, reboot through the camera app (§16.1) |
+| `--reconfigure` | Apply the flags given again; skip package installs |
 | `--check` | Report what would change and run the checks, but change nothing |
 | `--from-source` | Install from this git checkout instead of a release tarball (for development) |
 | `--force-model` | Continue on an unsupported board |
@@ -2610,24 +2615,21 @@ Options go after `bash -s --`, for example `… | sudo bash -s -- --dev`. Curren
   The uninstaller (§15.9) uses it to put things back.
 - **`--root <dir>`** (in `configure.py`, for tests only) prefixes every path, so file generation can be tested against a fake system on any machine (§19.4).
 
-### 15.5 Questions it asks
+### 15.5 Setup's choices
 
-Asked together at the start, so the rest runs without you. Defaults are shown in brackets; Enter accepts. Questions and answers go through `/dev/tty`, never stdout, so the install log (which `tee` copies stdout into) never holds a password; the final summary with the camera Wi-Fi password goes to `/dev/tty` too.
+Setup asks nothing (decided 2026-11-28): each choice takes its default unless a flag gives it, and everything but the Pi 5's camera port can be changed later in the gallery's Settings. A bad flag value stops setup with what's wrong. The final summary with the camera Wi-Fi password goes to `/dev/tty`, never stdout, so the install log (which `tee` copies stdout into) never holds it; the print shows the same name and password whenever the camera shares on its own Wi-Fi.
 
-| Question | Default | Flag | Checked |
+| Choice | Default | Flag | Checked |
 |---|---|---|---|
 | Camera Wi-Fi name | `Inkstant-` + the last 4 hex digits of the Pi's serial number | `--hotspot-ssid` | 1 to 32 bytes |
 | Camera Wi-Fi password | A random 10 characters from an alphabet with no look-alikes (no 0/O, 1/l/I) | `--hotspot-password` | 8 to 63 printable ASCII characters |
-| Home network: "Use "Neyra Home" for sharing at home?" | Yes, if Imager set one up | `--home-ssid`, `--home-password`, `--no-home` | 1 to 32 bytes; password 8 to 63, or none |
-| Home network, when none was found (installed over Ethernet) | Skip (sharing then always uses the camera's Wi-Fi; one can be added later in Settings) | same | same |
-| Wi-Fi country, only if it isn't set | — | `--country` | Two-letter country code that `raspi-config` accepts |
-| Is the camera mounted upside down? | No | `--camera-rotate 0` or `180` | |
-| Is the display module mounted upside down? | Yes (the Inkstant case holds it that way) | `--display-rotation 0` or `180` | |
-| Camera port (Pi 5 only; asked once, again with `--reconfigure`) | CAM1 | `--camera-port cam0` or `cam1` | 0 or 1 |
-| Developer mode: join home Wi-Fi at every start so SSH keeps working? | No | `--dev` | |
-| Reboot now? (at the end) | Yes | `--yes`, `--no-reboot` | |
+| Home network | The Wi-Fi set up in Imager; none when there isn't one (installed over Ethernet), so sharing uses the camera's Wi-Fi until one is added in Settings | `--home-ssid`, `--home-password`, `--no-home` | 1 to 32 bytes; password 8 to 63, or none |
+| Wi-Fi country, only if it isn't set | `US`, with a note saying so | `--country` | Two letters |
+| Camera port (Pi 5 only) | CAM1 | `--camera-port cam0` or `cam1` | 0 or 1 |
+| Developer mode | Off | `--dev` | |
+| Reboot at the end | Yes, 5 s after the summary | `--no-reboot` | |
 
-"Upside down" for the camera sets both `camera_hflip` and `camera_vflip` (a 180° rotation). Both orientations can be changed later in `/etc/inkstant/device.toml`, or with `--reconfigure`.
+Orientation isn't a choice: the Inkstant case fixes it, and the gallery's Settings → Advanced flips the camera or display (decided 2026-11-28). Answers from earlier installs (`camera_rotate`, `display_rotation`) are dropped at the next run.
 
 ### 15.6 Step by step
 
@@ -2637,18 +2639,18 @@ Each step lists what it checks, what it does, and what makes it stop. "Stop" mea
 |---|---|---|---|
 | 1 | **Start** | Take the lock, open the log, read `install-state.json`. Run `dpkg --configure -a` in case an earlier run was cut off inside apt | — |
 | 2 | **Preflight** | All checks are run and reported together (see the list below) | Any check fails |
-| 3 | **Questions** | §15.5. Skipped with `--update`; `--reconfigure` asks again | Bad answer: asked again |
+| 3 | **Choices** | §15.5: defaults, or the flags given. With `--update`, earlier choices are kept | A bad flag value |
 | 4 | **Packages** | `apt-get update`; install §4.4's list, with `python3-picamera2` installed `--no-install-recommends`. Then upgrade whichever of `librpicam-app1`, `rpicam-apps-core`, `rpicam-apps-lite` and `rpicam-apps` is installed (`--only-upgrade`). rpicam-apps is built for one exact libcamera build but only asks for "that or newer", so apt keeps the old one when Picamera2 brings a newer libcamera. On the Pi 4 (2026-10-16), rpicam-apps 1.13.0 crashed listing cameras against libcamera `0.7.2+rpt20261009`, and 1.14.0 fixed it. apt waits up to 5 minutes for a lock held by something else (`-o DPkg::Lock::Timeout=300`), and the whole step retries twice on network errors. Then check Python is 3.13 and Picamera2 imports, and on Pi 3 and 4 that `rpi_apps.yaml` exists (§3, finding 10) | apt fails three times, or a check fails |
 | 5 | **Interfaces** | `raspi-config nonint do_i2c 0` and `do_spi 0`. These also turn them on straight away (live `dtparam`, plus `modprobe i2c-dev`) ✅ [raspi-config](https://github.com/RPi-Distro/raspi-config/blob/master/raspi-config). Then check `/dev/i2c-1` exists. `/dev/spidev0.0` may only appear after the reboot, so its absence is a note, and the setup check tests it later | `/dev/i2c-1` is missing |
 | 6 | **PiSugar** | See if anything answers on I2C at 0x57 (`i2cget -y 1 0x57 0x00`). Install pisugar-server 2.3.5 as in §13.5: download, checksum, preseeded answers, `dpkg -i`, the 0600 socket drop-in, then enable and restart it (its post-install script doesn't enable the service on a fresh install). Wait up to 10 s for the socket. Then require `get model` = `PiSugar 3` and `get firmware_version` ≥ 1.2.4 | No PiSugar on the bus ("Check the PiSugar is attached and switched on"); checksum mismatch; firmware too old ("Contact PiSugar support for a firmware update", §13.4) |
 | 7 | **Camera check** (never stops) | `rpicam-hello --list-cameras` (rpicam-apps-lite is already in Pi OS Lite). The stock config.txt still auto-detects cameras at this point, so this works before our config is applied. Report the sensor it found. On a Pi 5, which port it's on is asked instead (§15.5) | Never; warns "No camera found: check the ribbon cable and its direction" |
 | 8 | **App files** | Create the `inkstant-web` user and the `/var/lib/inkstant` folders with their owners and modes (§5.1). Copy the release to `/opt/inkstant/releases/<version>/`, run `python3 -m compileall -q`, switch the `/opt/inkstant/current` symlink atomically, and link `/usr/local/bin/inkstant-ctl`. Keep the previous release; delete older ones | Copy or compile fails |
-| 9 | **Camera settings files** | Write `/etc/inkstant/device.toml` (`model`, `family`, `wifi_5ghz`, `camera_port`, flips, rotation). Write `settings.json` with defaults and the camera Wi-Fi name and password if it doesn't exist; otherwise only update what `--reconfigure` changed | — |
+| 9 | **Camera settings files** | Write `/etc/inkstant/device.toml` (`model`, `family`, `wifi_5ghz`, `camera_port`). Write `settings.json` with defaults and the camera Wi-Fi name and password if it doesn't exist; otherwise only update what `--reconfigure` changed | — |
 | 10 | **Wi-Fi** | Import or add the home network as `inkstant-home-1`, and write `inkstant-hotspot`, both as NetworkManager keyfiles (§6.8). Add the dnsmasq drop-in. Move `/etc/netplan/*.yaml` to `/var/lib/inkstant/backup/netplan/`. Create `/etc/cloud/cloud-init.disabled`. Nothing is disconnected: the SSH session keeps running on the current connection until the reboot | `nmcli` fails to load a profile |
 | 11 | **PiSugar settings and clock** | Apply the settings in §6.5 over the socket, and read each back. Run `rtc_web`, then check `get rtc_time` is within 5 s of the system clock | A setting doesn't stick; the clock can't be set (warn only) |
 | 12 | **System files** | §13: the config.txt block (below), cmdline.txt, the systemd units and drop-ins, the shutdown hook, the journald and systemd settings, `modules-load`. Then `systemctl daemon-reload`, enable `inkstant.service`, and disable the services in §13.6, recording which ones were enabled before. With `--update`, nothing is restarted | A file can't be written |
 | 13 | **Checks before reboot** | `inkstant-ctl selftest --install` runs everything that can be checked before the reboot (§17). Write `install-state.json` | A critical check fails |
-| 14 | **Finish** | Print the camera Wi-Fi name and password, how to take a photo (tap BTN) and share (hold it for 2 s), and what the light will do. Then reboot, or ask first. After the reboot the camera turns its Wi-Fi radio off unless developer mode is on, so SSH stops working; this summary says so | — |
+| 14 | **Finish** | Print the camera Wi-Fi name and password, how to take a photo (tap BTN) and share (hold it for 2 s), and what the light will do. Then reboot after 5 s, unless `--no-reboot`. After the reboot the camera turns its Wi-Fi radio off unless developer mode is on, so SSH stops working; this summary says so | — |
 
 **Preflight checks (step 2):**
 
@@ -2706,7 +2708,7 @@ The camera checks itself on its first start after an install or update, so a bui
 
 - **Re-running:** always safe. Finished steps print `ok`, and photos and settings are never touched. Re-run after a dropped connection, a failed step you've since fixed, or to repair a damaged setup.
 - **Updating:** normally from the gallery (§16.1), which runs the new release's `install.sh --update`. That version keeps every answer, changes nothing while the camera is in use, and restarts through the camera app. Settings changed in the gallery since the install (the camera Wi-Fi name, developer mode) win over the install's answers, on an update and on a re-run alike (fixed 2026-10-17: an update put them back). If the update stops after switching to the new release, `update.sh` switches back to the old one.
-- **Reconfiguring:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` asks the §15.5 questions again and applies only those answers.
+- **Reconfiguring:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` with §15.5's flags applies those choices again, without reinstalling packages.
 - **Uninstalling:** `sudo /opt/inkstant/current/install/uninstall.sh`:
   1. Stop and disable the Inkstant services; remove every file in §15.7 except the photos and the log.
   2. Put config.txt and cmdline.txt back: remove the block, un-comment the recorded lines, remove the recorded tokens.
@@ -2911,7 +2913,7 @@ Each release's notes list the boards it was tested on.
 
 ### 19.6 Bench checklist
 
-The software's checks on real hardware, in M1 and M8 (§20), and the parts and case checks still open. The README's "Before you close the case" list gives builders the same case checks.
+The software's checks on real hardware, in M1 and M8 (§20), and the parts and case checks still open.
 
 - [x] Amazon listings: the e-paper is the HAT+ (E); the camera is the Arducam IMX708 75° autofocus (checked 2026-10-15)
 

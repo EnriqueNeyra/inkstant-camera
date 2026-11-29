@@ -113,12 +113,12 @@ def ran(env) -> dict[str, str]:
 
 def test_piped_installs_the_latest_release_with_the_options(github, env):
     github.release("1.2.3")
-    r = run(env, "--dev", "--yes", github_url=github.url, piped=True)
+    r = run(env, "--dev", "--no-reboot", github_url=github.url, piped=True)
     assert r.returncode == 0, r.stderr.decode()
     out = ran(env)
-    assert out["args"] == "--dev --yes"
+    assert out["args"] == "--dev --no-reboot"
     assert out["version"] == "1.2.3"
-    assert out["stdin"] == "other"  # the installer asks on /dev/tty, never on the pipe
+    assert out["stdin"] == "other"  # the installer never reads the pipe that carried setup.sh
     assert b"checksum ok" in r.stdout
     assert list(Path(env["TMPDIR"]).iterdir()) == []  # the download is cleaned up
 

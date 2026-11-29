@@ -93,3 +93,11 @@ def device():
     from inkstant.paths import Paths
 
     return devmod.load(Paths.default().device_toml)
+
+
+def display_rotation() -> int:
+    """How the camera app turns frames for the print: 180 in the Inkstant case, unless Settings flips it."""
+    from inkstant import settings
+    from inkstant.paths import Paths
+
+    return settings.display_rotation(settings.load(Paths.default().settings))

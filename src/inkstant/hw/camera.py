@@ -113,6 +113,7 @@ class Camera:
         self.device = device
         self.log = log
         self.fps = fps or device.camera_fps or CAMERA_FPS
+        self.rotate180 = True  # the Inkstant case holds the camera upside down; set before open()
         self.picam2 = None
         self.mode = "off"  # off, full, fallback, asleep
         self._full_config = None
@@ -163,7 +164,7 @@ class Camera:
         if tuning is not None:
             self._use_tuning(tuning)
         self.picam2 = Picamera2(tuning=self._tuning_file)
-        transform = Transform(hflip=self.device.camera_hflip, vflip=self.device.camera_vflip)
+        transform = Transform(hflip=self.rotate180, vflip=self.rotate180)  # both flips: a 180° turn
         settle = frame_duration_us(SETTLE_FPS)
         ctrl = {
             "FrameDurationLimits": (settle, settle),
@@ -312,6 +313,7 @@ class FakeCamera:
         self.device = device
         self.log = log
         self.fps = fps or CAMERA_FPS
+        self.rotate180 = True
         self.mode = "off"
         self.samples = sorted(Path(samples_dir).glob("*.jp*g")) if samples_dir else []
         self.fail_open = fail_open
@@ -324,7 +326,7 @@ class FakeCamera:
             raise CameraError("Camera won't start (fake)")
         time.sleep(self.delay)
         self.mode = "full"
-        self.history.append("open")
+        self.history.append("open" if self.rotate180 else "open flipped")
         return "full"
 
     def set_fps(self, fps: int) -> None:
@@ -354,6 +356,8 @@ class FakeCamera:
 
         time.sleep(self.delay)
         img = self._picture()
+        if not self.rotate180:  # the pictures stand for the case as built; flipped, they turn over
+            img = img.rotate(180)
         md = {"ExposureTime": 10000, "AnalogueGain": 1.5, "DigitalGain": 1.0, "SensorTimestamp": time.monotonic_ns()}
         on_lores(pipeline.rgb_to_yuv420(img.resize(LORES_SIZE)), md)
         self.history.append("capture")

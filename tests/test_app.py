@@ -373,6 +373,62 @@ def test_timed_wake_shows_next_photo_and_rearms(paths, health_url):
     run(main())
 
 
+def test_flip_display_turns_the_print_over_at_once(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start()
+        try:
+            assert h.app.display_worker.rotation == 180  # the Inkstant case as built
+            await h.shoot()
+            await h.idle_display()
+            n = len(h.epd.shown)
+            photo = h.epd.shown[-1]
+            r = await h.cmd("settings.set", flip_display=True)
+            assert "flip_display" in r["applied"]
+            await h.until(lambda: len(h.epd.shown) == n + 1)
+            await h.idle_display()
+            assert h.app.display_worker.rotation == 0
+            assert h.epd.shown[-1] == epdfile.rotate180(photo)  # the same photo, turned over
+            await h.cmd("settings.set", flip_display=False)
+            await h.until(lambda: len(h.epd.shown) == n + 2)
+            await h.idle_display()
+            assert h.epd.shown[-1] == photo
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_flip_camera_restarts_the_camera_turned_over(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start()
+        try:
+            assert h.cam.history[0] == "open"  # turned 180°: the Inkstant case as built
+            r = await h.cmd("settings.set", flip_camera=True)
+            assert "flip_camera" in r["applied"]
+            await h.until(lambda: "open flipped" in h.cam.history and h.app.camera_state == "ready")
+            assert h.cam.history[h.cam.history.index("open flipped") - 1] == "close"
+            await h.shoot()  # the shutter works after the restart
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_saved_flips_apply_at_start(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start(cfg={"flip_camera": True, "flip_display": True})
+        try:
+            assert h.cam.history[0] == "open flipped"
+            assert h.app.display_worker.rotation == 0
+        finally:
+            await h.stop()
+
+    run(main())
+
+
 def test_timed_wake_with_no_print_turns_off_at_once_and_rearms(paths, health_url):
     async def main():
         h = Harness(paths, health_url)

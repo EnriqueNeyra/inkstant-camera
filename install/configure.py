@@ -6,7 +6,7 @@ safe to run again: each step compares what is there with what should be, and cha
 the difference. `--root DIR` prefixes every path, so tests can run it against a fake system.
 
     configure.py preflight   [--force-model]
-    configure.py questions   [--yes] [--reconfigure] [answer flags]
+    configure.py questions   [--update] [option flags]   (asks nothing: defaults, or the flags)
     configure.py apply       --release DIR [--update]
     configure.py pisugar     (settings over pisugar-server's socket, then internet time)
     configure.py summary
@@ -212,29 +212,6 @@ def _prompt(text: str) -> str | None:
     return None if line == "" else line.strip()
 
 
-def _prompt_note(text: str) -> None:
-    tty = _tty()
-    if tty is not None:
-        with tty:
-            tty.write(text)
-
-
-def ask(prompt: str, default: str, yes: bool, check=None) -> str:
-    if yes:
-        return default
-    while True:
-        ans = _prompt(f"{prompt} [{default}]: ")
-        if ans is None:
-            return default
-        value = ans or default
-        if check is None:
-            return value
-        err = check(value)
-        if not err:
-            return value
-        _prompt_note(f"    {err}\n")
-
-
 def ask_yes(prompt: str, default: bool, yes: bool) -> bool:
     d = "Y/n" if default else "y/N"
     if yes:
@@ -243,16 +220,6 @@ def ask_yes(prompt: str, default: bool, yes: bool) -> bool:
     if not ans:
         return default
     return ans.lower().startswith("y")
-
-
-def _check(fn):
-    def check(v):
-        try:
-            fn(v)
-            return None
-        except setmod.SettingsError as e:
-            return e.message
-    return check
 
 
 def current_home_network() -> dict | None:
@@ -275,6 +242,8 @@ def current_home_network() -> dict | None:
 
 
 def cmd_questions(a) -> int:
+    """Setup's choices. Nothing is asked: each takes its default unless a flag gives it, and
+    everything but the Pi 5's camera port can be changed later in the gallery's Settings."""
     st = load_state()
     ans = st.setdefault("answers", {})
     first = not ans
@@ -288,7 +257,6 @@ def cmd_questions(a) -> int:
         save_state(st)
         ok("questions (keeping earlier answers)")
         return 0
-    yes = a.yes or (a.update and first)
     model = board_model()
     fam = devmod.family_from_model(model) or "pi3"
     serial = board_serial()
@@ -298,11 +266,14 @@ def cmd_questions(a) -> int:
                   "".join(secrets.choice(NO_LOOKALIKES) for _ in range(10)))
     if has_settings:
         default_ssid = old["hotspot"]["ssid"]
-    ssid = a.hotspot_ssid or ask("Camera Wi-Fi name", default_ssid, yes, _check(setmod.validate_ssid))
-    pw = a.hotspot_password or ask("Camera Wi-Fi password (8 to 63 characters)", default_pw, yes,
-                                   _check(setmod.validate_wpa_password))
-    setmod.validate_ssid(ssid)
-    setmod.validate_wpa_password(pw)
+    ssid = a.hotspot_ssid or default_ssid
+    pw = a.hotspot_password or default_pw
+    try:
+        setmod.validate_ssid(ssid, "--hotspot-ssid")
+        setmod.validate_wpa_password(pw, "--hotspot-password")
+    except setmod.SettingsError as e:
+        say(f"{e.field}: {e.message}")
+        return 1
     ans["hotspot_ssid"] = ssid
     st["hotspot_password_set"] = True
     st.setdefault("secrets", {})["hotspot_password"] = pw  # moved to settings.json by `apply`, then removed
@@ -312,45 +283,36 @@ def cmd_questions(a) -> int:
     elif a.home_ssid:
         ans["home"] = {"ssid": a.home_ssid}
         st["secrets"]["home_password"] = a.home_password or ""
-    elif "home" not in ans or a.reconfigure:
-        cur = current_home_network()
-        if cur and ask_yes(f'Use "{cur["ssid"]}" for sharing at home?', True, yes):
+    elif "home" not in ans:
+        cur = current_home_network()  # the Wi-Fi set up in Imager
+        if cur:
             ans["home"] = {"ssid": cur["ssid"], "key_mgmt": cur["key_mgmt"]}
             st["secrets"]["home_password"] = cur["psk"]
-        elif cur is None:
+        else:
             say("  No home Wi-Fi found (installed over Ethernet?). Sharing will use the camera's Wi-Fi;"
                 " add a home network later in Settings.")
-            ans["home"] = None
-        else:
             ans["home"] = None
     # Wi-Fi country
     if Path("/") == ROOT and shutil.which("raspi-config"):
         country = run("raspi-config", "nonint", "get_wifi_country", check=False).stdout.strip()
-        if not country or a.country:
-            c = a.country or ask("Wi-Fi country (two letters, e.g. US, GB, DE)", "US", yes,
-                                 lambda v: None if re.fullmatch(r"[A-Za-z]{2}", v) else "Two letters, please.")
-            ans["country"] = c.upper()
-    # Mounting
-    if a.camera_rotate is not None:
-        ans["camera_rotate"] = a.camera_rotate
-    elif "camera_rotate" not in ans or a.reconfigure:
-        ans["camera_rotate"] = 180 if ask_yes("Is the camera mounted upside down?", False, yes) else 0
-    if a.display_rotation is not None:
-        ans["display_rotation"] = a.display_rotation
-    elif "display_rotation" not in ans or a.reconfigure:
-        ans["display_rotation"] = 180 if ask_yes("Is the display module mounted upside down?", True, yes) else 0
-    if fam == "pi5":
-        if a.camera_port:
-            ans["camera_port"] = a.camera_port
-        elif "camera_port" not in ans or a.reconfigure:
-            port = ask("Pi 5: which camera connector is the ribbon in, CAM/DISP 0 or 1?", "1", yes,
-                       lambda v: None if v in ("0", "1") else "Type 0 or 1.")
-            ans["camera_port"] = f"cam{port}"
+        if a.country:
+            if not re.fullmatch(r"[A-Za-z]{2}", a.country):
+                say("--country: two letters, please, like US or GB.")
+                return 1
+            ans["country"] = a.country.upper()
+        elif not country:  # Imager normally sets it with the Wi-Fi
+            say("  No Wi-Fi country set; using US. Give yours with --country, like --country GB.")
+            ans["country"] = "US"
+    # Mounting: no questions. The Inkstant case fixes how the camera and print sit, and the
+    # gallery's Settings can flip either. Answers from earlier installs are dropped.
+    ans.pop("camera_rotate", None)
+    ans.pop("display_rotation", None)
+    if fam == "pi5":  # its two camera connectors: CAM/DISP 1 unless --camera-port says otherwise
+        ans["camera_port"] = a.camera_port or ans.get("camera_port") or "cam1"
     if a.dev:
         ans["dev_mode"] = True
-    elif "dev_mode" not in ans or a.reconfigure:
-        ans["dev_mode"] = ask_yes("Developer mode: join home Wi-Fi at every start so SSH keeps working"
-                                  " (uses more battery; change later in Settings)?", bool(ans.get("dev_mode")), yes)
+    elif "dev_mode" not in ans:
+        ans["dev_mode"] = False  # Settings → Advanced turns it on later
     ans["model"] = model
     ans["family"] = fam
     save_state(st)
@@ -471,17 +433,13 @@ def step_device(ans: dict) -> None:
         model=ans.get("model", "unknown"),
         family=ans.get("family", "pi3"),
         wifi_5ghz=devmod.wifi_5ghz_from_model(ans.get("model", "")),
-        camera_hflip=ans.get("camera_rotate", 0) == 180,
-        camera_vflip=ans.get("camera_rotate", 0) == 180,
-        display_rotation=ans.get("display_rotation", 180),
         camera_port=ans.get("camera_port", "cam1"),
     )
     path = P("/etc/inkstant/device.toml")
     if path.exists():
         existing = devmod.load(path)
         d = devmod.Device(model=d.model, family=d.family, wifi_5ghz=d.wifi_5ghz,
-                          camera_hflip=d.camera_hflip, camera_vflip=d.camera_vflip,
-                          display_rotation=d.display_rotation, camera_port=d.camera_port,
+                          camera_port=d.camera_port,
                           camera_fps=existing.camera_fps)
     write_if_changed(path, devmod.dumps(d), 0o644, "device.toml")
 
@@ -883,9 +841,7 @@ def main(argv: list[str] | None = None) -> int:
     pf = sub.add_parser("preflight")
     pf.add_argument("--force-model", action="store_true")
     q = sub.add_parser("questions")
-    q.add_argument("--yes", action="store_true")
     q.add_argument("--update", action="store_true")
-    q.add_argument("--reconfigure", action="store_true")
     q.add_argument("--dev", action="store_true")
     q.add_argument("--hotspot-ssid")
     q.add_argument("--hotspot-password")
@@ -893,8 +849,6 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--home-password")
     q.add_argument("--no-home", action="store_true")
     q.add_argument("--country")
-    q.add_argument("--camera-rotate", type=int, choices=[0, 180])
-    q.add_argument("--display-rotation", type=int, choices=[0, 180])
     q.add_argument("--camera-port", choices=["cam0", "cam1"])
     ap = sub.add_parser("apply")
     ap.add_argument("--release", required=True)

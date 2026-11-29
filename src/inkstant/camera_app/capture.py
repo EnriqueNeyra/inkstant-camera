@@ -34,13 +34,14 @@ class CaptureWorker:
         return await asyncio.get_running_loop().run_in_executor(self._exec, fn, *args)
 
     # Camera lifecycle ------------------------------------------------------------
-    def _open(self) -> str:
+    def _open(self, rotate180: bool) -> str:
         if self.camera is None:
             self.camera = self._factory()
+        self.camera.rotate180 = rotate180
         return self.camera.open()
 
-    async def open(self) -> str:
-        return await self._call(self._open)
+    async def open(self, rotate180: bool = True) -> str:
+        return await self._call(self._open, rotate180)
 
     async def close(self) -> None:
         if self.camera is not None:

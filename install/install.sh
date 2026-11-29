@@ -2,7 +2,10 @@
 # Inkstant setup script. Turns a freshly flashed Raspberry Pi OS Lite (64-bit,
 # Trixie) into an Inkstant camera. Safe to run again: finished steps print "ok".
 #
-#   sudo ./inkstant/install/install.sh [--yes] [--dev] [--no-reboot] [--reconfigure] [--check] ...
+#   sudo ./inkstant/install/install.sh [--dev] [--no-reboot] [--reconfigure] [--check] ...
+#
+# It asks nothing: every choice has a default, the flags below change them, and the gallery's
+# Settings can change all of them later. It reboots at the end.
 #
 # This half needs root, the network and apt; install/configure.py writes every file.
 set -Eeuo pipefail
@@ -21,7 +24,7 @@ PACKAGES=(python3-pil python3-numpy python3-gpiozero python3-lgpio python3-spide
           python3-flask python3-waitress python3-qrcode python3-piexif fonts-dejavu-core i2c-tools
           util-linux-extra)
 
-YES=0 UPDATE=0 RECONFIGURE=0 CHECK=0 FORCE_MODEL=0 NO_REBOOT=0 DEV=0
+UPDATE=0 RECONFIGURE=0 CHECK=0 FORCE_MODEL=0 NO_REBOOT=0 DEV=0
 QUESTION_FLAGS=()
 STEP="start"
 
@@ -29,22 +32,21 @@ usage() {
   sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'
   cat <<'EOF'
 Flags:
-  --yes                 accept every default, and reboot at the end without asking
-  --update              used by the updater: no questions, keep answers, don't restart or reboot
-  --reconfigure         ask the questions again and apply the answers; skip package installs
+  --update              used by the updater: keep earlier choices, don't restart or reboot
+  --reconfigure         apply the flags given again; skip package installs
   --check               run the checks and report; change nothing
   --from-source         install this checkout instead of a release tarball (same thing here)
   --force-model         continue on an unsupported board
   --no-reboot           finish without rebooting
   --dev                 turn on developer mode (home Wi-Fi and SSH at every start)
   --hotspot-ssid NAME   --hotspot-password PW   --home-ssid NAME   --home-password PW   --no-home
-  --country CC          --camera-rotate 0|180   --display-rotation 0|180   --camera-port cam0|cam1
+  --country CC          --camera-port cam0|cam1
 EOF
 }
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --yes) YES=1 ;;
+    --yes) ;;  # setup asks nothing now; still accepted so older commands work
     --update) UPDATE=1 ;;
     --reconfigure) RECONFIGURE=1 ;;
     --check) CHECK=1 ;;
@@ -53,7 +55,7 @@ while [ $# -gt 0 ]; do
     --no-reboot) NO_REBOOT=1 ;;
     --dev) DEV=1 ;;
     --no-home) QUESTION_FLAGS+=("$1") ;;
-    --hotspot-ssid|--hotspot-password|--home-ssid|--home-password|--country|--camera-rotate|--display-rotation|--camera-port)
+    --hotspot-ssid|--hotspot-password|--home-ssid|--home-password|--country|--camera-port)
       [ $# -ge 2 ] || { echo "$1 needs a value" >&2; exit 2; }
       QUESTION_FLAGS+=("$1" "$2"); shift ;;
     -h|--help) usage; exit 0 ;;
@@ -74,7 +76,8 @@ if ! flock -n 9; then
   exit 1
 fi
 touch "$LOG" && chmod 600 "$LOG"
-# tee passes partial lines straight through; questions go to /dev/tty, so passwords never reach the log.
+# tee passes partial lines straight through. The summary writes the camera Wi-Fi password to
+# /dev/tty, so it never reaches the log.
 exec > >(tee -a "$LOG") 2>&1
 
 on_error() {
@@ -136,11 +139,9 @@ if [ "$CHECK" = 1 ]; then
 fi
 
 # 3 ------------------------------------------------------------------------------------------
-step "3 Questions"
+step "3 Choices"
 qf=("${QUESTION_FLAGS[@]}")
-[ "$YES" = 1 ] && qf+=(--yes)
 [ "$UPDATE" = 1 ] && qf+=(--update)
-[ "$RECONFIGURE" = 1 ] && qf+=(--reconfigure)
 [ "$DEV" = 1 ] && qf+=(--dev)
 py questions "${qf[@]}"
 
@@ -169,7 +170,7 @@ if [ "$family" != pi5 ] && [ ! -f /usr/share/libcamera/pipeline/rpi/vc4/rpi_apps
 fi
 say "  ok       packages"
 
-# Wi-Fi country, if the questions asked for one
+# Wi-Fi country, if setup chose one (--country, or US when none was set)
 country="$(python3 -c 'import json; print(json.load(open("/var/lib/inkstant/install-state.json"))["answers"].get("country") or "")' 2>/dev/null || true)"
 if [ -n "$country" ]; then
   raspi-config nonint do_wifi_country "$country" && say "  changed  Wi-Fi country $country"
@@ -268,14 +269,6 @@ if [ "$UPDATE" = 1 ] || [ "$NO_REBOOT" = 1 ]; then
   say "Not rebooting now. The changes take effect at the next start."
   exit 0
 fi
-if [ "$YES" = 1 ]; then
-  say "Rebooting in 5 seconds …"
-  sleep 5
-  systemctl reboot
-  exit 0
-fi
-read -r -p "Reboot now? [Y/n] " answer </dev/tty || answer=y
-case "${answer:-y}" in
-  [Nn]*) say "Reboot later with: sudo reboot" ;;
-  *) say "Rebooting …"; systemctl reboot ;;
-esac
+say "Rebooting in 5 seconds …"
+sleep 5
+systemctl reboot

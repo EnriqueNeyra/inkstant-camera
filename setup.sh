@@ -9,7 +9,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/EnriqueNeyra/inkstant-camera/main/setup.sh | sudo bash -s -- --dev
 #
 # It downloads the latest release (or, before the first release, the latest code on main),
-# checks it, and runs install/install.sh, which asks a few questions and reboots at the end.
+# checks it, and runs install/install.sh, which asks nothing and reboots at the end.
 # From a checkout of the repository, `sudo ./setup.sh` installs that checkout instead.
 # Safe to run again.
 #
@@ -28,7 +28,6 @@ Usage: setup.sh [--ref BRANCH|TAG] [installer options]
 
 Every other option goes to the installer, for example:
   --dev         developer mode: keeps home Wi-Fi and SSH on after setup
-  --yes         accept every default, and reboot at the end without asking
   --no-reboot   finish without rebooting
   --check       run the checks and change nothing
 (the full list: install/install.sh --help)
@@ -120,7 +119,7 @@ main() {
   say
 
   # Not exec: the trap removes the download once the installer finishes. The installer copies
-  # what it needs into /opt/inkstant, and asks its questions on the terminal, not stdin.
+  # what it needs into /opt/inkstant, and asks nothing.
   local status=0
   bash "$tmp/src/install/install.sh" ${args[@]+"${args[@]}"} </dev/null || status=$?
   exit "$status"
