@@ -25,7 +25,7 @@ DEFAULTS: dict[str, Any] = {
     "charge_limit": False,
     "hotspot": {"ssid": "Inkstant", "password": "inkstant-camera"},
     "dev_mode": False,
-    # Off is the Inkstant case as built: camera and print both mounted upside down (SPEC §6.4, §6.3).
+    # Off is the Inkstant case as built: camera and print both mounted upside down (SPEC §5.4, §6.4).
     "flip_camera": False,
     "flip_display": False,
 }

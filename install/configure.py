@@ -10,7 +10,7 @@ the difference. `--root DIR` prefixes every path, so tests can run it against a 
     configure.py apply       --release DIR [--update]
     configure.py pisugar     (settings over pisugar-server's socket, then internet time)
     configure.py summary
-    configure.py uninstall   [--purge]
+    configure.py uninstall   [--purge] [--yes]
 """
 
 from __future__ import annotations
@@ -243,7 +243,7 @@ def current_home_network() -> dict | None:
 
 def cmd_questions(a) -> int:
     """Setup's choices. Nothing is asked: each takes its default unless a flag gives it, and
-    everything but the Pi 5's camera port can be changed later in the gallery's Settings."""
+    developer mode and both Wi-Fi networks can be changed later in the gallery's Settings."""
     st = load_state()
     ans = st.setdefault("answers", {})
     first = not ans
@@ -768,7 +768,7 @@ def cmd_summary(a) -> int:
     say(f"  Camera Wi-Fi:  {s['hotspot']['ssid']}")
     say(f"  Password:      {password}")
     say("  To take a photo: tap the PiSugar's BTN. To share: hold it for 2 seconds; the print shows a QR code.")
-    say("  The light: a blink while starting, then solid when ready (README: the status light).")
+    say("  The light: a blink while starting, then solid when ready (README: The light).")
     if dev:
         say("  Developer mode is on: the camera joins your home Wi-Fi at every start, so SSH keeps working.")
     else:
