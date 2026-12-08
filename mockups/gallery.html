@@ -18,7 +18,7 @@
   /* app tokens (light by default) */
   --bg:var(--L-bg); --surface:var(--L-surface); --surface-2:var(--L-surface-2); --line:var(--L-line);
   --ink:var(--L-ink); --ink-2:var(--L-ink-2); --ink-3:var(--L-ink-3);
-  --accent:var(--L-accent); --accent-ink:var(--L-accent-ink); --danger:var(--L-danger); --ok:var(--L-ok);
+  --accent:var(--L-accent); --accent-ink:var(--L-accent-ink); --danger:var(--L-danger); --ok-ink:var(--L-ok);
   --warn-bg:var(--L-warn-bg); --warn-ink:var(--L-warn-ink); --err-bg:var(--L-err-bg); --err-ink:var(--L-err-ink);
   --info-bg:var(--L-info-bg); --info-ink:var(--L-info-ink); --scrim:var(--L-scrim);
   --viewer-bg:#000000; --viewer-ink:#F2F2F2;
@@ -37,7 +37,7 @@
   :root:not([data-theme="light"]) {
     --bg:var(--D-bg); --surface:var(--D-surface); --surface-2:var(--D-surface-2); --line:var(--D-line);
     --ink:var(--D-ink); --ink-2:var(--D-ink-2); --ink-3:var(--D-ink-3);
-    --accent:var(--D-accent); --accent-ink:var(--D-accent-ink); --danger:var(--D-danger); --ok:var(--D-ok);
+    --accent:var(--D-accent); --accent-ink:var(--D-accent-ink); --danger:var(--D-danger); --ok-ink:var(--D-ok);
     --warn-bg:var(--D-warn-bg); --warn-ink:var(--D-warn-ink); --err-bg:var(--D-err-bg); --err-ink:var(--D-err-ink);
     --info-bg:var(--D-info-bg); --info-ink:var(--D-info-ink); --scrim:var(--D-scrim);
     --page-bg:#0A0B0C; --page-fg:#ECEEEF; --page-muted:#9AA1A6; --bezel:#2B2F33; --page-line:#2A2E32;
@@ -47,7 +47,7 @@
 :root[data-theme="dark"] {
   --bg:var(--D-bg); --surface:var(--D-surface); --surface-2:var(--D-surface-2); --line:var(--D-line);
   --ink:var(--D-ink); --ink-2:var(--D-ink-2); --ink-3:var(--D-ink-3);
-  --accent:var(--D-accent); --accent-ink:var(--D-accent-ink); --danger:var(--D-danger); --ok:var(--D-ok);
+  --accent:var(--D-accent); --accent-ink:var(--D-accent-ink); --danger:var(--D-danger); --ok-ink:var(--D-ok);
   --warn-bg:var(--D-warn-bg); --warn-ink:var(--D-warn-ink); --err-bg:var(--D-err-bg); --err-ink:var(--D-err-ink);
   --info-bg:var(--D-info-bg); --info-ink:var(--D-info-ink); --scrim:var(--D-scrim);
   --page-bg:#0A0B0C; --page-fg:#ECEEEF; --page-muted:#9AA1A6; --bezel:#2B2F33; --page-line:#2A2E32;
@@ -57,7 +57,7 @@
 .phone[data-scheme="light"] {
   --bg:var(--L-bg); --surface:var(--L-surface); --surface-2:var(--L-surface-2); --line:var(--L-line);
   --ink:var(--L-ink); --ink-2:var(--L-ink-2); --ink-3:var(--L-ink-3);
-  --accent:var(--L-accent); --accent-ink:var(--L-accent-ink); --danger:var(--L-danger); --ok:var(--L-ok);
+  --accent:var(--L-accent); --accent-ink:var(--L-accent-ink); --danger:var(--L-danger); --ok-ink:var(--L-ok);
   --warn-bg:var(--L-warn-bg); --warn-ink:var(--L-warn-ink); --err-bg:var(--L-err-bg); --err-ink:var(--L-err-ink);
   --info-bg:var(--L-info-bg); --info-ink:var(--L-info-ink); --scrim:var(--L-scrim);
   color-scheme: light;
@@ -65,7 +65,7 @@
 .phone[data-scheme="dark"] {
   --bg:var(--D-bg); --surface:var(--D-surface); --surface-2:var(--D-surface-2); --line:var(--D-line);
   --ink:var(--D-ink); --ink-2:var(--D-ink-2); --ink-3:var(--D-ink-3);
-  --accent:var(--D-accent); --accent-ink:var(--D-accent-ink); --danger:var(--D-danger); --ok:var(--D-ok);
+  --accent:var(--D-accent); --accent-ink:var(--D-accent-ink); --danger:var(--D-danger); --ok-ink:var(--D-ok);
   --warn-bg:var(--D-warn-bg); --warn-ink:var(--D-warn-ink); --err-bg:var(--D-err-bg); --err-ink:var(--D-err-ink);
   --info-bg:var(--D-info-bg); --info-ink:var(--D-info-ink); --scrim:var(--D-scrim);
   color-scheme: dark;
@@ -86,11 +86,11 @@ body {
 .intro { display: grid; gap: 14px; max-width: 70ch; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .strip { display: inline-grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
-.strip i { display: block; width: 9px; height: 14px; border-radius: 1px; }
+.strip i { display: block; width: 6px; height: 14px; border-radius: 1px; }
 .strip i:nth-child(1){background:var(--ink-k)} .strip i:nth-child(2){background:var(--ink-w)}
 .strip i:nth-child(3){background:var(--ink-y)} .strip i:nth-child(4){background:var(--ink-r)}
 .strip i:nth-child(5){background:var(--ink-b)} .strip i:nth-child(6){background:var(--ink-g)}
-.strip.lg i { width: 14px; height: 22px; }
+.strip.lg i { width: 14px; height: 30px; }
 h1 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.1; margin: 0; letter-spacing: -0.01em; text-wrap: balance; font-weight: 700; }
 .intro p { margin: 0; color: var(--page-muted); }
 .inks { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8125rem; color: var(--page-muted); font-variant-numeric: tabular-nums; }
@@ -106,7 +106,7 @@ h1 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.1; margin: 0; lette
 .seg button:focus-visible, .phone button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* contact sheet */
-.sheet { display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.board { display: grid; gap: 32px 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 figure { margin: 0; display: grid; gap: 10px; justify-items: center; align-content: start; min-width: 0; }
 figcaption { width: min(100%, 360px); display: grid; gap: 2px; }
 figcaption strong { font-size: .9375rem; }
@@ -120,106 +120,154 @@ figcaption code { font-family: var(--font-mono); font-size: .75rem; }
 }
 .screen {
   position: relative; height: 100%; border-radius: 26px; overflow: hidden;
-  background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 1rem;
+  background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--font-ui); font-variant-numeric: tabular-nums;
   display: flex; flex-direction: column;
 }
 .sysbar { height: 30px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .screen.viewer .sysbar { color: var(--viewer-ink); }
 
-/* icons */
+/* ---- The app's own styles, from src/inkstant/gallery/static/app.css. What's fixed to the window there
+   is placed inside the phone frame here; nothing else differs. ---- */
+/* :where keeps these resets as weak as the app's bare element rules */
+:where(.screen) :is(button, select, input) { font: inherit; }
+:where(.screen) :is(h1, h2, h3, p, ul, ol) { margin: 0; }
 svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 svg.i.sm { width: 16px; height: 16px; }
+.mono { font-family: var(--font-mono); }
 
-/* app chrome */
-.bar { display: flex; align-items: center; gap: 4px; padding: 6px 8px 6px 16px; background: var(--bg); }
-.bar .title { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 1.125rem; margin-right: auto; }
-.tbtn { font: inherit; font-size: 1rem; color: var(--accent); background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; }
+/* app bar */
+.appbar { flex: none; background: var(--bg); position: relative; z-index: 3; }
+.bar { display: flex; align-items: center; gap: 2px; padding: 6px 8px 4px 16px; }
+.bar .title { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 1.25rem; margin-right: auto; color: var(--ink); }
+.ctitle { font-size: 1.5rem; font-weight: 650; margin: 0 auto 0 8px; }
+.seltitle { margin: 0 auto; font-weight: 600; }
+.tbtn { color: var(--accent); background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; font-size: 1rem; }
 .tbtn.ink { color: var(--ink); }
-.status { padding: 0 16px 10px; font-size: .875rem; color: var(--ink-2); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.tbtn.small { min-height: 32px; min-width: 0; font-size: .875rem; padding: 0 6px; }
+.status { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 0 16px 10px; font-size: .875rem; color: var(--ink-2); }
 .status .dot { color: var(--ink-3); }
-.banner { margin: 0 12px 10px; padding: 10px 12px; border-radius: 8px; display: flex; gap: 10px; align-items: flex-start; font-size: .875rem; }
+.status .batt { display: inline-flex; align-items: center; gap: 4px; }
+.banners { display: grid; gap: 8px; padding: 0 16px 10px; }
+.banner { padding: 10px 12px; border-radius: 8px; display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; }
+.banner .txt { flex: 1; }
 .banner.warn { background: var(--warn-bg); color: var(--warn-ink); }
 .banner.err { background: var(--err-bg); color: var(--err-ink); }
-.scroll { flex: 1; overflow: hidden; position: relative; }
-.day { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px 8px; }
-.day b { font-size: 1.0625rem; font-weight: 600; }
-.day span { font-size: .875rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.day .tbtn { min-height: 32px; font-size: .9375rem; padding: 0; }
+
+/* the ⋯ menu */
+.menu { position: absolute; right: 16px; top: 82px; background: var(--surface); border-radius: 12px; padding: 6px; box-shadow: 0 16px 40px -10px rgba(0,0,0,.45); display: grid; min-width: 220px; z-index: 30; }
+.menu button { background: none; border: 0; color: var(--ink); text-align: left; display: flex; gap: 12px; align-items: center; min-height: 48px; padding: 0 12px; border-radius: 8px; }
+
+/* gallery grid */
+.scroll { flex: 1; overflow: hidden; position: relative; min-height: 0; }
+.day { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 16px 16px 8px; font-size: 1.0625rem; font-weight: 600; background: var(--bg); }
+.day .dcount { font-size: .875rem; color: var(--ink-3); font-weight: 400; margin-left: auto; }
+.day .dsel { min-height: 32px; font-size: .9375rem; padding: 0 0 0 8px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-.tile { position: relative; aspect-ratio: 1; max-width: 100%; overflow: hidden; background: var(--surface-2); }
+.tile { position: relative; aspect-ratio: 1; max-width: 100%; overflow: hidden; background: var(--surface-2); display: block; }
 .tile .ph { position: absolute; inset: 0; }
 .badge { position: absolute; left: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px 3px 5px; border-radius: 999px; background: rgba(0,0,0,.62); color: #fff; font-size: .6875rem; font-weight: 600; letter-spacing: .02em; }
+.badge svg.i { width: 14px; height: 14px; }
 .badge.dev::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #F0DC82; animation: pulse 1.2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
-.chk { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.25); display: grid; place-items: center; color: transparent; }
+.chk { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.25); display: grid; place-items: center; color: transparent; z-index: 2; }
+.chk svg.i { width: 16px; height: 16px; stroke-width: 2.5; }
 .tile.sel::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 3px var(--accent); background: rgba(0,0,0,.12); }
-.tile.sel .chk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); z-index: 1; }
-.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.tile.sel .chk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.empty { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 72px 16px; color: var(--ink-2); }
+.empty h1 { margin: 6px 0 0; color: var(--ink); font-size: 1.5rem; }
+.empty p { max-width: 32ch; }
 
-/* select mode action bar */
-.actions { flex: none; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 4px; padding: 8px 8px 20px; background: var(--surface); box-shadow: 0 -8px 24px -12px rgba(0,0,0,.35); border-top: 1px solid var(--line); }
-.act { font: inherit; font-size: .8125rem; background: none; border: 0; color: var(--accent); min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 3px; border-radius: 8px; }
-.act small { font-size: .75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* select-mode action bar */
+.actions { flex: none; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 4px; padding: 8px 8px 12px; background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgba(0,0,0,.35); position: relative; z-index: 2; }
+.act { background: none; border: 0; color: var(--accent); min-height: 52px; display: grid; justify-items: center; align-content: center; gap: 3px; border-radius: 8px; font-size: .8125rem; }
+.act small { font-size: .75rem; color: var(--ink-3); }
 .act.danger { color: var(--danger); }
 .act[disabled] { color: var(--ink-3); opacity: .55; }
 
-/* sheets, dialogs, toasts */
-.dim { position: absolute; inset: 0; background: var(--scrim); }
-.bottomsheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--surface); border-radius: 12px 12px 0 0; padding: 8px 18px 24px; display: grid; gap: 12px; box-shadow: 0 -12px 32px -10px rgba(0,0,0,.4); }
+/* dialogs and sheets (the app's <dialog class="sheet"> and <dialog class="dlg">) */
+.dim { position: absolute; inset: 0; background: var(--scrim); z-index: 40; }
+.msheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; background: var(--surface); border-radius: 12px 12px 0 0; padding: 8px 18px 20px; display: grid; gap: 12px; }
+.mdlg { position: absolute; left: 22px; right: 22px; top: 50%; transform: translateY(-50%); z-index: 41; background: var(--surface); border-radius: 12px; padding: 18px 18px 14px; display: grid; gap: 10px; }
 .grab { width: 36px; height: 4px; border-radius: 4px; background: var(--line); justify-self: center; }
-.bottomsheet h3, .dialog h3 { margin: 4px 0 0; font-size: 1.125rem; font-weight: 650; text-wrap: balance; }
-.meta { color: var(--ink-2); font-size: .9375rem; font-variant-numeric: tabular-nums; }
-.howto { margin: 0; font-size: .9375rem; color: var(--ink-2); background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
-.btn { font: inherit; font-size: 1rem; font-weight: 600; min-height: 48px; border-radius: 8px; border: 0; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.msheet h3, .mdlg h3 { margin: 4px 0 0; font-size: 1.125rem; font-weight: 650; }
+.msheet p, .mdlg p { color: var(--ink-2); font-size: .9375rem; }
+.howto { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.btn { font-size: 1rem; font-weight: 600; min-height: 48px; border-radius: 8px; border: 0; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.wide { width: 100%; }
 .btn.primary { background: var(--accent); color: var(--accent-ink); }
 .btn.plain { background: transparent; color: var(--accent); }
 .btn.quiet { background: var(--surface-2); color: var(--ink); }
 .btn.danger { background: var(--danger); color: var(--surface); }
-.dialog { position: absolute; left: 22px; right: 22px; top: 50%; transform: translateY(-50%); background: var(--surface); border-radius: 12px; padding: 18px 18px 12px; display: grid; gap: 10px; box-shadow: 0 20px 48px -12px rgba(0,0,0,.5); }
-.dialog p { margin: 0; color: var(--ink-2); font-size: .9375rem; }
-.dialog .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-.toast { position: absolute; left: 14px; right: 14px; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border-radius: 10px; background: #26292D; color: #F2F2F2; font-size: .875rem; box-shadow: 0 10px 28px -10px rgba(0,0,0,.6); }
-.toast .tbtn { color: #C9CCFA; min-height: 36px; font-size: .875rem; margin-left: auto; }
+.btn[disabled] { opacity: .5; }
 
-/* viewer */
+/* whole-page states */
+.offline { position: absolute; inset: 0; z-index: 60; background: var(--scrim); display: grid; place-items: center; padding: 22px; }
+.card { width: 100%; background: var(--surface); border-radius: 12px; padding: 22px 18px 16px; display: grid; gap: 10px; justify-items: start; box-shadow: 0 20px 48px -12px rgba(0,0,0,.5); }
+.card h2 { font-size: 1.125rem; }
+.card p { color: var(--ink-2); }
+.card .btn { width: 100%; }
+.card .ico { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; color: var(--ink-2); }
+
+/* viewer (always dark) */
 .screen.viewer { background: var(--viewer-bg); color: var(--viewer-ink); }
+.screen.viewer .sysbar { position: relative; z-index: 3; }
+.vphoto { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); aspect-ratio: 16 / 9; max-width: 100%; }
+.vphoto.asprint { aspect-ratio: 3 / 2; filter: saturate(1.6) contrast(1.35); }
+.vphoto.asprint::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.28) 34%, transparent 36%), radial-gradient(rgba(255,255,255,.22) 34%, transparent 36%); background-size: 3px 3px, 3px 3px; background-position: 0 0, 1.5px 1.5px; }
 .vtop, .vbot { position: absolute; left: 0; right: 0; display: flex; align-items: center; z-index: 2; }
 .vtop { top: 30px; padding: 4px 6px 30px; background: linear-gradient(rgba(0,0,0,.65), transparent); justify-content: space-between; }
-.vtop .when { font-size: .9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vtop .when { font-size: .9375rem; font-weight: 600; }
 .vtop .tbtn, .vbot .act { color: var(--viewer-ink); }
-.vbot { bottom: 0; padding: 30px 6px 22px; background: linear-gradient(transparent, rgba(0,0,0,.7)); display: grid; grid-template-columns: repeat(3, 1fr); }
+.vbot { bottom: 0; padding: 30px 6px 16px; background: linear-gradient(transparent, rgba(0,0,0,.7)); display: grid; grid-template-columns: repeat(3, 1fr); }
 .vbot .act.danger { color: #F7A3A7; }
-.vphoto { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); aspect-ratio: 16 / 9; max-width: 100%; }
-.counter { position: absolute; top: 92px; left: 0; right: 0; text-align: center; font-size: .75rem; color: rgba(242,242,242,.7); z-index: 2; font-variant-numeric: tabular-nums; }
+.vmode { position: absolute; top: 108px; left: 50%; transform: translateX(-50%); z-index: 2; background: rgba(38,41,45,.85); }
+.vmode span { color: rgba(242,242,242,.8); min-width: 64px; }
+.vmode input:checked + span { background: rgba(242,242,242,.95); color: #1B1D20; }
+.counter { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-size: .75rem; color: rgba(242,242,242,.7); z-index: 2; }
+.tip { position: absolute; left: 14px; right: 14px; bottom: 110px; z-index: 3; background: rgba(38,41,45,.95); border-radius: 10px; padding: 10px 12px; font-size: .875rem; display: flex; align-items: center; gap: 8px; }
+.tip .tbtn { color: #C9CCFA; margin-left: auto; min-height: 32px; }
 
 /* settings */
-.settings { flex: 1; overflow: hidden; padding: 0 12px 16px; display: flex; flex-direction: column; gap: 6px; }
-.settings > * { flex-shrink: 0; }
-.glabel { font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); padding: 12px 6px 2px; }
+.settings { flex: 1; min-height: 0; overflow: hidden; padding: 0 12px 32px; display: grid; gap: 6px; align-content: start; grid-auto-rows: max-content; /* the frame cuts the page off; the rows keep their height */ }
+.glabel { font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); padding: 14px 6px 2px; }
+details.adv summary { list-style: revert; }
 .group { background: var(--surface); border-radius: 8px; overflow: hidden; }
-.row2 { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 11px 14px; min-height: 48px; border-top: 1px solid var(--line); font-size: .9375rem; }
-.row2:first-child { border-top: 0; }
-.row2 .v { justify-self: end; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; text-align: right; }
+.row2 { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 11px 14px; min-height: 48px; border-top: 1px solid var(--line); font-size: .9375rem; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: inherit; text-align: left; }
+.group > .row2:first-child { border-top: 0; }
+.row2 .v { justify-self: end; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; text-align: right; }
 .row2.stack { grid-template-columns: 1fr; gap: 6px; }
-.meter { width: 96px; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
-.meter i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
-.ok { color: var(--ok); }
-.thumb { width: 38px; height: 25px; border-radius: 3px; position: relative; overflow: hidden; }
-.switch { width: 46px; height: 28px; border-radius: 999px; background: var(--surface-2); position: relative; border: 1px solid var(--line); }
-.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
-.switch.on { background: var(--accent); border-color: var(--accent); }
-.switch.on::after { left: 20px; background: var(--accent-ink); }
-.segs { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 8px; padding: 2px; font-size: .875rem; }
-.segs span { padding: 5px 10px; border-radius: 6px; text-align: center; color: var(--ink-2); }
-.segs span.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
-.foot { font-size: .8125rem; color: var(--ink-3); padding: 4px 6px 0; }
+.rowhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .sub { font-size: .8125rem; color: var(--ink-3); }
-
-/* offline card */
-.card { position: absolute; left: 18px; right: 18px; top: 50%; transform: translateY(-50%); background: var(--surface); border-radius: 12px; padding: 22px 18px 16px; display: grid; gap: 10px; justify-items: start; box-shadow: 0 20px 48px -12px rgba(0,0,0,.5); }
-.card .ico { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; color: var(--ink-2); }
-.card p { margin: 0; color: var(--ink-2); font-size: .9375rem; }
-.card .btn { width: 100%; }
+.foot { font-size: .8125rem; color: var(--ink-3); padding: 4px 6px 0; }
+.meter { width: 96px; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; display: inline-block; }
+.meter.wide { width: 100%; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.ok { color: var(--ok-ink); }
+.thumb { width: 38px; height: 25px; border-radius: 3px; display: inline-block; }
+input.switch { appearance: none; -webkit-appearance: none; width: 46px; height: 28px; border-radius: 999px; background: var(--surface-2); position: relative; border: 1px solid var(--line); margin: 0; flex: none; }
+input.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+input.switch:checked { background: var(--accent); border-color: var(--accent); }
+input.switch:checked::after { left: 20px; background: var(--accent-ink); }
+.screen select { font-size: 1rem; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; padding: 0 8px; background: var(--bg); color: var(--ink); }
+.segs { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 8px; padding: 2px; font-size: .875rem; }
+.segs label { position: relative; }
+.segs input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.segs span { display: block; padding: 6px 10px; border-radius: 6px; text-align: center; color: var(--ink-2); }
+.segs input:checked + span { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.nets, .checks { list-style: none; padding: 0; display: grid; gap: 4px; }
+.nets li { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 40px; }
+.checks li { display: grid; grid-template-columns: 20px 1fr; gap: 2px 8px; font-size: .875rem; }
+.checks .pass { color: var(--ok-ink); }
+.legend { list-style: none; padding: 0; display: grid; gap: 10px; }
+.legend li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: .9375rem; color: var(--ink-2); }
+.legend b { color: var(--ink); display: block; }
+.lamp { width: 18px; height: 18px; border-radius: 50%; margin: 3px; background: #2fb54b; box-shadow: 0 0 8px #4ade80; }
+.lamp[data-p="off"] { background: var(--surface-2); box-shadow: none; }
+.lamp[data-p="wait"] { animation: l-wait 1s steps(1) infinite; }
+.lamp[data-p="wink"] { animation: l-wink 2s steps(1) infinite; }
+@keyframes l-wait { 50% { opacity: .1; } }
+@keyframes l-wink { 80% { opacity: .1; } }
 
 /* placeholder photos: gradient "scenes" standing in for real photos */
 .p1 { background: linear-gradient(180deg,#9cc2e6 0 52%,#e9d7a9 52% 70%,#6fa3b8 70%); }
@@ -238,7 +286,7 @@ svg.i.sm { width: 16px; height: 16px; }
 .p14 { background: radial-gradient(circle at 75% 25%,#fff4c2 0 7%,transparent 8%),linear-gradient(180deg,#87b6e0,#d6e7f3 60%,#9fb88a 60%); }
 .p15 { background: linear-gradient(180deg,#2b2233,#6b3c55 55%,#e2a46e); }
 
-@media (prefers-reduced-motion: reduce) { .badge.dev::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .badge.dev::before, .lamp { animation: none; } }
 footer { color: var(--page-muted); font-size: .8125rem; border-top: 1px solid var(--page-line); padding-top: 14px; }
 footer code { font-family: var(--font-mono); font-size: .75rem; }
 </style>
@@ -254,18 +302,17 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
   <symbol id="i-display" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M12 8.5v6M9.5 12l2.5 2.5 2.5-2.5"/></symbol>
   <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></symbol>
   <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="8.5" height="5" rx=".6" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 7-10h-5l1-8z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2h.01"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M5.5 12.5a9.5 9.5 0 0 1 4-2.3M8.5 16a5 5 0 0 1 4.5-1.3M2.5 9a14 14 0 0 1 4.3-2.8M12 5a14 14 0 0 1 9.5 4"/><circle cx="12" cy="19.5" r=".8"/></symbol>
 </svg>
 
 <div class="wrap">
   <header class="intro">
     <div class="brand"><span class="strip lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
     <h1>Inkstant gallery, screen by screen</h1>
-    <p>What a phone sees when it opens the camera's share-mode gallery: layout, colours, type and wording. The photos are placeholders. System fonts only, because the camera's own Wi-Fi has no internet.</p>
+    <p>What a phone sees when it opens the camera's share-mode gallery: layout, colours, type and wording, kept in step with the real gallery in <code>src/inkstant/gallery</code>. The photos and numbers are placeholders. System fonts only, because the camera's own Wi-Fi has no internet.</p>
     <div class="inks" aria-label="The display panel's six inks, with their panel colour codes">
       <span><b style="background:var(--ink-k)"></b>Black · 0</span>
       <span><b style="background:var(--ink-w)"></b>White · 1</span>
@@ -284,86 +331,161 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
     </div>
   </header>
 
-  <main class="sheet">
-    <!-- 1 Gallery -->
+  <main class="board">
     <figure>
       <div class="phone"><div class="screen">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar">
-          <span class="title"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Inkstant</span>
-          <button class="tbtn" type="button">Select</button>
-          <button class="tbtn ink" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
-          <button class="tbtn ink" type="button" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
-        </div>
-        <div class="status">1,284 photos <span class="dot">·</span> <svg class="i sm"><use href="#i-battery"/></svg> 72% <span class="dot">·</span> <svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</div>
-        <div class="banner warn" role="status"><svg class="i sm"><use href="#i-warn"/></svg><span>Storage low: about 240 photos left.</span></div>
-        <div class="scroll">
-          <div class="day"><b>Today</b><span>14</span></div>
-          <div class="grid">
-            <div class="tile"><div class="ph p2"></div><span class="badge dev">Developing</span></div>
-            <div class="tile"><div class="ph p1"></div></div>
-            <div class="tile"><div class="ph p6"></div></div>
-            <div class="tile"><div class="ph p14"></div><span class="badge"><svg class="i sm"><use href="#i-display"/></svg>On camera</span></div>
-            <div class="tile"><div class="ph p3"></div></div>
-            <div class="tile"><div class="ph p11"></div></div>
-            <div class="tile"><div class="ph p12"></div></div>
-            <div class="tile"><div class="ph p9"></div></div>
-            <div class="tile"><div class="ph p5"></div></div>
+        <header class="appbar">
+          <div class="bar">
+            <span class="title"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Inkstant</span>
+            <button class="tbtn" type="button">Select</button>
+            <button class="tbtn ink" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+            <button class="tbtn ink" type="button" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
           </div>
-          <div class="day"><b>Yesterday</b><span>6</span></div>
-          <div class="grid">
-            <div class="tile"><div class="ph p7"></div></div>
-            <div class="tile"><div class="ph p15"></div></div>
-            <div class="tile"><div class="ph p4"></div></div>
-            <div class="tile"><div class="ph p10"></div></div>
-            <div class="tile"><div class="ph p13"></div></div>
-            <div class="tile"><div class="ph p8"></div></div>
-          </div>
-          <div class="day"><b>Mon 12 Oct</b><span>23</span></div>
-          <div class="grid">
-            <div class="tile"><div class="ph p1"></div></div>
-            <div class="tile"><div class="ph p3"></div></div>
-            <div class="tile"><div class="ph p2"></div></div>
-          </div>
-          <div class="fade"></div>
-        </div>
+          <div class="status"><span>1,284 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+          <div class="banners"><div class="banner warn" role="status"><svg class="i"><use href="#i-warn"/></svg><span class="txt">Storage low: about 114 photos left.</span></div></div>
+        </header>
+        <main class="scroll">
+          <section>
+            <h2 class="day"><b>Today</b><span class="dcount">14</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p2"></div><span class="badge dev">Developing</span></div>
+              <div class="tile"><div class="ph p1"></div></div>
+              <div class="tile"><div class="ph p6"></div></div>
+              <div class="tile"><div class="ph p14"></div><span class="badge"><svg class="i"><use href="#i-display"/></svg>On camera</span></div>
+              <div class="tile"><div class="ph p3"></div></div>
+              <div class="tile"><div class="ph p11"></div></div>
+              <div class="tile"><div class="ph p12"></div></div>
+              <div class="tile"><div class="ph p9"></div></div>
+              <div class="tile"><div class="ph p5"></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Yesterday</b><span class="dcount">6</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p7"></div></div>
+              <div class="tile"><div class="ph p15"></div></div>
+              <div class="tile"><div class="ph p4"></div></div>
+              <div class="tile"><div class="ph p10"></div></div>
+              <div class="tile"><div class="ph p13"></div></div>
+              <div class="tile"><div class="ph p8"></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Mon, Oct 12</b><span class="dcount">23</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p1"></div></div>
+              <div class="tile"><div class="ph p3"></div></div>
+              <div class="tile"><div class="ph p2"></div></div>
+            </div>
+          </section>
+        </main>
       </div></div>
-      <figcaption><strong>Gallery</strong><span>Newest first, grouped by the camera's date. The first 60 photos come with the page; more load as you scroll. Badges show which photo is on the display module and which is developing.</span></figcaption>
+      <figcaption><strong>Gallery</strong><span>Newest first, grouped by the camera's date. The first 60 photos come with the page; more load as you scroll. Badges show which photo is on the display module and which is developing. The status line and any banners sit under the bar.</span></figcaption>
     </figure>
 
-    <!-- 2 Select mode -->
     <figure>
       <div class="phone"><div class="screen">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar">
-          <button class="tbtn" type="button" style="margin-left:-8px">Cancel</button>
-          <span class="title" style="margin:0 auto;font-size:1rem">3 selected</span>
-          <button class="tbtn" type="button">Select all</button>
-        </div>
-        <div class="scroll">
-          <div class="day"><b>Today</b><button class="tbtn" type="button">Deselect</button></div>
-          <div class="grid">
-            <div class="tile sel"><div class="ph p2"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p1"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile"><div class="ph p6"></div><span class="chk"></span></div>
-            <div class="tile sel"><div class="ph p14"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile"><div class="ph p3"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p11"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p12"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p9"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p5"></div><span class="chk"></span></div>
+        <header class="appbar">
+          <div class="bar">
+            <span class="title"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Inkstant</span>
+            <button class="tbtn" type="button">Select</button>
+            <button class="tbtn ink" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+            <button class="tbtn ink" type="button" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
           </div>
-          <div class="day"><b>Yesterday</b><button class="tbtn" type="button">Select</button></div>
-          <div class="grid">
-            <div class="tile"><div class="ph p7"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p15"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p4"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p10"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p13"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p8"></div><span class="chk"></span></div>
-          </div>
-          <div class="fade"></div>
+          <div class="status"><span>1,284 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+        </header>
+        <main class="scroll">
+          <section>
+            <h2 class="day"><b>Today</b><span class="dcount">14</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p2"></div><span class="badge dev">Developing</span></div>
+              <div class="tile"><div class="ph p1"></div></div>
+              <div class="tile"><div class="ph p6"></div></div>
+              <div class="tile"><div class="ph p14"></div><span class="badge"><svg class="i"><use href="#i-display"/></svg>On camera</span></div>
+              <div class="tile"><div class="ph p3"></div></div>
+              <div class="tile"><div class="ph p11"></div></div>
+              <div class="tile"><div class="ph p12"></div></div>
+              <div class="tile"><div class="ph p9"></div></div>
+              <div class="tile"><div class="ph p5"></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Yesterday</b><span class="dcount">6</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p7"></div></div>
+              <div class="tile"><div class="ph p15"></div></div>
+              <div class="tile"><div class="ph p4"></div></div>
+              <div class="tile"><div class="ph p10"></div></div>
+              <div class="tile"><div class="ph p13"></div></div>
+              <div class="tile"><div class="ph p8"></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Mon, Oct 12</b><span class="dcount">23</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p1"></div></div>
+              <div class="tile"><div class="ph p3"></div></div>
+              <div class="tile"><div class="ph p2"></div></div>
+            </div>
+          </section>
+        </main>
+        <div class="menu" role="menu">
+          <button role="menuitem" type="button"><svg class="i"><use href="#i-download"/></svg>Download all…</button>
+          <button role="menuitem" type="button"><svg class="i"><use href="#i-calendar"/></svg>Jump to month…</button>
+          <button role="menuitem" type="button"><svg class="i"><use href="#i-wifi"/></svg>Stop sharing</button>
         </div>
+      </div></div>
+      <figcaption><strong>More menu</strong><span>The ⋯ button: download everything as one ZIP, jump to a month, or stop sharing from the phone.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar selbar">
+            <button class="tbtn" type="button">Cancel</button>
+            <span class="seltitle">3 selected</span>
+            <button class="tbtn" type="button">Select all</button>
+          </div>
+          <div class="status"><span>1,284 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+        </header>
+        <main class="scroll">
+          <section>
+            <h2 class="day"><b>Today</b><span class="dcount">14</span><button class="tbtn dsel" type="button">Select</button></h2>
+            <div class="grid">
+              <div class="tile sel"><div class="ph p2"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p1"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p6"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p14"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p3"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p11"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p12"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p9"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p5"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Yesterday</b><span class="dcount">6</span><button class="tbtn dsel" type="button">Select</button></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p7"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p15"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p4"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p10"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p13"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p8"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Mon, Oct 12</b><span class="dcount">23</span><button class="tbtn dsel" type="button">Select</button></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p1"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p3"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p2"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+        </main>
         <div class="actions">
           <button class="act" type="button"><svg class="i"><use href="#i-download"/></svg>Download<small>12 MB</small></button>
           <button class="act" type="button" disabled><svg class="i"><use href="#i-display"/></svg>Show on camera</button>
@@ -373,51 +495,66 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
       <figcaption><strong>Select mode</strong><span>Tap photos, or select a whole day from its header. Download shows the total size. Show on camera needs exactly one photo, so it's greyed out here.</span></figcaption>
     </figure>
 
-    <!-- 3 Download sheet -->
     <figure>
       <div class="phone"><div class="screen">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar">
-          <button class="tbtn" type="button" style="margin-left:-8px">Cancel</button>
-          <span class="title" style="margin:0 auto;font-size:1rem">23 selected</span>
-          <button class="tbtn" type="button">Select all</button>
-        </div>
-        <div class="scroll">
-          <div class="day"><b>Mon 12 Oct</b><button class="tbtn" type="button">Deselect</button></div>
-          <div class="grid">
-            <div class="tile sel"><div class="ph p1"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p3"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p2"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p12"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p13"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p9"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
+        <header class="appbar">
+          <div class="bar selbar">
+            <button class="tbtn" type="button">Cancel</button>
+            <span class="seltitle">23 selected</span>
+            <button class="tbtn" type="button">Select all</button>
           </div>
+          <div class="status"><span>1,284 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+        </header>
+        <main class="scroll">
+          <section>
+            <h2 class="day"><b>Mon, Oct 12</b><span class="dcount">23</span><button class="tbtn dsel" type="button">Deselect</button></h2>
+            <div class="grid">
+              <div class="tile sel"><div class="ph p1"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p3"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p2"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p12"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p13"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p9"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p5"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p14"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p6"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+        </main>
+        <div class="actions">
+          <button class="act" type="button"><svg class="i"><use href="#i-download"/></svg>Download<small>92 MB</small></button>
+          <button class="act" type="button" disabled><svg class="i"><use href="#i-display"/></svg>Show on camera</button>
+          <button class="act danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
         </div>
         <div class="dim"></div>
-        <div class="bottomsheet" role="dialog" aria-labelledby="dl-title">
-          <span class="grab"></span>
+        <div class="msheet" role="dialog" aria-labelledby="dl-title">
+          <div class="grab" aria-hidden="true"></div>
           <h3 id="dl-title">Download 23 photos</h3>
-          <div class="meta">92 MB · about 30 seconds</div>
+          <p class="meta">92 MB · about 40 seconds</p>
           <p class="howto">Safari saves one ZIP file to Files → Downloads. Open it there, then select the photos and tap Share → Save Images.</p>
-          <button class="btn primary" type="button"><svg class="i"><use href="#i-download"/></svg>Download ZIP</button>
-          <button class="btn plain" type="button">Cancel</button>
+          <button class="btn primary wide" type="button">Download ZIP</button>
+          <button class="btn plain wide" type="button">Cancel</button>
         </div>
       </div></div>
       <figcaption><strong>Download sheet</strong><span>Size and time before anything starts, and instructions for the phone in hand (this is the iPhone version). A single photo skips the ZIP.</span></figcaption>
     </figure>
 
-    <!-- 4 Viewer -->
     <figure>
       <div class="phone"><div class="screen viewer">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <div class="vphoto p14" role="img" aria-label="Photo, Thu, Oct 15, 14:30"></div>
         <div class="vtop">
           <button class="tbtn" type="button" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
-          <span class="when">Thu 15 Oct · 14:30</span>
-          <button class="tbtn" type="button" aria-label="Photo info"><svg class="i"><use href="#i-info"/></svg></button>
+          <span class="when">Thu, Oct 15 · 14:30</span>
+          <button class="tbtn" type="button" aria-label="Info"><svg class="i"><use href="#i-info"/></svg></button>
         </div>
-        <div class="counter">Photo 4 of 1,284</div>
-        <div class="vphoto p14" role="img" aria-label="Photo, Thursday 15 October, 14:30"></div>
-        <div class="toast" style="bottom:118px"><svg class="i sm"><use href="#i-info"/></svg><span>Press and hold the photo to save it to your phone.</span><button class="tbtn" type="button">Got it</button></div>
+        <p class="counter">Photo 4 of 1,284</p>
+        <div class="vmode segs" role="radiogroup" aria-label="Show">
+          <label><input type="radio" name="vmode-photo" value="photo" checked><span>Photo</span></label>
+          <label><input type="radio" name="vmode-photo" value="print"><span>Print</span></label>
+        </div>
+        <p class="tip">Press and hold the photo to save it to your phone. <button class="tbtn" type="button">OK</button></p>
         <div class="vbot">
           <button class="act" type="button"><svg class="i"><use href="#i-display"/></svg>Show on camera</button>
           <button class="act" type="button"><svg class="i"><use href="#i-download"/></svg>Download</button>
@@ -427,104 +564,350 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
       <figcaption><strong>Photo viewer</strong><span>Always dark. The full photo is a plain image, so press-and-hold saves it. Swipe for the next one; pinch-zoom stays on. The tip shows once per phone.</span></figcaption>
     </figure>
 
-    <!-- 5 Settings -->
     <figure>
-      <div class="phone"><div class="screen">
+      <div class="phone"><div class="screen viewer">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar" style="padding-left:4px">
-          <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
-          <span class="title" style="position:absolute;left:0;right:0;justify-content:center;pointer-events:none">Settings</span>
+        <div class="vphoto p14 asprint" role="img" aria-label="Photo, Thu, Oct 15, 14:30"></div>
+        <div class="vtop">
+          <button class="tbtn" type="button" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+          <span class="when">Thu, Oct 15 · 14:30</span>
+          <button class="tbtn" type="button" aria-label="Info"><svg class="i"><use href="#i-info"/></svg></button>
         </div>
-        <div class="settings">
-          <div class="glabel">Camera</div>
-          <div class="group">
-            <div class="row2"><span>Battery</span><span class="v"><span class="meter" aria-hidden="true"><i style="width:72%"></i></span>72% <svg class="i sm ok"><use href="#i-bolt"/></svg></span></div>
-            <div class="row2"><span>Display</span><span class="v">Module in <span class="thumb p14" aria-hidden="true"></span></span></div>
-            <div class="row2"><span>Camera</span><span class="v">Ready</span></div>
-            <div class="row2"><span>Light</span><span class="v">What it means <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2 stack"><div style="display:flex;justify-content:space-between;gap:12px"><span>Sharing</span><span class="v" style="color:var(--ink-2)">Camera Wi-Fi “Inkstant-4F2A”</span></div><span class="sub">Turns off after 10 min without use</span><button class="btn quiet" type="button" style="min-height:40px">Stop sharing</button></div>
-          </div>
-          <div class="glabel">Slideshow</div>
-          <div class="group">
-            <div class="row2"><span>Slideshow</span><span class="v"><span class="switch on" role="img" aria-label="On"></span></span></div>
-            <div class="row2"><span>Change picture every</span><span class="v">1 hour <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2"><span>Order</span><span class="v"><span class="segs"><span class="on">Shuffle</span><span>Newest</span></span></span></div>
-            <div class="row2"><span>Quiet hours</span><span class="v"><span class="switch" role="img" aria-label="Off"></span></span></div>
-          </div>
-          <div class="glabel">Power</div>
-          <div class="group">
-            <div class="row2"><span>Sleep after</span><span class="v">5 min <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2"><span>Turn off after</span><span class="v">10 min <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2"><span>Battery saver</span><span class="v"><span class="switch" role="img" aria-label="Off"></span></span></div>
-            <div class="row2"><span>Turn on at 20%</span><span class="v"><span class="switch on" role="img" aria-label="On"></span></span></div>
-          </div>
+        <p class="counter">Photo 4 of 1,284</p>
+        <div class="vmode segs" role="radiogroup" aria-label="Show">
+          <label><input type="radio" name="vmode-print" value="photo"><span>Photo</span></label>
+          <label><input type="radio" name="vmode-print" value="print" checked><span>Print</span></label>
+        </div>
+        <div class="vbot">
+          <button class="act" type="button"><svg class="i"><use href="#i-display"/></svg>Show on camera</button>
+          <button class="act" type="button"><svg class="i"><use href="#i-download"/></svg>Download</button>
+          <button class="act danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
         </div>
       </div></div>
-      <figcaption><strong>Settings</strong><span>One page of grouped settings. Toggles and choices save as you change them. Power holds sleep, turn-off and the battery saver; below it: Wi-Fi, date &amp; time, storage, software, advanced.</span></figcaption>
+      <figcaption><strong>Photo viewer: print</strong><span>Print shows the 600 × 400 picture as the display module shows it, in its six colours. Download then saves that picture. The pattern here stands in for the real dither.</span></figcaption>
     </figure>
 
-    <!-- 5b Settings, scrolled to Power -->
     <figure>
       <div class="phone"><div class="screen">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar" style="padding-left:4px">
-          <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
-          <span class="title" style="position:absolute;left:0;right:0;justify-content:center;pointer-events:none">Settings</span>
-        </div>
-        <div class="settings">
-          <div aria-hidden="true" style="margin-top:-298px"></div>
-          <div class="glabel">Camera</div>
+        <header class="appbar">
+          <div class="bar">
+            <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
+            <h1 class="ctitle">Settings</h1>
+          </div>
+        </header>
+        <main class="settings">
+          <h2 class="glabel">Camera</h2>
           <div class="group">
-            <div class="row2"><span>Battery</span><span class="v"><span class="meter" aria-hidden="true"><i style="width:72%"></i></span>72% <svg class="i sm ok"><use href="#i-bolt"/></svg></span></div>
-            <div class="row2"><span>Display</span><span class="v">Module in <span class="thumb p14" aria-hidden="true"></span></span></div>
+            <div class="row2"><span>Battery</span><span class="v"><span class="meter" aria-hidden="true"><i style="width:72%"></i></span>72%<span class="ok" aria-label="charging"> ⚡</span></span></div>
+            <div class="row2"><span>Display</span><span class="v">Module in · <span class="thumb p14" aria-hidden="true"></span></span></div>
             <div class="row2"><span>Camera</span><span class="v">Ready</span></div>
-            <div class="row2"><span>Light</span><span class="v">What it means <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2 stack"><div style="display:flex;justify-content:space-between;gap:12px"><span>Sharing</span><span class="v" style="color:var(--ink-2)">Camera Wi-Fi “Inkstant-4F2A”</span></div><span class="sub">Turns off after 10 min without use</span><button class="btn quiet" type="button" style="min-height:40px">Stop sharing</button></div>
+            <div class="row2 stack">
+              <div class="rowhead"><span>Sharing</span><span class="v">Camera Wi-Fi “Inkstant-4F2A”</span></div>
+              <span class="sub">Stays on while charging</span>
+              <button class="btn quiet" type="button">Stop sharing</button>
+            </div>
+            <button class="row2 linkrow" type="button"><span>Light</span><span class="v">What it means <svg class="i sm"><use href="#i-chevron"/></svg></span></button>
           </div>
-          <div class="glabel">Slideshow</div>
+          <h2 class="glabel">Slideshow</h2>
           <div class="group">
-            <div class="row2"><span>Slideshow</span><span class="v"><span class="switch on" role="img" aria-label="On"></span></span></div>
-            <div class="row2"><span>Change picture every</span><span class="v">1 hour <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2"><span>Order</span><span class="v"><span class="segs"><span class="on">Shuffle</span><span>Newest</span></span></span></div>
-            <div class="row2"><span>Quiet hours</span><span class="v"><span class="switch" role="img" aria-label="Off"></span></span></div>
+            <label class="row2"><span>Slideshow</span><span class="v"><input type="checkbox" role="switch" class="switch" checked></span></label>
+            <label class="row2"><span>Change picture every</span><span class="v"><select><option>5 min</option><option>10 min</option><option>15 min</option><option>30 min</option><option selected>1 hour</option><option>2 hours</option><option>3 hours</option><option>6 hours</option><option>12 hours</option><option>24 hours</option></select></span></label>
+            <div class="row2"><span>Order</span><span class="v"><span class="segs" role="radiogroup" aria-label="Order">
+              <label><input type="radio" name="order-1" checked><span>Shuffle</span></label>
+              <label><input type="radio" name="order-1"><span>Newest first</span></label>
+            </span></span></div>
+            <label class="row2"><span>Quiet hours</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
           </div>
-          <div class="glabel">Power</div>
+          <p class="foot">While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the print off first to keep its photo.</p>
+          <h2 class="glabel">Power</h2>
           <div class="group">
-            <div class="row2"><span>Sleep after</span><span class="v">5 min <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2"><span>Turn off after</span><span class="v">10 min <svg class="i sm"><use href="#i-chevron"/></svg></span></div>
-            <div class="row2"><span>Battery saver</span><span class="v"><span class="switch" role="img" aria-label="Off"></span></span></div>
-            <div class="row2"><span>Turn on at 20%</span><span class="v"><span class="switch on" role="img" aria-label="On"></span></span></div>
+            <label class="row2"><span>Sleep after</span><span class="v"><select><option>1 min</option><option>2 min</option><option>3 min</option><option selected>5 min</option><option>10 min</option><option>15 min</option><option>Never</option></select></span></label>
+            <label class="row2"><span>Turn off after</span><span class="v"><select><option>1 min</option><option>2 min</option><option>5 min</option><option selected>10 min</option><option>15 min</option><option>20 min</option><option>30 min</option><option>45 min</option><option>60 min</option></select></span></label>
+            <div class="row2 stack">
+              <label class="rowhead"><span>Battery saver</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+              <span class="sub">Off</span>
+            </div>
+            <label class="row2"><span>Turn on at 20%</span><span class="v"><input type="checkbox" role="switch" class="switch" checked></span></label>
+            <label class="row2"><span>Stop sharing after</span><span class="v"><select><option>5 min</option><option selected>10 min</option><option>15 min</option><option>20 min</option><option>30 min</option><option>45 min</option><option>60 min</option></select></span></label>
+            <label class="row2"><span>Turn off at</span><span class="v"><select><option>4% battery</option><option selected>5% battery</option><option>8% battery</option><option>10% battery</option><option>15% battery</option><option>20% battery</option></select></span></label>
+            <div class="row2 stack">
+              <label class="rowhead"><span>Limit charging to about 80%</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+              <span class="sub">Helps the battery last more years. Each charge runs about a fifth shorter.</span>
+            </div>
           </div>
+          <p class="foot">Asleep, the camera takes about a second longer to shoot. The battery saver sleeps after 1 min, turns off after 5, and stops sharing after 5 min.</p>
+        </main>
+      </div></div>
+      <figcaption><strong>Settings</strong><span>One page of grouped settings. Toggles and choices save as you change them. The Camera rows show the battery, the print and sharing as they are now.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar">
+            <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
+            <h1 class="ctitle">Settings</h1>
+          </div>
+        </header>
+        <main class="settings">
+          <h2 class="glabel">Power</h2>
+          <div class="group">
+            <label class="row2"><span>Sleep after</span><span class="v"><select><option>1 min</option><option>2 min</option><option>3 min</option><option selected>5 min</option><option>10 min</option><option>15 min</option><option>Never</option></select></span></label>
+            <label class="row2"><span>Turn off after</span><span class="v"><select><option>1 min</option><option>2 min</option><option>5 min</option><option selected>10 min</option><option>15 min</option><option>20 min</option><option>30 min</option><option>45 min</option><option>60 min</option></select></span></label>
+            <div class="row2 stack">
+              <label class="rowhead"><span>Battery saver</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+              <span class="sub">Off</span>
+            </div>
+            <label class="row2"><span>Turn on at 20%</span><span class="v"><input type="checkbox" role="switch" class="switch" checked></span></label>
+            <label class="row2"><span>Stop sharing after</span><span class="v"><select><option>5 min</option><option selected>10 min</option><option>15 min</option><option>20 min</option><option>30 min</option><option>45 min</option><option>60 min</option></select></span></label>
+            <label class="row2"><span>Turn off at</span><span class="v"><select><option>4% battery</option><option selected>5% battery</option><option>8% battery</option><option>10% battery</option><option>15% battery</option><option>20% battery</option></select></span></label>
+            <div class="row2 stack">
+              <label class="rowhead"><span>Limit charging to about 80%</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+              <span class="sub">Helps the battery last more years. Each charge runs about a fifth shorter.</span>
+            </div>
+          </div>
+          <p class="foot">Asleep, the camera takes about a second longer to shoot. The battery saver sleeps after 1 min, turns off after 5, and stops sharing after 5 min.</p>
+          <h2 class="glabel">Wi-Fi</h2>
+          <div class="group">
+            <div class="row2 stack">
+              <span>Home networks</span>
+              <ul class="nets"><li><span>Home Wi-Fi</span><button class="tbtn small" type="button">Forget</button></li></ul>
+              <button class="btn quiet" type="button">Add network</button>
+            </div>
+            <div class="row2 stack">
+              <div class="rowhead"><span>Camera Wi-Fi</span><button class="tbtn" type="button">Change</button></div>
+              <span class="sub mono">Inkstant-4F2A</span>
+              <span class="sub">Password: <span class="mono">••••••••</span> <button class="tbtn small" type="button">Show</button></span>
+            </div>
+          </div>
+          <p class="foot">Changes apply the next time sharing starts. While sharing, double-tap the shutter button on the camera to switch between home Wi-Fi and the camera's own.</p>
+        </main>
+      </div></div>
+      <figcaption><strong>Settings: power</strong><span>The same page scrolled down. The camera sleeps after 5 idle minutes and turns off after 10. The battery saver turns itself on at 20%.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar">
+            <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
+            <h1 class="ctitle">Settings</h1>
+          </div>
+        </header>
+        <main class="settings">
+          <h2 class="glabel">Wi-Fi</h2>
+          <div class="group">
+            <div class="row2 stack">
+              <span>Home networks</span>
+              <ul class="nets"><li><span>Home Wi-Fi</span><button class="tbtn small" type="button">Forget</button></li></ul>
+              <button class="btn quiet" type="button">Add network</button>
+            </div>
+            <div class="row2 stack">
+              <div class="rowhead"><span>Camera Wi-Fi</span><button class="tbtn" type="button">Change</button></div>
+              <span class="sub mono">Inkstant-4F2A</span>
+              <span class="sub">Password: <span class="mono">••••••••</span> <button class="tbtn small" type="button">Show</button></span>
+            </div>
+          </div>
+          <p class="foot">Changes apply the next time sharing starts. While sharing, double-tap the shutter button on the camera to switch between home Wi-Fi and the camera's own.</p>
+          <h2 class="glabel">Date &amp; time</h2>
+          <div class="group">
+            <div class="row2"><span>Camera time</span><span class="v mono">09:41 · America/Los_Angeles</span></div>
+            <div class="row2 stack">
+              <button class="btn quiet" type="button">Use this phone's time</button>
+            </div>
+          </div>
+        </main>
+      </div></div>
+      <figcaption><strong>Settings: Wi-Fi and time</strong><span>Up to five home networks. The camera's own Wi-Fi name and password can be changed. The camera has no clock battery, so it can take the phone's time.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar">
+            <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
+            <h1 class="ctitle">Settings</h1>
+          </div>
+        </header>
+        <main class="settings">
+          <h2 class="glabel">Storage</h2>
+          <div class="group">
+            <div class="row2 stack">
+              <span class="meter wide"><i style="width:86%"></i></span>
+              <span class="sub">980 MB free · about 114 more photos</span>
+              <span class="sub">1,284 photos · 5.1 GB</span>
+            </div>
+          </div>
+          <h2 class="glabel">Software</h2>
+          <div class="group">
+            <div class="row2"><span>Version</span><span class="v mono">1.0.3</span></div>
+            <div class="row2 stack">
+              <button class="btn quiet" type="button" disabled>Check for updates</button>
+              <span class="sub">Needs internet. Share at home to update.</span>
+            </div>
+          </div>
+          <details class="adv">
+            <summary class="glabel">Advanced</summary>
+          </details>
+        </main>
+      </div></div>
+      <figcaption><strong>Settings: storage and software</strong><span>The end of the page. Updates need internet, so the button is greyed out on the camera's own Wi-Fi. Advanced is closed until tapped.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar">
+            <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
+            <h1 class="ctitle">Settings</h1>
+          </div>
+        </header>
+        <main class="settings">
+          <details class="adv" open>
+            <summary class="glabel">Advanced</summary>
+            <div class="group">
+              <div class="row2 stack">
+                <label class="rowhead"><span>Flip camera</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+                <span class="sub">For photos that come out upside down. Photos already taken stay as they are.</span>
+              </div>
+              <div class="row2 stack">
+                <label class="rowhead"><span>Flip display</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+                <span class="sub">For a picture that shows upside down on the print. It turns over straight away.</span>
+              </div>
+              <label class="row2"><span>Developer mode</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+              <div class="row2 stack">
+                <div class="rowhead"><span>Setup check</span><button class="tbtn" type="button">Run again</button></div>
+                <ul class="checks">
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar model · PiSugar 3</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar firmware · 1.2.4</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar soft_poweroff · true</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar soft_poweroff_shell · /usr/local/bin/inkstant-ctl power-button</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar auto_power_on · false</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar anti_mistouch · true</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar safe_shutdown_level · 3</span></li>
+                  <li><span class="pass" aria-label="Passed">✓</span><span>PiSugar safe_shutdown_delay · 10</span></li>
+                </ul>
+              </div>
+              <div class="row2"><span>Logs</span><span class="v"><button class="tbtn" type="button">Download logs</button></span></div>
+              <div class="row2 stack"><span>About</span><span class="sub mono">Raspberry Pi 3 Model B Plus Rev 1.3 · 10.42.0.1</span></div>
+            </div>
+          </details>
+        </main>
+      </div></div>
+      <figcaption><strong>Settings: advanced</strong><span>Advanced, opened: the two flips for another case, developer mode and the setup check, then logs and the board and address. The check list is cut short here: the real one has about twenty rows.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar">
+            <button class="tbtn" type="button"><svg class="i"><use href="#i-back"/></svg>Photos</button>
+            <h1 class="ctitle">Settings</h1>
+          </div>
+        </header>
+        <main class="settings">
+          <h2 class="glabel">Camera</h2>
+          <div class="group">
+            <div class="row2"><span>Battery</span><span class="v"><span class="meter" aria-hidden="true"><i style="width:72%"></i></span>72%<span class="ok" aria-label="charging"> ⚡</span></span></div>
+            <div class="row2"><span>Display</span><span class="v">Module in · <span class="thumb p14" aria-hidden="true"></span></span></div>
+            <div class="row2"><span>Camera</span><span class="v">Ready</span></div>
+            <div class="row2 stack">
+              <div class="rowhead"><span>Sharing</span><span class="v">Camera Wi-Fi “Inkstant-4F2A”</span></div>
+              <span class="sub">Stays on while charging</span>
+              <button class="btn quiet" type="button">Stop sharing</button>
+            </div>
+            <button class="row2 linkrow" type="button"><span>Light</span><span class="v">What it means <svg class="i sm"><use href="#i-chevron"/></svg></span></button>
+          </div>
+          <h2 class="glabel">Slideshow</h2>
+          <div class="group">
+            <label class="row2"><span>Slideshow</span><span class="v"><input type="checkbox" role="switch" class="switch" checked></span></label>
+            <label class="row2"><span>Change picture every</span><span class="v"><select><option>5 min</option><option>10 min</option><option>15 min</option><option>30 min</option><option selected>1 hour</option><option>2 hours</option><option>3 hours</option><option>6 hours</option><option>12 hours</option><option>24 hours</option></select></span></label>
+            <div class="row2"><span>Order</span><span class="v"><span class="segs" role="radiogroup" aria-label="Order">
+              <label><input type="radio" name="order-2" checked><span>Shuffle</span></label>
+              <label><input type="radio" name="order-2"><span>Newest first</span></label>
+            </span></span></div>
+            <label class="row2"><span>Quiet hours</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
+          </div>
+          <p class="foot">While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the print off first to keep its photo.</p>
+        </main>
+        <div class="dim"></div>
+        <div class="msheet" role="dialog" aria-labelledby="light-title">
+          <div class="grab" aria-hidden="true"></div>
+          <h3 id="light-title">What the light means</h3>
+          <ul class="legend">
+            <li><span class="lamp" data-p="solid"></span><span><b>Solid</b> On: tap the shutter button to take a photo.</span></li>
+            <li><span class="lamp" data-p="wait"></span><span><b>Slow blink</b> Wait, a tap won't take a photo: starting up, developing a photo, sharing, or finishing before it turns off.</span></li>
+            <li><span class="lamp" data-p="wink"></span><span><b>A short wink</b> Your photo is being taken. No wink means no photo: this page says why at the top.</span></li>
+            <li><span class="lamp" data-p="off"></span><span><b>Off</b> The camera is off. When the slideshow changes the picture, it blinks while the camera starts, then goes off. Once it's off, it's safe to take the print off.</span></li>
+          </ul>
+          <button class="btn quiet wide" type="button">Close</button>
         </div>
       </div></div>
-      <figcaption><strong>Settings: power</strong><span>The same page scrolled down. The camera sleeps after 5 idle minutes and turns off after 10. The battery saver turns itself on at 20%: sleep after 1 min, off after 5, the slowest frame rate, sharing stops after 5 min.</span></figcaption>
+      <figcaption><strong>What the light means</strong><span>Opened from the Light row. Each look is drawn as the light shows it (still under reduced motion).</span></figcaption>
     </figure>
 
-    <!-- 6 Delete dialog -->
     <figure>
       <div class="phone"><div class="screen">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar">
-          <button class="tbtn" type="button" style="margin-left:-8px">Cancel</button>
-          <span class="title" style="margin:0 auto;font-size:1rem">3 selected</span>
-          <button class="tbtn" type="button">Select all</button>
-        </div>
-        <div class="scroll">
-          <div class="day"><b>Today</b><button class="tbtn" type="button">Deselect</button></div>
-          <div class="grid">
-            <div class="tile sel"><div class="ph p2"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile sel"><div class="ph p1"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile"><div class="ph p6"></div><span class="chk"></span></div>
-            <div class="tile sel"><div class="ph p14"></div><span class="chk"><svg class="i sm"><use href="#i-check"/></svg></span></div>
-            <div class="tile"><div class="ph p3"></div><span class="chk"></span></div>
-            <div class="tile"><div class="ph p11"></div><span class="chk"></span></div>
+        <header class="appbar">
+          <div class="bar selbar">
+            <button class="tbtn" type="button">Cancel</button>
+            <span class="seltitle">3 selected</span>
+            <button class="tbtn" type="button">Select all</button>
           </div>
+          <div class="status"><span>1,284 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+        </header>
+        <main class="scroll">
+          <section>
+            <h2 class="day"><b>Today</b><span class="dcount">14</span><button class="tbtn dsel" type="button">Select</button></h2>
+            <div class="grid">
+              <div class="tile sel"><div class="ph p2"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p1"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p6"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile sel"><div class="ph p14"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p3"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p11"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p12"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p9"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p5"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Yesterday</b><span class="dcount">6</span><button class="tbtn dsel" type="button">Select</button></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p7"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p15"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p4"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p10"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p13"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p8"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Mon, Oct 12</b><span class="dcount">23</span><button class="tbtn dsel" type="button">Select</button></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p1"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p3"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+              <div class="tile"><div class="ph p2"></div><span class="chk" aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></span></div>
+            </div>
+          </section>
+        </main>
+        <div class="actions">
+          <button class="act" type="button"><svg class="i"><use href="#i-download"/></svg>Download<small>12 MB</small></button>
+          <button class="act" type="button" disabled><svg class="i"><use href="#i-display"/></svg>Show on camera</button>
+          <button class="act danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
         </div>
         <div class="dim"></div>
-        <div class="dialog" role="alertdialog" aria-labelledby="del-title">
+        <div class="mdlg" role="alertdialog" aria-labelledby="del-title">
           <h3 id="del-title">Delete 3 photos?</h3>
           <p>They'll be removed from the camera. Copies already saved on a phone aren't affected.</p>
-          <p>The display module keeps showing one of them until it gets another photo.</p>
+          <p>The display module keeps showing it until it gets another photo.</p>
           <div class="row">
             <button class="btn quiet" type="button">Cancel</button>
             <button class="btn danger" type="button">Delete</button>
@@ -534,35 +917,86 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
       <figcaption><strong>Delete confirmation</strong><span>Deleting always asks first, so there's no undo. The extra line appears because one of the photos is on the display module.</span></figcaption>
     </figure>
 
-    <!-- 7 Offline -->
     <figure>
       <div class="phone"><div class="screen">
         <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
-        <div class="bar">
-          <span class="title"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Inkstant</span>
-          <button class="tbtn" type="button">Select</button>
-          <button class="tbtn ink" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
-          <button class="tbtn ink" type="button" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
-        </div>
-        <div class="status">1,284 photos</div>
-        <div class="scroll">
-          <div class="day"><b>Today</b><span>14</span></div>
-          <div class="grid">
-            <div class="tile"><div class="ph p2"></div></div><div class="tile"><div class="ph p1"></div></div><div class="tile"><div class="ph p6"></div></div>
-            <div class="tile"><div class="ph p14"></div></div><div class="tile"><div class="ph p3"></div></div><div class="tile"><div class="ph p11"></div></div>
-            <div class="tile"><div class="ph p12"></div></div><div class="tile"><div class="ph p9"></div></div><div class="tile"><div class="ph p5"></div></div>
+        <header class="appbar">
+          <div class="bar">
+            <span class="title"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Inkstant</span>
+            <button class="tbtn" type="button">Select</button>
+            <button class="tbtn ink" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+            <button class="tbtn ink" type="button" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
+          </div>
+          <div class="status"><span>0 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+        </header>
+        <main class="scroll">
+          <div class="empty">
+            <span class="strip lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <h1>No photos yet</h1>
+            <p>Hold the shutter button on the camera to stop sharing, then tap it to take a photo.</p>
+          </div>
+        </main>
+      </div></div>
+      <figcaption><strong>No photos yet</strong><span>A new camera. The shutter takes no photos while sharing, so the hint says to stop sharing first.</span></figcaption>
+    </figure>
+
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="sysbar"><span>9:41</span><span>Inkstant-4F2A</span></div>
+        <header class="appbar">
+          <div class="bar">
+            <span class="title"><span class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Inkstant</span>
+            <button class="tbtn" type="button">Select</button>
+            <button class="tbtn ink" type="button" aria-label="More"><svg class="i"><use href="#i-more"/></svg></button>
+            <button class="tbtn ink" type="button" aria-label="Settings"><svg class="i"><use href="#i-settings"/></svg></button>
+          </div>
+          <div class="status"><span>1,284 photos</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-battery"/></svg> 72%</span><span class="dot" aria-hidden="true">·</span><span class="batt"><svg class="i sm"><use href="#i-wifi"/></svg> Camera Wi-Fi</span></div>
+        </header>
+        <main class="scroll">
+          <section>
+            <h2 class="day"><b>Today</b><span class="dcount">14</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p2"></div><span class="badge dev">Developing</span></div>
+              <div class="tile"><div class="ph p1"></div></div>
+              <div class="tile"><div class="ph p6"></div></div>
+              <div class="tile"><div class="ph p14"></div><span class="badge"><svg class="i"><use href="#i-display"/></svg>On camera</span></div>
+              <div class="tile"><div class="ph p3"></div></div>
+              <div class="tile"><div class="ph p11"></div></div>
+              <div class="tile"><div class="ph p12"></div></div>
+              <div class="tile"><div class="ph p9"></div></div>
+              <div class="tile"><div class="ph p5"></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Yesterday</b><span class="dcount">6</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p7"></div></div>
+              <div class="tile"><div class="ph p15"></div></div>
+              <div class="tile"><div class="ph p4"></div></div>
+              <div class="tile"><div class="ph p10"></div></div>
+              <div class="tile"><div class="ph p13"></div></div>
+              <div class="tile"><div class="ph p8"></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="day"><b>Mon, Oct 12</b><span class="dcount">23</span></h2>
+            <div class="grid">
+              <div class="tile"><div class="ph p1"></div></div>
+              <div class="tile"><div class="ph p3"></div></div>
+              <div class="tile"><div class="ph p2"></div></div>
+            </div>
+          </section>
+        </main>
+        <div class="offline">
+          <div class="card" role="alertdialog" aria-labelledby="offline-title">
+            <span class="ico"><svg class="i"><use href="#i-wifi"/></svg></span>
+            <h2 id="offline-title">Can't reach the camera</h2>
+            <p>It may have turned off, or sharing stopped. Hold the shutter button on the camera for 2 seconds to start again, then reopen this page.</p>
+            <button class="btn primary" type="button">Try again</button>
           </div>
         </div>
-        <div class="dim"></div>
-        <div class="card" role="alert">
-          <span class="ico"><svg class="i"><use href="#i-offline"/></svg></span>
-          <h3 style="margin:0;font-size:1.125rem;font-weight:650">Can't reach the camera</h3>
-          <p>It may have turned off, or sharing stopped. Hold the shutter button on the camera for 2 seconds to start again, then reopen this page.</p>
-          <button class="btn primary" type="button"><svg class="i"><use href="#i-wifi"/></svg>Try again</button>
-          <span class="sub">Trying again every 10 seconds</span>
-        </div>
       </div></div>
-      <figcaption><strong>Can't reach the camera</strong><span>Shown after two missed status checks, on any page. It goes away by itself when the camera answers again.</span></figcaption>
+      <figcaption><strong>Can't reach the camera</strong><span>Shown after two missed status checks, on any page. It keeps trying every 10 seconds and goes away by itself when the camera answers again.</span></figcaption>
     </figure>
   </main>
 
