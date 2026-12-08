@@ -29,7 +29,7 @@ export const S = {
   photoDeleted: "Photo deleted",
   printNotReady: "This photo's print isn't ready yet. Try again in a minute.",
   photosDeleted: (n) => `${fmtInt(n)} photos deleted`,
-  developing: "Developing on the camera, about 20 seconds",
+  developing: "Developing on the camera, about 15 seconds",
   queued: "Queued: the camera will show it after the current photo",
   downloadStarted: "Download started. Keep the camera on until it finishes.",
   saved: "Saved",
@@ -52,7 +52,7 @@ export const S = {
   // Settings
   ready: "Ready",
   asleep: "Asleep",
-  asleepSub: "Tap the shutter button to wake it",
+  asleepSub: "It wakes when you take the next photo",
   starting: "Starting",
   problem: "Problem",
   moduleIn: "Module in",

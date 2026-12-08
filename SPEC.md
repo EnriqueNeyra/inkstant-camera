@@ -70,7 +70,7 @@ No wiring (decided 2026-10-17): the battery board's two side buttons are the onl
 
 **Rules (decided 2026-10-14 and 2026-10-15; sharing revised 2026-10-17):**
 
-- **While a photo develops** (from the tap until the photo is fully shown, about 15 to 20 s), BTN is ignored. The moment the photo is shown it works again. The panel takes about 2.4 s more to power down; a new screen update simply waits for that.
+- **While a photo develops** (from the tap until the photo is fully shown, about 15 s), BTN is ignored. The moment the photo is shown it works again. The panel takes about 2.4 s more to power down; a new screen update simply waits for that.
 - **PWR during a screen update** is held until the update finishes, then the camera turns off.
 - **PWR during a software update** is held until the update finishes; the camera then turns off instead of restarting. 📐
 - **While starting:** taps are ignored until the light goes solid. Taps aren't queued.
@@ -86,7 +86,7 @@ The Pi's own green activity LED (ACT), seen through a small opening in the case,
 
 - **Solid:** yes.
 - **Slow blink:** wait, it won't.
-- **A wink:** it just did.
+- **A wink:** this tap is taking one.
 - **Off:** the camera is off.
 
 | Light | Meaning |
@@ -126,7 +126,7 @@ Each module (the "print" in the README and on the camera's screens) is a complet
 | **Asleep** | Stays asleep | The camera wakes, since a shot is likely. The undeveloped photo, if any, develops 📐 |
 | **Developing** | The screen update stops at once and the module is switched off. It may show a half-developed image, like pulling an instant photo early. The photo stays undeveloped, and the buttons unlock | Can't happen: a module is already on |
 | **Share mode** | Sharing carries on; the gallery doesn't need the display | The share screen (QR codes) goes on it. When sharing ends, the current photo goes back on |
-| **Slideshow wake** | The screen update stops; the camera still schedules the next wake and powers off | Inserted before the update starts: it gets the slideshow photo, or the undeveloped one if there is one |
+| **Slideshow wake** | The screen update stops; the camera still schedules the next wake and powers off | Too late for this wake: with no module on, the camera turns off at once (§8.11). The module is handled at the next wake or power-on |
 | **Shutting down** | The screen update stops; shutdown carries on; the photo stays undeveloped | Ignored; handled at the next power-on |
 
 **In every state:**
@@ -226,12 +226,12 @@ On the gallery's settings page (decided 2026-10-14; sleep and battery saver adde
 |---|---|---|
 | Slideshow | On | On / off |
 | Change picture every | 1 hour | 5, 10, 15, 30 min; 1, 2, 3, 6, 12, 24 h |
-| Slideshow order | Shuffle | Shuffle · Newest first |
+| Order (slideshow) | Shuffle | Shuffle · Newest first |
 | Quiet hours | Off | From and to times, which can cross midnight |
 | Sleep after | 5 min | 1, 2, 3, 5, 10, 15 min, or Never |
 | Turn off after | 10 min | 1, 2, 5, 10, 15, 20, 30, 45, 60 min |
 | Battery saver | Off | On / off |
-| Turn on battery saver at 20% | On | On / off |
+| Turn on at 20% (battery saver) | On | On / off |
 | Stop sharing after | 10 min | 5, 10, 15, 20, 30, 45, 60 min without use; on battery only |
 | Turn off at (low battery) | 5% | 4, 5, 8, 10, 15, 20% |
 | Limit charging to about 80% | Off | On / off. PiSugar says it gives about 8 times the charge cycles ✅; each charge runs about a fifth shorter |
@@ -261,7 +261,7 @@ On the gallery's settings page (decided 2026-10-14; sleep and battery saver adde
 - **Date taken:** each JPEG's EXIF records the shutter press time, so photos saved to a phone sort by when they were taken. With the clock unset, there's no date.
 - **Orientation:** there's no tilt sensor, so every photo is landscape relative to the camera body. The Inkstant case fixes how the camera and display sit (both upside down), so setup doesn't ask. Settings → Advanced can flip either (decided 2026-11-28).
 - **Storage:**
-  - "Storage low" below 1 GB free, which is about 200 to 300 photos.
+  - "Storage low" below 1 GB free, which is about 110 to 180 photos before the shutter stops.
   - "Storage full" below 500 MB: the shutter stops. A tap gets no wink, and the gallery's banner says why (decided 2026-10-15; the light's problem pattern for it, added the same day, went on 2026-10-17).
   - A 32 GB card holds several thousand photos.
 
@@ -286,7 +286,7 @@ Every product decision, with the date it was made. The user decides product beha
 | 2026-10-14 | Sharing | Home Wi-Fi when in range, otherwise the camera's own; opened by QR code in the phone's browser | 1.6, 9 |
 | 2026-10-14 | Setup | Stock Pi OS Lite plus one install script, no read-only filesystem; a prebuilt image later | 15 |
 | 2026-10-15 | Display connector | A pre-wired 10-pin magnetic pogo connector (replacing the Mill-Max pair on cost). Dropped 2026-10-17: no connector at all | 2.2 |
-| 2026-10-15 | Camera part | Arducam IMX708 75° autofocus (Camera Module 3 equivalent) | README.md (Parts) |
+| 2026-10-15 | Camera part | Arducam IMX708 75° autofocus (Camera Module 3 equivalent) | README.md (What you need) |
 | 2026-10-15 | Modules | At most one undeveloped photo, always the newest; the insert and remove rules | 1.4 |
 | 2026-10-15 | Files | One folder per file type; names from a counter plus the date and time | 5.1 |
 | 2026-10-15 | Storage | "Low" banner below 1 GB free; "full" below 500 MB stops the shutter | 1.9, 8.15 |
@@ -318,17 +318,17 @@ Every product decision, with the date it was made. The user decides product beha
 | 2026-10-15 | Light | Revised scheme: rhythm families, a 0.4 s wink, cues for no module and low battery, an asleep pattern, storage full on the light, slow blink while starting, during shutdown screen updates and during software updates (2026-10-17: four looks instead) | 1.3, 6.2, 8.6 |
 | 2026-10-17 | Build | No wiring and no soldering. The display module (the "print") pushes straight onto the Pi's 40-pin header and pulls off to keep, replacing the magnetic pogo connector and its jumper wires. Print detect moves from pin 15 (GPIO22, not connected on the HAT) to ID_SD (GPIO0, pin 27) | 1.4, 6.1 |
 | 2026-10-17 | Shutter | The PiSugar's BTN is the shutter, replacing the wired uxcell button on GPIO27: a tap takes a photo, and so does a double tap unless sharing. A 2 s hold turns sharing on or off; a double tap while sharing switches Wi-Fi. The camera reads BTN itself every 20 ms; the PiSugar's double-tap wait before a single tap was judged acceptable on the bench | 1.2, 1.6, 6.6 |
-| 2026-10-17 | Light | The Pi's own green ACT LED through a light pipe (later the same day: through a small opening in the case, with no light pipe), replacing the shutter's LED ring on GPIO26. Four looks: solid (a tap takes a photo), slow blink (it won't), the wink (it did), off. The share, asleep and problem patterns and both cues are gone; sharing shows on the module, problems and the battery in the gallery | 1.3, 6.2, 8.6 |
+| 2026-10-17 | Light | The Pi's own green ACT LED through a light pipe (later the same day: through a small opening in the case, with no light pipe), replacing the shutter's LED ring on GPIO26. Four looks: solid (a tap takes a photo), slow blink (it won't), the wink (this tap is taking one), off. The share, asleep and problem patterns and both cues are gone; sharing shows on the module, problems and the battery in the gallery | 1.3, 6.2, 8.6 |
 | 2026-10-17 | Docs | HARDWARE.md retired: this spec is the design record, and the README is the public build guide. HARDWARE.md held the parts list, the wired build (wiring, the connector and button assembly), the case requirements and the hardware bench tests. The facts still needed are now in §1.4, §3, §6 and §19.6 | — |
 | 2026-10-17 | Sharing | No photos while sharing starts, is on, or stops; the light blinks slowly, and the share screen says to hold the shutter to stop sharing and take photos | 1.2, 9 |
 | 2026-10-17 | Docs | A new HARDWARE.md, written from scratch as the hardware reference for designing the case: every part's dimensions in one coordinate frame, the stack-up, what the case has to do, the measurements still needed, and links to the drawings, schematics and 3D models. SPEC.md and HARDWARE.md are published in the repo, and the README links to both as design notes | — |
 | 2026-10-17 | Boards | The build is for the Pi 3A+ only: the README's build guide, HARDWARE.md and the case cover just that board. It's the cheapest and smallest, uses the least power, has the PiSugar 3 Plus's outline (which leaves the print's 22 mm overhang free for the camera), and stays in production until at least January 2030 ✅ [product page](https://www.raspberrypi.com/products/raspberry-pi-3-model-a-plus/). The software still supports the 3B, 3B+, 4B and 5, so anyone can design a case for another board, and the bench camera stays a Pi 4 (2026-10-19: replaced by the 3B+) | 15.1 |
 | 2026-10-19 | Boards | The build is for the Pi 3B+ only, replacing the 3A+, which was hard to buy: sold out at Adafruit and PiShop.us, on backorder at SparkFun, and about $44 on Amazon (checked 2026-10-19). The Zero 2 W is short too, of chip substrates. The 3B+ is in stock widely, stays in production until at least January 2030 ✅ [product page](https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/), has the 3A+'s chip, clock and layout plus 1 GB, and the PiSugar 3 Plus is made for it. Its USB and Ethernet chip is switched off by cutting the USB bus power, which should bring its draw close to the 3A+'s (§13.6, §14.1). The case changes: the USB and Ethernet sockets fill the space beside the Pi where the 3A+ layout put the camera. The software still supports all five boards | 15.1 |
-| 2026-10-26 | Boards | The Pi Zero 2 W is supported too, so the build runs on the 3B+, 3A+, 4B and Zero 2 W, every one on the PiSugar 3 Plus. The case already takes all four: a body per board since 2026-10-23, and since 2026-10-24 one tub that holds the PiSugar, with a deck per board. The Zero 2 W has the Pi 3's chip, so the software treats it as the `pi3` family. config.txt gains a `[pi02]` section with the camera and clock lines, since the Zero 2 W doesn't read `[pi3]`, and `pwr_led_trigger` moves into the sections of the boards that have a PWR LED. Its Wi-Fi is 2.4 GHz only. It needs the Standard–Mini camera cable and the version with headers, sits on two of the PiSugar's posts and two printed spacers, and its green light doesn't show through the case | 15.1 |
+| 2026-10-26 | Boards | The Pi Zero 2 W is supported too, so the build runs on the 3B+, 3A+, 4B and Zero 2 W, every one on the PiSugar 3 Plus. The case already takes all four: a body per board since 2026-10-23, and since 2026-10-24 one tub that holds the PiSugar, with a deck per board. The Zero 2 W has the Pi 3's chip, so the software treats it as the `pi3` family. config.txt gains a `[pi02]` section with the camera and clock lines, since the Zero 2 W doesn't read `[pi3]`, and `pwr_led_trigger` moves into the sections of the boards that have a PWR LED. Its Wi-Fi is 2.4 GHz only. It needs the Standard–Mini camera cable and the version with headers, sits on two of the PiSugar's posts and two printed spacers (dropped on 2026-11-05: two screws hold it, with nothing under the other two holes), and its green light doesn't show through the case | 15.1 |
 | 2026-10-17 | Case | Each print has its own printed enclosure, separate from the camera body, so it pops out like a piece of film, with pockets for optional magnets so a kept print can go on a fridge. Every part is 3D-printed, in as few parts as possible, without excessive supports. It holds together with no extra hardware: no screws, glue or inserts beyond the screws that come with the PiSugar. No light pipe or second material: the ACT LED shines out through a small opening in the case. The display isn't shaded or recessed against sunlight; that small risk is accepted. Real 3D models are used where they exist | HARDWARE.md |
-| 2026-11-09 | Display | The display is upside down by default (`display_rotation = 180`): the Inkstant case holds it that way, so setup's "Is the display module mounted upside down?" now defaults to Yes, and a missing or bad setting falls back to 180. Cameras set up earlier keep the 0 written in their device.toml until it is changed by hand or with `--reconfigure` | 15.5 |
+| 2026-11-09 | Display | The display is upside down by default (`display_rotation = 180`): the Inkstant case holds it that way, so setup's "Is the display module mounted upside down?" now defaults to Yes, and a missing or bad setting falls back to 180. Cameras set up earlier keep the 0 written in their device.toml until it is changed by hand or with `--reconfigure` (2026-11-28: orientation left device.toml, and Settings flips it) | 15.5 |
 | 2026-11-09 | Print | Palette version 5: Pimoroni's green (58,91,70) replaces the green measured from a phone photo (85,112,103). The measured one was so grey that the dither used it as grey, and white walls printed green. Every screen image and print is rebuilt at the next start | 7.7 |
-| 2026-11-28 | Setup | Setup asks no questions and reboots by itself at the end: every choice has a default that the gallery's Settings can change later, so the README's setup command drops `--dev` and its two dropdowns (the questions, and the checklist before closing the case, whose checks stay in §19.6). `--yes` is still accepted and does nothing | 15.4, 15.5, 15.6 |
+| 2026-11-28 | Setup | Setup asks no questions and reboots by itself at the end: every choice has a default, and the gallery's Settings can change developer mode and both Wi-Fi networks later, so the README's setup command drops `--dev` and its two dropdowns (the questions, and the checklist before closing the case, whose checks stay in §19.6). `--yes` is still accepted and does nothing | 15.4, 15.5, 15.6 |
 | 2026-11-28 | Orientation | Setup no longer asks whether the camera or display is upside down: the Inkstant case as assembled is the intended build, with both upside down, so the camera turns its frames 180° and the print gets 180°. Settings → Advanced has **Flip camera** (new photos) and **Flip display** (the print, redrawn at once), both off by default. device.toml no longer holds orientation, and values from earlier installs are ignored. Found on the bench 3B+ after a fresh install: photos came out upside down because setup defaulted the camera to upright | 1.9, 5.3, 5.4, 11.4, 15.5 |
 | 2026-11-27 | Slideshow | A slideshow wake with no module on turns off at once instead of waiting out the 120 s wake timeout, and still arms the next wake, so the slideshow carries on once a module is back on. A camera put away with its print off was spending two minutes on every hourly wake | 8.11 |
 
@@ -521,7 +521,7 @@ inkstant-camera/
 │   │   ├── pisugar.py              # pisugar-server socket client; fake
 │   │   ├── pisugar_i2c.py          # watchdog and BTN tap registers through smbus2; fake
 │   │   ├── network.py              # nmcli wrapper and keyfile generation; fake
-│   │   └── system.py               # poweroff, clock_settime, hwclock, systemctl
+│   │   └── system.py               # poweroff, clock_settime, timedatectl, systemctl
 │   ├── imaging/
 │   │   ├── epdfile.py              # .epd read/write/rotate: standard library only
 │   │   ├── exifinfo.py             # exposure and ISO for the gallery's info sheet (piexif only)
@@ -608,10 +608,10 @@ inkstant-camera/
 | App start: Python, socket to pisugar-server, wake decision | ~1 s | ~1 s |
 | Picamera2 + numpy + Pillow imports, camera start | 3 to 6 s 🧪 | not loaded |
 | **Ready to shoot** (light solid) | **~12 to 19 s** | — |
-| Screen update | only if a photo is undeveloped | ~20 s |
+| Screen update | only if a photo is undeveloped | ~15 s |
 | Shutdown → halted → PiSugar cuts power | — | ~5 s + 10 s |
 
-### 4.7 Memory budget (512 MB, the smallest supported board: the Pi 3A+)
+### 4.7 Memory budget (512 MB, the smallest supported boards: the Pi 3A+ and Zero 2 W)
 
 📐 To be measured in M1 and M8 (§20).
 
@@ -654,9 +654,9 @@ inkstant-camera/
 
 `atomic_write(final_path, data)`:
 
-1. Write to `tmp/<name>.<pid>.tmp`, opened with `O_CREAT | O_EXCL`.
-2. `flush`, `os.fsync(fd)`, close.
-3. `os.chmod` to the final mode, and `os.chown` for the group.
+1. Write to `tmp/<name>.<pid>.<n>.tmp` (n counts up), opened with `O_CREAT | O_EXCL`.
+2. `os.fsync(fd)`.
+3. `os.fchmod` to the final mode and `os.fchown` for the group, then close.
 4. `os.rename` to the final path (same filesystem, so it's atomic).
 5. `os.fsync` on the final folder.
 
@@ -677,7 +677,7 @@ Written by the install script (§15.6, step 9), read with `tomllib`, and changed
 ```toml
 model = "Raspberry Pi 3 Model A Plus Rev 1.1"   # from /proc/device-tree/model
 family = "pi3"                # pi3, pi4 or pi5 (§15.1.2)
-wifi_5ghz = true              # false on the Pi 3B
+wifi_5ghz = true              # false on the Pi 3B and Zero 2 W
 camera_port = "cam1"          # Pi 5 only: "cam0" or "cam1"
 # camera_fps = 5              # optional override of the release's frame rate (§6.4), for experiments
 ```
@@ -719,7 +719,7 @@ Home Wi-Fi passwords are not kept here. NetworkManager's root-only keyfiles hold
 | `current` | ID of the photo last put on a display module, or null |
 | `display_content` | `photo`, `share`, `blank` or `unknown`: what the inserted module was last given |
 | `next_wake_utc` | Unix time of the armed wake, or null |
-| `last_shutdown` | `{reason, at}`, for diagnostics |
+| `last_shutdown` | `{reason, at, uptime}`, for diagnostics |
 | `saver_auto_active` | true while the battery saver is on because the battery reached its automatic level; cleared when plugged in (§8.9) |
 | `saver_auto_dismissed` | true after the user turned an automatic saver off; cleared when plugged in (§8.9) |
 
@@ -788,7 +788,7 @@ Our port of Waveshare's `epd3in6e.py`. It keeps Waveshare's commands, data and d
 
 **Bus:** `spidev.SpiDev().open(0, 0)`, `mode = 0`, `max_speed_hz = 4_000_000`. Chip select is hardware CE0, as in Waveshare's driver. Commands are one byte with DC low; each parameter byte is its own one-byte transfer with DC high, exactly as Waveshare's `send_data` does; the 120,000-byte frame goes through `writebytes2`, which splits it into transfers of spidev's buffer size (4096 bytes by default), as Waveshare's does. ✅
 
-**`show(frame: bytes, abort: threading.Event)`**, frame = 120,000 bytes in the panel's native order (§7.2):
+**`show(frame: bytes, on_shown=None)`** (`request_abort()` stops it from another thread), frame = 120,000 bytes in the panel's native order (§7.2):
 
 | Step | Action | Wait | Timeout |
 |---|---|---|---|
@@ -810,7 +810,7 @@ Our port of Waveshare's `epd3in6e.py`. It keeps Waveshare's commands, data and d
 - **Abort** (module pulled out, or shutdown can't wait any longer): checked at every wait and between steps. It skips straight to step 11 and raises `Aborted`. Sending no sleep command is fine: the module is losing power anyway.
 - **A timeout with the module still detected** raises `DisplayTimeout`. The app reports a display error (in the gallery; errors don't show on the light, §8.14) until the next screen update succeeds or the module is reinserted.
 - **"Image shown"** is the end of step 8: the driver calls back then, and the app unlocks the buttons. Steps 9 to 11 (about 2.4 s) run as a tail with the buttons free; a new screen update simply waits for the tail to finish. 📐
-- **Timing:** about 20 to 22 s per screen update, the image appearing at about 17 to 19 s. 🧪 Measure.
+- **Timing:** the image appears at about 15 s, and the whole screen update takes about 18 s with the tail. 🧪
 - **No module:** BUSY reads low through the pull-down, so step 2 times out after 2 s → `ModuleMissing`. ✅ That backs up the detect pin (§6.1). A print with PWR low still reads high (§3, finding 28).
 - **Waveshare's 3-minute minimum between refreshes is not enforced** (§1.4).
 
@@ -822,7 +822,7 @@ Our port of Waveshare's `epd3in6e.py`. It keeps Waveshare's commands, data and d
 from picamera2 import Picamera2
 from libcamera import Transform, controls
 
-picam2 = Picamera2(tuning=tuning)        # tuning: the frame-rate override (below)
+picam2 = Picamera2(tuning=tuning_path)   # the frame-rate override's own file (below)
 config = picam2.create_still_configuration(
     main={"size": (4608, 2592), "format": "YUV420"},
     lores={"size": (1152, 648), "format": "YUV420"},
@@ -830,7 +830,7 @@ config = picam2.create_still_configuration(
     buffer_count=2,
     transform=Transform(hflip=rotate180, vflip=rotate180),  # rotate180 = not flip_camera (§5.4)
     controls={
-        "FrameDurationLimits": (70_000, 70_000),            # 14 fps to settle; then the running rate (start-up, below)
+        "FrameDurationLimits": (71_428, 71_428),            # 14 fps to settle; then the running rate (start-up, below)
         "AfMode": controls.AfModeEnum.Continuous,
         "AeExposureMode": controls.AeExposureModeEnum.Short,  # 🧪 against Normal
     },
@@ -876,7 +876,7 @@ picam2.start()
   The exposure and colour steps are safe to raise. Each frame computes a fresh target from what that frame measured, so a bigger step can't overshoot the way a running total would. ✅ [agc_channel.cpp](https://github.com/raspberrypi/libcamera/blob/main/src/ipa/rpi/controller/rpi/agc_channel.cpp)
 - **Exposure:** Short mode keeps exposures at 20 ms or less until gain reaches 6× ✅. If bench tests still show handheld blur, the same override also caps the last stage of the exposure mode at 33 ms in the `rpi.agc` section. ✅ API, 🧪 need.
 - **Start-up:**
-  1. Start at 14 fps (frame duration 70,000 µs).
+  1. Start at 14 fps (frame duration 71,428 µs).
   2. Wait for 10 frames, which covers the 6 frames libcamera flags as unsettled and white balance's 10-frame fast start (§3 finding 21). The first frame may take up to 10 s, each later one up to 2 s. On a Pi 4 at full resolution the first frame comes ~1.6 s after `start()`, then one every ~0.2 s, so the 10 take ~3.4 s, and the camera is ready 3.5 to 4.1 s after it opens. ✅ (2026-10-16. A 3 s total timeout failed every start.)
   3. Set `FrameDurationLimits` to the running rate (below), and report ready.
   4. Log the sensor mode and `CmaFree` from `/proc/meminfo`.
@@ -919,7 +919,7 @@ Talks to `pisugar-server` over `/tmp/pisugar-server.sock`. The camera app's unit
 | Command | Used for | When |
 |---|---|---|
 | `get model`, `get firmware_version` | Self-test; install requires firmware 1.2.4 or later | Install, self-test |
-| `get battery`, `get battery_power_plugged` | Battery level and charging | Start, then every 60 s |
+| `get battery`, `get battery_power_plugged` | Battery level and charging | Start, then every 60 s; plugged alone every 10 s |
 | `get rtc_time` | Clock check when there's no kernel RTC | Start |
 | `rtc_rtc2pi` | Set the system clock from the PiSugar (fallback, and on the Pi 5) | Start |
 | `rtc_pi2rtc` | Save the system clock to the PiSugar after the time is set from a phone | Time set |
@@ -1018,7 +1018,7 @@ Talks to `pisugar-server` over `/tmp/pisugar-server.sock`. The camera app's unit
 | Step | Command | Timeout |
 |---|---|---|
 | Radio on/off | `nmcli radio wifi on` / `off` (NetworkManager remembers it across reboots ✅) | 5 s |
-| Wait for wlan0 | Poll `nmcli -t -f DEVICE,STATE device` until wlan0 is `disconnected` | 10 s |
+| Wait for wlan0 | Poll `nmcli -t -f DEVICE,STATE device` until wlan0 is `disconnected`, `connecting` or `connected` | 10 s |
 | Scan | `nmcli -t -f SSID,SIGNAL,SECURITY device wifi list ifname wlan0 --rescan yes` → `Home:70:WPA2 WPA3` | 12 s |
 | Match security | `nmcli connection modify id inkstant-home-N wifi-sec.key-mgmt sae` (or `wpa-psk`), only when it differs | 5 s |
 | Join home | `nmcli --wait 20 connection up id inkstant-home-N ifname wlan0` | 25 s |
@@ -1135,7 +1135,7 @@ This section carries out the product rules in §1. `machine.py` holds the rules 
 | `module_present` | bool |
 | `camera` | `off`, `starting`, `ready`, `fallback` (§6.4 failure ladder), `asleep`, `waking`, `failed` |
 | `capture_busy` | bool: from an accepted shutter press until the photo is committed or has failed |
-| `display` | `idle`, `refreshing(job)`, `tail(job)` |
+| `display` | `idle`, `refreshing(job)`, `tail(job)`, `probing` (the setup check, §8.3) |
 | `share` | `off`, `starting`, `on(home or hotspot, url)`, `stopping` |
 | `battery` | level (median, §8.10), `plugged`, `low` |
 | `saver` | `manual` (setting), `auto_active` (state, §8.9), and `on` = either |
@@ -1207,7 +1207,7 @@ One job runs at a time, with one pending slot; a newer job replaces the pending 
 | Job | Content | When it completes |
 |---|---|---|
 | `DEVELOP(id)` | `epd/<id>.epd` | `current = id`; if `undeveloped == id`, it becomes null; `display_content = photo` |
-| `SHOW(id, why)` (why: `show_on_camera`, `restore`, `slideshow`) | `epd/<id>.epd` | `current = id`; if `undeveloped == id`, it becomes null ("Show on camera" counts as developed); `display_content = photo` |
+| `SHOW(id, why)` (why: `show_on_camera`, `restore`, `slideshow`, `flip`) | `epd/<id>.epd` | `current = id`; if `undeveloped == id`, it becomes null ("Show on camera" counts as developed); `display_content = photo` |
 | `SHARE_SCREEN(info)` | Rendered (§7.5) | `display_content = share` |
 | `BLANK` | All white | `current = null`; `display_content = blank` |
 | `PROBE` | None: reset and BUSY only, for the setup check (§17) | Nothing changes; the setup check gets whether the module answered |
@@ -1335,10 +1335,10 @@ Decided 2026-10-15 (§1.5). 📐
   - the median is at or under the automatic level.
 - **Turning off by itself:**
   - `saver_auto_active` is cleared as soon as `plugged` is true, or when `battery_saver.auto` is turned off.
-  - The gallery shows an automatic saver as "On because the battery is low", with a **Turn off** button. That clears `saver_auto_active` and sets `saver_auto_dismissed`, which keeps the automatic level from turning it on again until the camera is next plugged in.
+  - The gallery shows an automatic saver as "On because the battery is low", with the Battery saver toggle on. Turning the toggle off clears `saver_auto_active` and sets `saver_auto_dismissed`, which keeps the automatic level from turning it on again until the camera is next plugged in.
   - Plugging in clears `saver_auto_dismissed` too. Since only plugging in clears the automatic saver, a reading that bounces around 20% can't toggle it.
 - **What it changes, re-applied at once whenever it turns on or off:**
-  - **Timers:** §8.7's effective times. A timer whose new time has already passed acts at its next 10 s check.
+  - **Timers:** §8.7's effective times. A timer whose new time has already passed acts at its next check, within a second.
   - **Frame rate:** 5 fps while the camera is awake, or after its next start. When the saver turns off, back to `CAMERA_FPS` (§6.4).
   - **Share timeout:** §8.7.
 - **Reported** in `/api/status` as `battery_saver: {"on": bool, "why": "manual" | "auto" | null}`.
@@ -1384,7 +1384,7 @@ Decided 2026-10-15 (§1.5). 📐
 
 ### 8.12 Scheduling the next wake
 
-`slideshow.next_wake(now, settings, battery_level, plugged, clock_valid, has_photos) → Unix time | None`, pure and unit-tested:
+`slideshow.next_wake(now, settings, battery_level, plugged, clock_valid, has_photos) → Unix time | None`, pure:
 
 - **None** if the slideshow is off, the clock is unset, there are no photos, or the battery is at or under the shutdown level + 2% and not plugged in. In those cases, call `rtc_alarm_disable`, and the screen is turned white at power-off (§8.13).
 - **Otherwise:** `t = now + interval`, but at least `now + 120 s`. The 120 s matters: the alarm has to fire after the PiSugar has cut power, or it's missed until the same time the next day. 📐
@@ -1403,7 +1403,7 @@ Decided 2026-10-15 (§1.5). 📐
    - this is a power-off: not the update's reboot, not any other reboot, and not systemd stopping only the app (`systemctl restart inkstant`, an install, a crash restart). On a stop from outside (SIGTERM), the app reads `systemctl list-jobs`: `reboot.target` means a reboot; `poweroff.target`, `halt.target` or `shutdown.target` means a power-off; none of them means only the app is stopping. If it can't tell, it counts as a power-off. (Fixed 2026-10-16: on the Pi 4, a restart turned the screen white and took 18 s.)
    - a module is in.
 
-   Run `BLANK` and wait for it (about 22 s). Removing the module aborts it and shutdown carries on; the driver's own timeouts bound it otherwise. Afterwards `current` is null and `display_content` is `blank`. This follows Waveshare's advice to store panels white when nothing will refresh them. 📐
+   Run `BLANK` and wait for it (about 18 s). Removing the module aborts it and shutdown carries on; the driver's own timeouts bound it otherwise. Afterwards `current` is null and `display_content` is `blank`. This follows Waveshare's advice to store panels white when nothing will refresh them. 📐
 4. Share mode off without restoring the display (§9.3), and stop and close the camera. Both run alongside step 3.
 5. Arm the wake worked out in step 3 (`rtc_alarm_set`), or disable the alarm when there is none (`rtc_alarm_disable`).
 6. Save state (`last_shutdown`), with fsync.
@@ -1412,20 +1412,20 @@ Decided 2026-10-15 (§1.5). 📐
    - For reason `update` (asked for by the updater, §16.1) it's `systemctl reboot --no-block`, which the shutdown hook ignores.
    - If `power_after_update` is set, the update's shutdown becomes a power-off: reason `power_button`, with the white-screen rule applied as for any power-off.
 
-If shutdown started from outside (SIGTERM from `sudo poweroff`, say), the same steps run within the unit's 75 s stop timeout (up to 30 s waiting for a running screen update, plus about 22 s for the white screen). The shutdown hook (§13.4) arms the PiSugar's power cut last.
+If shutdown started from outside (SIGTERM from `sudo poweroff`, say), the same steps run within the unit's 75 s stop timeout (up to 30 s waiting for a running screen update, plus about 18 s for the white screen). The shutdown hook (§13.4) arms the PiSugar's power cut last.
 
 ### 8.14 Errors
 
 | Code | Cause | Gallery | Recovery |
 |---|---|---|---|
 | `camera` | Camera won't start, or a capture or wake timed out | "Camera problem: <detail>" | Retry ladder (§6.4) |
-| `display` | BUSY timeout with a module detected | "Display module not responding" | Cleared by the next good screen update, or by putting the module back on |
+| `display` | BUSY timeout with a module detected | The "display module isn't responding" banner (§11.4.8) | Cleared by the next good screen update, or by putting the module back on |
 | `storage` | Write failed (not out of space) | "Couldn't save the photo" | Next good save |
-| `storage_full` | Below 500 MB free (§8.15) | "Storage full" banner | Deleting photos |
+| `storage_full` | Below 500 MiB free (§8.15) | "Storage full" banner | Deleting photos |
 | `pisugar` | No socket, or watchdog setup failed | "Battery board not responding" | The battery poll (every 60 s) tries again; once pisugar-server answers, the PiSugar's settings, charge limit and watchdog are set up again (fixed 2026-10-17: before, a late pisugar-server left the watchdog off) |
 | `wifi` | Share mode couldn't start any network | Logged | Share mode off |
 | (setup check) | A critical setup-check item failed (§15.8) | "Setup check found a problem" banner, from `setup_check` in the status rather than an error code | Fix and run the check again |
-| `clock` | RTC unset | "Set the time from your phone" | Time set |
+| `clock` | RTC unset | "The camera's clock isn't set." banner, with **Use this phone's time** | Time set |
 
 Every error is also logged with its detail and kept in memory for `/api/status`. **None shows on the light** (decided 2026-10-17, replacing the problem pattern): a tap the error stops gets no wink, and the gallery says why.
 
@@ -1433,7 +1433,7 @@ Every error is also logged with its detail and kept in memory for `/api/status`.
 
 - **Free space:** `os.statvfs("/var/lib/inkstant")`, `f_bavail × f_frsize`.
 - **Thresholds (decided 2026-10-15):**
-  - Below 1 GiB → `low`: a banner, about 200 to 300 photos left.
+  - Below 1 GiB → `low`: a banner, about 110 to 180 photos left.
   - Below 500 MiB → `full`: the shutter is refused with no wink, and an error banner offers to select photos to delete.
 - **Checked:** before accepting a press, after each commit and delete, and every 10 minutes.
 - **Clears by itself:** deleting photos from the gallery frees space, and the next check clears the state.
@@ -1494,11 +1494,11 @@ Every error is also logged with its detail and kept in memory for `/api/status`.
 
 ### 9.5 Home networks
 
-- **Up to five, in priority order** (`inkstant-home-1` to `-5`). The install script imports the one Imager set up.
+- **Up to five** (`inkstant-home-1` to `-5`). The install script imports the one Imager set up.
 - **Choosing:** the strongest visible network wins.
 - **WPA2 and WPA3:** a network is saved as WPA2 (`wpa-psk`), which also joins WPA2/WPA3 routers and uses WPA3 when the chip can. The scan when sharing starts shows whether a network is WPA3 only; if so, its profile switches to `sae` before joining, and back if the router offers WPA2 again (§6.8).
   - So a WPA3-only network added in the gallery joins the first time sharing starts in range of it. Until then, developer mode can't auto-connect to it at boot (§3, finding 26).
-  - The scan is the camera's own, so it only sees bands the camera can join: on a Pi 3B, just 2.4 GHz (§15.1.2).
+  - The scan is the camera's own, so it only sees bands the camera can join: on a Pi 3B or Zero 2 W, just 2.4 GHz (§15.1.2).
   - 🧪 Not yet tried with a WPA3-only network (§3.3).
 - **Wi-Fi with client isolation** (often guest networks): the phone can't reach the camera. A double tap while sharing switches to the hotspot (§9.3).
 
@@ -1568,7 +1568,7 @@ The server side of the phone web app. What the phone shows and does is §11.
 | `GET /thumbs/<id>.jpg` | Thumbnail | JPEG |
 | `GET /prints/<id>.png` | The print as the module shows it; `?dl=1` names it `inkstant_<id>_print.png`. Sent with `no-cache`, since a palette change remakes it | PNG |
 | `GET /api/photos?before=<seq>&limit=60`, or `?after=<seq>` for photos newer than the newest shown, and `&month=YYYY-MM` (or `none` for clock-unset photos) to jump the grid | Page of photos, newest first | `{"photos":[{"id","seq","day","time","size"}],"next_before":seq or null,"total":n,"offset":n}`; `offset` counts the photos before the page's first, so the viewer can say "Photo n of N" after a jump; `day` and `time` are null for photos taken with the clock unset |
-| `GET /api/photos/<id>` | One photo's details for the info sheet (EXIF read with piexif) | `{"id","day","time","size","width","height","exposure_s","iso","current","undeveloped"}` |
+| `GET /api/photos/<id>` | One photo's details for the info sheet (EXIF read with piexif) | `{"id","seq","day","time","size","width","height","exposure_s","iso","current","undeveloped"}` |
 | `GET /api/months` | Months with photo counts, for "Jump to month" | `[{"month":"2026-10","count","first_seq"}, …]`, plus one entry with `"month": null` for undated photos |
 | `GET /api/status` | Banners and state, polled every 10 s by every page | §10.3 |
 | `GET /api/selftest`, `POST /api/selftest` | Read the setup check results, or run it again (§15.8) | Results per check |
@@ -1579,7 +1579,7 @@ The server side of the phone web app. What the phone shows and does is §11.
 | `GET`, `POST /api/settings` | Read, or change some settings (§5.4) | Settings, or 400 with a per-field message |
 | `POST /api/time` | `{"epoch_ms":…, "tz":"Europe/Madrid"}` | 204 |
 | `GET /api/wifi` | Home network names and the hotspot name | JSON, no home passwords |
-| `POST /api/wifi/home` | `{"ssid","password"}`: add, or replace one with the same name | `{"n":…}`, the slot it's in, or 400 |
+| `POST /api/wifi/home` | `{"ssid","password"}`: add, or replace one with the same name | `{"n":…}`, the slot it's in; 400 for a bad name or password, 409 when five are saved |
 | `DELETE /api/wifi/home/<n>` | Forget a home network | 204 |
 | `POST /api/share/stop` | Stop sharing | 204 |
 | `GET`, `POST /api/update` | Check for a newer release; start the update (§16.1) | JSON |
@@ -1610,11 +1610,11 @@ The server side of the phone web app. What the phone shows and does is §11.
 - **`storage.state`:** `ok`, `low` or `full` (§8.15).
 - **`share.timeout_min`:** the effective timeout (§8.7). `on_battery` tells the page whether it applies.
 - **`update.state`:** `idle`, `running` (with `step`: `downloading`, `installing` or `restarting`), `done` or `failed` (with `message`).
-- **`share`** is null when sharing is off; its `state` is `starting`, `on` or `stopping`.
+- **`share`** is `{"mode": null}` when sharing is off; otherwise its `state` is `starting`, `on` or `stopping`.
 - **`lifecycle`**, **`turn_off_min`** (the effective turn-off time), **`dev_mode`** and **`model`** (the board) are for the settings page.
 - **`display.state`:** `idle` or `developing`; `id` is the photo being developed.
 - **`newest_seq` and `photo_count`** drive the "new photo" pill. `today`, `time` and `tz` are the camera's date, clock and time zone (§11.5.3).
-- **`wifi_5ghz`** is false on the Pi 3B (§15.1.2).
+- **`wifi_5ghz`** is false on the Pi 3B and Zero 2 W (§15.1.2).
 - **`setup_check`** comes from the last self-test (§15.8).
 
 ### 10.4 ZIP downloads
@@ -1785,7 +1785,7 @@ Wireframes are for a 390 px wide phone. The mockup shows them rendered.
 │ ▮▯▮▮▮▮ Inkstant      Select  ⋯   ⚙  │  header, sticky
 │ 1,284 photos · ▮▮▯ 72% · Camera Wi-Fi│  status line
 ├──────────────────────────────────────┤
-│ ⚠ Storage low: about 240 photos left │  banners, if any
+│ ⚠ Storage low: about 120 photos left │  banners, if any
 ├──────────────────────────────────────┤
 │ Today                            14  │  day header, sticky under the header
 │ ┌────────┐┌────────┐┌────────┐       │
@@ -1817,7 +1817,7 @@ Wireframes are for a 390 px wide phone. The mockup shows them rendered.
   - When you scroll within 1.5 screens of the end, the next 60 load, with a row of skeleton tiles meanwhile.
   - The list ends with "That's everything" and the date of the oldest photo.
 - **New photos while it's open:** the status poll reports the newest sequence number (§11.5.1). If you're at the top, new photos appear at once. If you've scrolled down, a "1 new photo" pill appears at the top; tapping it scrolls up and adds them.
-- **Empty:** the logo strip, "No photos yet", and "Tap the shutter button on the camera. New photos show up here straight away."
+- **Empty:** the logo strip, "No photos yet", and "Hold the shutter button on the camera to stop sharing, then tap it to take a photo."
 - **Jump to month** (in ⋯): a sheet listing months with photo counts ("October 2026 · 214").
   - Choosing one reloads the grid from that month onwards, with a "Back to newest" pill at the top.
   - Useful once there are thousands of photos.
@@ -1859,8 +1859,9 @@ Wireframes are for a 390 px wide phone. The mockup shows them rendered.
   - File name.
 - **Show on camera:**
   - Greyed out, with the reason under it, when there's no display module ("No display module in the camera") or the camera is busy starting.
-  - When tapped: a toast "Developing on the camera, about 20 seconds", and the tile badge follows the progress.
-- **Download:** a link to `/photos/<id>.jpg?dl=1`. On iPhone it goes to Files → Downloads; press-and-hold is the way into Photos.
+  - When tapped: a toast "Developing on the camera, about 15 seconds", and the tile badge follows the progress.
+- **Photo | Print** switch: Print shows the print as the module shows it (`/prints/<id>.png`).
+- **Download:** a link to `/photos/<id>.jpg?dl=1`, or to `/prints/<id>.png?dl=1` in Print view. On iPhone it goes to Files → Downloads; press-and-hold is the way into Photos.
 - **Delete:** confirm (§11.4.5), then show the next photo (or the previous one if it was the last), with the toast "Photo deleted".
 - **Deleted elsewhere** (by another phone while you're viewing it): "This photo was deleted" and a Close button.
 
@@ -1879,7 +1880,7 @@ Wireframes are for a 390 px wide phone. The mockup shows them rendered.
 └──────────────────────────────────────┘
 ```
 
-- **Entering and leaving:** enter with **Select**; leave with **Cancel**, the back button, or after an action.
+- **Entering and leaving:** enter with **Select**; leave with **Cancel**, Esc on a computer, or after an action.
 - **Selecting:**
   - Tap a tile to select or unselect it. A selected tile gets a filled check, a 3 px accent ring inside its edge, and a slight dim.
   - **Select all** selects every photo, including ones not yet loaded (the server resolves "all").
@@ -1897,7 +1898,7 @@ Wireframes are for a 390 px wide phone. The mockup shows them rendered.
 ```text
 ┌──────────────────────────────────────┐
 │ Download 23 photos                   │
-│ 92 MB · about 30 seconds             │
+│ 92 MB · about 40 seconds             │
 │                                      │
 │ Safari saves one ZIP file to         │
 │ Files → Downloads. Open it there,    │
@@ -1945,12 +1946,12 @@ Grouped sections on one scrolling page, at most 640 px wide. Labels sit above ea
 │ │ Battery     ▮▮▮▮▮▮▯▯▯ 72% ⚡     │ │
 │ │ Display     Module in · [thumb]  │ │
 │ │ Camera      Ready                │ │
-│ │ Light       What it means      › │ │
 │ │ Sharing     Camera Wi-Fi         │ │
 │ │             "Inkstant-4F2A"      │ │
 │ │             Turns off after 10   │ │
 │ │             min without use      │ │
 │ │             [ Stop sharing ]     │ │
+│ │ Light       What it means      › │ │
 │ └──────────────────────────────────┘ │
 │ SLIDESHOW                            │
 │ ┌──────────────────────────────────┐ │
@@ -1970,9 +1971,9 @@ Grouped sections on one scrolling page, at most 640 px wide. Labels sit above ea
 |---|---|---|---|
 | **Camera** | Battery | Meter + % + charging bolt | Read only |
 | | Display | "Module in" with a thumbnail of the photo it was last given, "Developing…" while active, or "No module" | Read only |
-| | Camera | Ready · Asleep ("Tap the shutter button to wake it") · Starting · Problem (with the error) | Read only |
-| | Light | "What the light means" › opens a sheet with §1.3's four looks (solid, slow blink, wink, off), each drawn as a short animated strip (static under reduced motion) next to its meaning | |
+| | Camera | Ready · Asleep ("It wakes when you take the next photo") · Starting · Problem (with the error) | Read only |
 | | Sharing | Network and name; "Turns off after N min without use" on battery (the effective time, §8.7), "Stays on while charging" when plugged in; **Stop sharing** button | |
+| | Light | "What the light means" › opens a sheet with §1.3's four looks (solid, slow blink, wink, off), each drawn as a short animated strip (static under reduced motion) next to its meaning | |
 | **Slideshow** | Slideshow | Toggle | On / off |
 | | Change picture every | Select | 5, 10, 15, 30 min; 1, 2, 3, 6, 12, 24 h |
 | | Order | Two-way switch | Shuffle · Newest first |
@@ -1997,7 +1998,7 @@ Grouped sections on one scrolling page, at most 640 px wide. Labels sit above ea
 | | Developer mode | Toggle, with a confirmation (§11.4.7) | Off by default |
 | | Setup check | Each self-test check with pass or fail and a fix-it hint; **Run again** (§15.8) | |
 | | Logs | **Download logs** | |
-| | About | Model, host name, address | Read only |
+| | About | Model, and the address this page was opened at | Read only |
 
 **Saving:**
 
@@ -2008,7 +2009,7 @@ Grouped sections on one scrolling page, at most 640 px wide. Labels sit above ea
 
 | Dialog | Fields | Buttons | Notes |
 |---|---|---|---|
-| **Add home network** | Network name (`autocapitalize="none"`, `autocorrect="off"`); password (hidden, **Show**); "This network has no password" checkbox | Cancel · Save | Name 1 to 32 bytes; password 8 to 63 characters unless "no password" is ticked; the server's message appears under the field. On a Pi 3B (`wifi_5ghz` false) it also says "This camera can only join 2.4 GHz networks." |
+| **Add home network** | Network name (`autocapitalize="none"`, `autocorrect="off"`); password (hidden, **Show**); "This network has no password" checkbox | Cancel · Save | Name 1 to 32 bytes; password 8 to 63 characters unless "no password" is ticked; the server's message appears under the field. On a Pi 3B or Zero 2 W (`wifi_5ghz` false) it also says "This camera can only join 2.4 GHz networks." |
 | **Change camera Wi-Fi** | Name; password (8 to 63) | Cancel · Save | "Phones that joined before will need the new password." |
 | **Update** | — | Cancel · Update | "The camera downloads the update, installs it and restarts. This takes about 5 to 10 minutes. Keep it charging, or above 30%. The camera's buttons pause until it's done; pressing power turns it off once the update finishes. This page stops working while it restarts." |
 | **Developer mode** | — | Cancel · Turn on | "The camera will join your home Wi-Fi every time it starts, so you can reach it over SSH. This uses more battery." |
@@ -2023,14 +2024,16 @@ Shown at the top of the gallery and settings, from `/api/status`. Errors come fi
 | Condition | Style | Text | Action |
 |---|---|---|---|
 | Storage full | Error | "Storage full. The camera can't take photos until you delete some." | **Select photos** |
-| Storage low | Warning | "Storage low: about 240 photos left." | |
+| Storage low | Warning | "Storage low: about 120 photos left." | |
 | Battery low | Warning | "Battery low (14%). Charge the camera soon." | |
 | Clock unset | Warning | "The camera's clock isn't set." | **Use this phone's time** |
 | Camera error | Error | "Camera problem: <detail>. Try turning the camera off and on again." | |
 | Display error | Error | "The display module isn't responding. Take the print off and put it back on." | |
+| Save failed | Error | "Couldn't save the photo" | |
+| Battery board error | Error | "Battery board not responding" | |
 | Setup check failed | Error | "Setup check found a problem: <item>." | **See details** (Settings → Advanced → Setup check) |
 | Update running | Info | "Updating the camera…" | |
-| Update failed | Error | "The update didn't finish: <reason>. The camera is still on version <current>." | **Try again** (at home) |
+| Update failed | Error | "The update didn't finish: <reason>. The camera is still on version <current>." | |
 
 Warnings use `role="status"` and errors `role="alert"`; each has an icon as well as colour.
 
@@ -2046,7 +2049,7 @@ Warnings use `role="status"` and errors `role="alert"`; each has an icon as well
 
 Short messages at the bottom, above the action bar. They last 3 s and sit in a live region. There's no Undo: deletes are confirmed up front instead.
 
-"Photo deleted" · "3 photos deleted" · "Developing on the camera, about 20 seconds" · "Queued: the camera will show it after the current photo" · "Download started. Keep the camera on until it finishes." · "Saved" · "Couldn't save: <reason>" · "Time set" · "Network added" · "Sharing stopped".
+"Photo deleted" · "3 photos deleted" · "Developing on the camera, about 15 seconds" · "Queued: the camera will show it after the current photo" · "Download started. Keep the camera on until it finishes." · "Saved" · "Couldn't save: <reason>" · "Time set" · "Network added" · "Network forgotten" · "Sharing stopped" · "This photo's print isn't ready yet. Try again in a minute.".
 
 ### 11.5 Behaviour
 
@@ -2079,7 +2082,7 @@ Every failed action shows the server's reason in plain words (from the `error.me
 - **Targets:** at least 44 × 44 px (Apple's guideline); WCAG 2.2 AA asks for 24 × 24. Small glyphs get padding to reach that. ✅ [Deque on iOS targets](https://dequeuniversity.com/rules/attest-ios/1.0/touch-target-size), [Adrian Roselli on WCAG target size](https://adrianroselli.com/2019/06/target-size-and-2-5-5.html)
 - **Zoom:** pinch-zoom is never disabled (no `maximum-scale`). Sizes are in rem, so the browser's text-size setting scales the interface.
 - **Screen readers:**
-  - Tiles are buttons labelled like "Photo, Thursday 15 October, 14:30, on camera"; in select mode they use `aria-pressed`.
+  - Tiles are links labelled like "Photo, Thu, Oct 15, 14:30"; in select mode they use `aria-pressed`.
   - The viewer announces "Photo 3 of 1,284".
   - Dialogs have labelled titles; banners and toasts are live regions.
 - **Not colour alone:** badges, banners and errors all carry an icon or text as well as colour.
@@ -2115,7 +2118,7 @@ Every failed action shows the server's reason in plain words (from the `error.me
   - `Content-Security-Policy: default-src 'self'; img-src 'self'; script-src 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`. So there are no inline scripts or styles anywhere.
   - `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`.
 - **Requests that change something** send `X-Inkstant: 1` and JSON (§10.5).
-- **Device detection** (iPhone, Android or computer) only picks the download instructions; nothing else depends on it.
+- **Device detection** (iPhone, Android or computer) picks the download instructions and whether the viewer's press-and-hold tip shows; nothing else depends on it.
 
 ### 11.9 Words
 
@@ -2203,11 +2206,12 @@ dtoverlay=imx708
 dtoverlay=i2c-rtc,ds3231
 [pi5]
 dtparam=pwr_led_trigger=none
-# configure.py writes dtoverlay=imx708,cam0 when device.toml says camera_port = "cam0"
 dtoverlay=imx708
 [all]
 # END inkstant
 ```
+
+On a Pi 5 whose camera is on CAM0 (`--camera-port cam0`), the `[pi5]` line is `dtoverlay=imx708,cam0`.
 
 - **Why each line** (goal, decided 2026-10-14: ready to shoot as fast as possible, with the least drain). ✅ [KittenLabs](https://kittenlabs.de/blog/2024/09/01/extreme-pi-boot-optimization/), [overlay docs](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/overlays/README)
   - **HDMI off:** `nohdmi` and `max_framebuffers=1`. No screen is ever attached; the camera still needs the GPU. KittenLabs measured 136.7 → 122.6 mA on a Zero 2 W with HDMI off.
@@ -2371,7 +2375,7 @@ exit 0
 | `/etc/modules-load.d/inkstant.conf` | `ledtrig-pattern` | §6.2 |
 | `/etc/NetworkManager/dnsmasq-shared.d/inkstant.conf` | `no-resolv` | §9.4 |
 | User | `useradd --system --user-group --no-create-home --shell /usr/sbin/nologin inkstant-web` | §10 |
-| `/etc/cloud/cloud-init.disabled` | Empty file | Imager's first-boot setup runs through cloud-init on Trixie ✅ [Raspberry Pi newsletter](https://newsletters.raspberrypi.com/w/togQuZwIMG8etq5K677630dQ), and it's finished by now (§15.6, step 2). This also stops cloud-init from rewriting the network config |
+| `/etc/cloud/cloud-init.disabled` | A one-line note | Imager's first-boot setup runs through cloud-init on Trixie ✅ [Raspberry Pi newsletter](https://newsletters.raspberrypi.com/w/togQuZwIMG8etq5K677630dQ), and it's finished by now (§15.6, step 2). This also stops cloud-init from rewriting the network config |
 | Disable | `apt-daily.timer`, `apt-daily-upgrade.timer`, `man-db.timer`, `e2scrub_all.timer`, `dpkg-db-backup.timer`, `fstrim.timer` | Persistent timers catch up right after boot when they were missed while off, which slows every boot and wake 📐 |
 | Disable | `NetworkManager-wait-online.service`, `systemd-timesyncd.service`, `bluetooth.service`, `hciuart.service` and `ModemManager.service` if present, `rpi-eeprom-update.service` (Pi 4/5) | Never wait for the network; Bluetooth is off; no internet time (§6.7); EEPROM updates by hand |
 | Keep | `NetworkManager`, `avahi-daemon` (`<hostname>.local`), `ssh` (as set up in Imager), `cron`, `logrotate.timer` | |
@@ -2437,7 +2441,7 @@ Each measure is specified in the section listed; the savings are estimates until
 | Wi-Fi radio off except while sharing | ~10 mA or more | Nothing (sharing turns it on) | ✅ / 📐 | 9 |
 | Share mode stops after 10 min without use on battery; status polls don't count; downloads keep it alive | Wi-Fi time | Nothing | Decided | 9.2 |
 | CPU frequency scaling: the kernel's default `ondemand` governor idles at the lowest clock and speeds up at once under load | Idle current | Nothing | ✅ [kernel config](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm64/configs/bcm2711_defconfig) | Kept as is |
-| Event-driven app: BUSY and module detect by edge, 10 s timers. The one polling loop is the BTN reader, 50 I2C reads a second, since the PiSugar has no line to the Pi but I2C and power ✅ [PiSugar 3 docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series) (§6.6) | CPU wake-ups | 🧪 The BTN reader's current | 📐 | 4.5 |
+| Event-driven app: BUSY and module detect by edge; timers checked once a second (§8.7). The one polling loop is the BTN reader, 50 I2C reads a second, since the PiSugar has no line to the Pi but I2C and power ✅ [PiSugar 3 docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series) (§6.6) | CPU wake-ups | 🧪 The BTN reader's current | 📐 | 4.5 |
 | Display module switched off between updates (PWR low) | The module draws almost nothing | Nothing | ✅ PWR switches its supply; 🧪 what leaks in through CE0 and RST (§3, finding 28) | 6.3 |
 | Low battery stops the slideshow; quiet hours skip wakes overnight | Wakes | Nothing | Decided | 8.12 |
 | USB hub and Ethernet chip off on the 3B and 3B+ (the 3A+ has none), except in developer mode, by cutting the USB bus power | About 240 mA on a 3B+ (one forum measurement ✅) | Their USB and Ethernet ports stop working; the camera uses neither | ✅ 🧪 on our 3B+ | 13.6 |
@@ -2470,11 +2474,11 @@ In M1 and M8 (§20):
 
 ## 15. Setup script and supported models
 
-How a builder turns a freshly flashed Raspberry Pi into an Inkstant camera with one script, and how the whole software stack works on every supported Pi model. The script installs the software in §4 to §13; §13 has the exact system files. Hardware assembly comes first: README.md, Step 1.
+How a builder turns a freshly flashed Raspberry Pi into an Inkstant camera with one script, and how the whole software stack works on every supported Pi model. The script installs the software in §4 to §13; §13 has the exact system files. Hardware assembly comes first: README.md, Build it.
 
 ### 15.1 Supported models
 
-Supported: the **Pi 3B+, 3A+, 4B and Zero 2 W** (the Zero 2 W since 2026-10-26), and also the **Pi 3B and 5**. The case takes the four main boards, each with its own deck, and the README's guide covers them; HARDWARE.md gives positions on the 3B+, with what differs on the others. One release, one script and one SD card image layout serve all six. The differences are handled in two places: config.txt sections written by the script, and model checks in the software at run time.
+Supported: the **Pi 3B+, 3A+, 4B and Zero 2 W** (the Zero 2 W since 2026-10-26), and also the **Pi 3B and 5**. The case takes the four main boards, each with its own Pi cover, and the README's guide covers them; HARDWARE.md gives positions on the 3B+, with what differs on the others. One release, one script and one SD card image layout serve all six. The differences are handled in two places: config.txt sections written by the script, and model checks in the software at run time.
 
 #### 15.1.1 Every layer, every model
 
@@ -2498,10 +2502,10 @@ Supported: the **Pi 3B+, 3A+, 4B and Zero 2 W** (the Zero 2 W since 2026-10-26),
 | **Wi-Fi** | 2.4 + 5 GHz | 2.4 GHz only (BCM43438) | 2.4 + 5 GHz | 2.4 + 5 GHz | 2.4 + 5 GHz | 2.4 GHz only | ✅ [3B product page](https://www.raspberrypi.com/products/raspberry-pi-3-model-b/) names the chip. The hotspot is 2.4 GHz on every model; on a 3B or Zero 2 W, home networks must be 2.4 GHz ([Zero 2 W product page](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/)) |
 | **Ethernet** | None | Yes | Yes | Yes | Yes | None | Not used by the camera; fine for running the install |
 | **Clock at boot** | PiSugar RTC through the kernel (`i2c-rtc,ds3231`) | same | same | same | `rtc_rtc2pi`. The Pi 5's own RTC is `rtc0` and keeps time only with a backup battery, which we don't fit | As the 3A+ | ✅ [Pi 5 RTC docs](https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/raspberry-pi/rtc.adoc), §6.7 |
-| **PiSugar 3 Plus** | Listed (as "3A") | Listed | Listed | Listed | Listed; line the PiSugar's spring pins up carefully (the Pi 5's header holes are smaller) 🧪 | Not listed: PiSugar recommends its PiSugar 3 for the Zero ✅. The build uses the 3 Plus anyway: the Zero is screwed to its two posts beside the header and stands on two printed spacers, and the spring pins meet the same header pins 📐. A real Zero 2 W build on it works ✅ (noted 2026-11-11) | ✅ [PiSugar 3 docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series), [PiSugar #144](https://github.com/PiSugar/PiSugar/issues/144) |
+| **PiSugar 3 Plus** | Listed (as "3A") | Listed | Listed | Listed | Listed; line the PiSugar's spring pins up carefully (the Pi 5's header holes are smaller) 🧪 | Not listed: PiSugar recommends its PiSugar 3 for the Zero ✅. The build uses the 3 Plus anyway: the Zero is screwed to its two posts beside the header, with nothing under its other two holes (the printed spacers were dropped on 2026-11-05), and the spring pins meet the same header pins 📐. A real Zero 2 W build on it works ✅ (noted 2026-11-11) | ✅ [PiSugar 3 docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series), [PiSugar #144](https://github.com/PiSugar/PiSugar/issues/144) |
 | **Power from the PiSugar (3 A max)** | Typical 350 mA | 400 mA | 500 mA | 600 mA | 800 mA; with a 3 A supply, USB is limited to 600 mA (we use none) | 350 mA | ✅ [Pi power docs](https://github.com/raspberrypi/documentation/blob/develop/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc) |
 | **Boot firmware** | On the SD card | same | same | EEPROM (`rpi-eeprom-update` disabled; update by hand) | EEPROM (same) | On the SD card | §13.6 |
-| **Case** | The case, with its own deck | Should fit the 3B+'s deck: the same footprint ✅ | The case, with its own deck | The case, with its own deck | None | The case, with its own deck and two spacers; its green light doesn't show | HARDWARE.md (positions on the 3B+; its Other boards section has what differs) |
+| **Case** | The case, with its own Pi cover | Should fit the 3B+'s Pi cover: the same footprint ✅ | The case, with its own Pi cover | The case, with its own Pi cover | None | The case, with its own Pi cover; its green light doesn't show | HARDWARE.md (positions on the 3B+; its Other boards section has what differs) |
 | **On-time per charge** | ~9 h | ~8 h | ~6.5 h | ~5.5 h | ~4 h | ~9 h | 📐 §14.1, before the camera and Wi-Fi |
 
 **Result:** no layer stops any of the six models. A real Zero 2 W build works (noted 2026-11-11). Five things still need checking on real boards:
@@ -2509,7 +2513,7 @@ Supported: the **Pi 3B+, 3A+, 4B and Zero 2 W** (the Zero 2 W since 2026-10-26),
 - the PiSugar 3 Plus fit and I2C on the Pi 5;
 - the ACT LED and module detect on every board but the Pi 4;
 - putting a module on and taking it off while the camera is on;
-- full-resolution camera memory on the 512 MB 3A+;
+- full-resolution camera memory on the 512 MB boards (the 3A+ and Zero 2 W);
 - on the Zero 2 W, the measurements: its frame rate and focus time, and the camera's Wi-Fi on its 2.4 GHz-only chip.
 
 All five are on the bench list (§19.6).
@@ -2522,7 +2526,7 @@ All five are on the bench list (§19.6).
 | Install: `device.toml` | `family` (`pi3`, which includes the Zero 2 W, `pi4`, `pi5`), `wifi_5ghz` (false on the 3B and Zero 2 W), `camera_port` (Pi 5) | From `/proc/device-tree/model`, and `--camera-port` on a Pi 5 (§15.5) |
 | Install: checks | `rpi_apps.yaml` must exist on Pi 3 and 4 (CMA) | §15.6, step 4 |
 | Run time: clock | Kernel RTC on Pi 3 and 4, `rtc_rtc2pi` on Pi 5 | The app checks what `rtc0` is (§6.7) |
-| Run time: camera | Logs `CmaFree` on Pi 3 and 4 only | Picamera2's platform check |
+| Run time: camera | Nothing in our code: `CmaFree` is logged on every model | Picamera2 picks the pipeline |
 | Run time: GPIO | Chip number | gpiozero chooses |
 | Gallery | On a 3B or Zero 2 W, "Add network" notes "This camera can only join 2.4 GHz networks" | `wifi_5ghz` in `/api/status` |
 | Run time: USB | The 3B and 3B+ cut the USB bus power, except in developer mode | The model string (§13.6) |
@@ -2540,13 +2544,12 @@ All five are on the bench list (§19.6).
 1. **Hardware assembled:**
    - The PiSugar 3 Plus mounted and switched on.
    - The camera ribbon in.
-   - Nothing to wire (decided 2026-10-17): BTN is the shutter, and the ACT LED is the light. A module pushed onto the header lets the setup check (§15.8) test it too (README, Step 1).
+   - Nothing to wire (decided 2026-10-17): BTN is the shutter, and the ACT LED is the light. A module pushed onto the header lets the setup check (§15.8) test it too (README, Build it, step 4).
 2. **Flash** Raspberry Pi OS Lite (64-bit) with Raspberry Pi Imager 2. In Imager's settings, set:
    - host name;
    - user name and password;
    - home Wi-Fi and Wi-Fi country;
-   - time zone;
-   - SSH, with a public key if you have one.
+   - SSH, on with password login (a public key works too).
 
    Imager writes these as cloud-init files, which the Pi applies on its first boot. ✅ [Raspberry Pi news](https://www.raspberrypi.com/news/cloud-init-on-raspberry-pi-os/)
 3. **First boot:** wait about two minutes for it to finish, then log in over SSH (`ssh <user>@<hostname>.local`).
@@ -2586,7 +2589,7 @@ Options go after `bash -s --`, for example `… | sudo bash -s -- --dev`. Curren
 | `--yes` | Accepted and ignored: setup asks nothing since 2026-11-28, so older commands still work |
 | `--update` | Used by the updater: keep every earlier choice, don't restart anything, reboot through the camera app (§16.1) |
 | `--reconfigure` | Apply the flags given again; skip package installs |
-| `--check` | Report what would change and run the checks, but change nothing |
+| `--check` | Run the preflight and setup checks and report, but change nothing |
 | `--from-source` | Install from this git checkout instead of a release tarball (for development) |
 | `--force-model` | Continue on an unsupported board |
 | `--no-reboot` | Finish without rebooting |
@@ -2617,13 +2620,13 @@ Options go after `bash -s --`, for example `… | sudo bash -s -- --dev`. Curren
 
 ### 15.5 Setup's choices
 
-Setup asks nothing (decided 2026-11-28): each choice takes its default unless a flag gives it, and everything but the Pi 5's camera port can be changed later in the gallery's Settings. A bad flag value stops setup with what's wrong. The final summary with the camera Wi-Fi password goes to `/dev/tty`, never stdout, so the install log (which `tee` copies stdout into) never holds it; the print shows the same name and password whenever the camera shares on its own Wi-Fi.
+Setup asks nothing (decided 2026-11-28): each choice takes its default unless a flag gives it, and developer mode and both Wi-Fi networks can be changed later in the gallery's Settings; the Wi-Fi country and the Pi 5's camera port can't. A bad flag value stops setup with what's wrong. The final summary with the camera Wi-Fi password goes to `/dev/tty`, never stdout, so the install log (which `tee` copies stdout into) never holds it; the print shows the same name and password whenever the camera shares on its own Wi-Fi.
 
 | Choice | Default | Flag | Checked |
 |---|---|---|---|
 | Camera Wi-Fi name | `Inkstant-` + the last 4 hex digits of the Pi's serial number | `--hotspot-ssid` | 1 to 32 bytes |
 | Camera Wi-Fi password | A random 10 characters from an alphabet with no look-alikes (no 0/O, 1/l/I) | `--hotspot-password` | 8 to 63 printable ASCII characters |
-| Home network | The Wi-Fi set up in Imager; none when there isn't one (installed over Ethernet), so sharing uses the camera's Wi-Fi until one is added in Settings | `--home-ssid`, `--home-password`, `--no-home` | 1 to 32 bytes; password 8 to 63, or none |
+| Home network | The Wi-Fi set up in Imager; none when there isn't one (installed over Ethernet), so sharing uses the camera's Wi-Fi until one is added in Settings | `--home-ssid`, `--home-password`, `--no-home` | Not checked by setup (Settings checks 1 to 32 bytes and 8 to 63 characters) |
 | Wi-Fi country, only if it isn't set | `US`, with a note saying so | `--country` | Two letters |
 | Camera port (Pi 5 only) | CAM1 | `--camera-port cam0` or `cam1` | 0 or 1 |
 | Developer mode | Off | `--dev` | |
@@ -2643,7 +2646,7 @@ Each step lists what it checks, what it does, and what makes it stop. "Stop" mea
 | 4 | **Packages** | `apt-get update`; install §4.4's list, with `python3-picamera2` installed `--no-install-recommends`. Then upgrade whichever of `librpicam-app1`, `rpicam-apps-core`, `rpicam-apps-lite` and `rpicam-apps` is installed (`--only-upgrade`). rpicam-apps is built for one exact libcamera build but only asks for "that or newer", so apt keeps the old one when Picamera2 brings a newer libcamera. On the Pi 4 (2026-10-16), rpicam-apps 1.13.0 crashed listing cameras against libcamera `0.7.2+rpt20261009`, and 1.14.0 fixed it. apt waits up to 5 minutes for a lock held by something else (`-o DPkg::Lock::Timeout=300`), and the whole step retries twice on network errors. Then check Python is 3.13 and Picamera2 imports, and on Pi 3 and 4 that `rpi_apps.yaml` exists (§3, finding 10) | apt fails three times, or a check fails |
 | 5 | **Interfaces** | `raspi-config nonint do_i2c 0` and `do_spi 0`. These also turn them on straight away (live `dtparam`, plus `modprobe i2c-dev`) ✅ [raspi-config](https://github.com/RPi-Distro/raspi-config/blob/master/raspi-config). Then check `/dev/i2c-1` exists. `/dev/spidev0.0` may only appear after the reboot, so its absence is a note, and the setup check tests it later | `/dev/i2c-1` is missing |
 | 6 | **PiSugar** | See if anything answers on I2C at 0x57 (`i2cget -y 1 0x57 0x00`). Install pisugar-server 2.3.5 as in §13.5: download, checksum, preseeded answers, `dpkg -i`, the 0600 socket drop-in, then enable and restart it (its post-install script doesn't enable the service on a fresh install). Wait up to 10 s for the socket. Then require `get model` = `PiSugar 3` and `get firmware_version` ≥ 1.2.4 | No PiSugar on the bus ("Check the PiSugar is attached and switched on"); checksum mismatch; firmware too old ("Contact PiSugar support for a firmware update", §13.4) |
-| 7 | **Camera check** (never stops) | `rpicam-hello --list-cameras` (rpicam-apps-lite is already in Pi OS Lite). The stock config.txt still auto-detects cameras at this point, so this works before our config is applied. Report the sensor it found. On a Pi 5, which port it's on is asked instead (§15.5) | Never; warns "No camera found: check the ribbon cable and its direction" |
+| 7 | **Camera check** (never stops) | `rpicam-hello --list-cameras` (rpicam-apps-lite is already in Pi OS Lite). The stock config.txt still auto-detects cameras at this point, so this works before our config is applied. Report the sensor it found. On a Pi 5 the port isn't detected: it's CAM1 unless `--camera-port cam0` is given (§15.5) | Never; warns "No camera found: check the ribbon cable and its direction" |
 | 8 | **App files** | Create the `inkstant-web` user and the `/var/lib/inkstant` folders with their owners and modes (§5.1). Copy the release to `/opt/inkstant/releases/<version>/`, run `python3 -m compileall -q`, switch the `/opt/inkstant/current` symlink atomically, and link `/usr/local/bin/inkstant-ctl`. Keep the previous release; delete older ones | Copy or compile fails |
 | 9 | **Camera settings files** | Write `/etc/inkstant/device.toml` (`model`, `family`, `wifi_5ghz`, `camera_port`). Write `settings.json` with defaults and the camera Wi-Fi name and password if it doesn't exist; otherwise only update what `--reconfigure` changed | — |
 | 10 | **Wi-Fi** | Import or add the home network as `inkstant-home-1`, and write `inkstant-hotspot`, both as NetworkManager keyfiles (§6.8). Add the dnsmasq drop-in. Move `/etc/netplan/*.yaml` to `/var/lib/inkstant/backup/netplan/`. Create `/etc/cloud/cloud-init.disabled`. Nothing is disconnected: the SSH session keeps running on the current connection until the reboot | `nmcli` fails to load a profile |
@@ -2661,7 +2664,7 @@ Each step lists what it checks, what it does, and what makes it stop. "Stop" mea
 - **At least 2 GB free** on `/`.
 - **The clock is plausible** (after the release's build date); otherwise HTTPS downloads would fail. It says to wait a minute for the network time.
 - **Internet:** `https://archive.raspberrypi.com` and `https://github.com` reachable.
-- **Wi-Fi country set** (`raspi-config nonint get_wifi_country`); if not, it's asked in step 3 and set with `do_wifi_country`.
+- **Wi-Fi country set** (`raspi-config nonint get_wifi_country`); if not, step 3 takes `US` (or `--country`) and sets it with `do_wifi_country`.
 
 **Editing config.txt** (`configure.py`, step 12):
 
@@ -2672,14 +2675,14 @@ Each step lists what it checks, what it does, and what makes it stop. "Stop" mea
 5. Check the result: no active `dtoverlay=vc4-kms-v3d` outside the block, exactly one block, and the file ends with a newline.
 6. Write it to a temp file in `/boot/firmware/`, `fsync`, then rename.
 
-`cmdline.txt` gets the same treatment for its single line. The tokens added (`quiet`, once M8 confirms it helps) are recorded so they can be removed.
+`cmdline.txt` gets the same treatment for its single line. The tokens added (`quiet`) are recorded so they can be removed.
 
 ### 15.7 Everything it changes
 
 | Kind | What |
 |---|---|
 | **Packages installed** | `python3-picamera2` and its dependencies, `python3-pil`, `python3-numpy`, `python3-flask`, `python3-waitress`, `python3-qrcode`, `python3-piexif`, `fonts-dejavu-core`, `i2c-tools`, `util-linux-extra`, `pisugar-server` 2.3.5 |
-| **Files added** | `/opt/inkstant/`, `/usr/local/bin/inkstant-ctl`, `/etc/inkstant/device.toml`, `/var/lib/inkstant/`, `/etc/systemd/system/inkstant.service`, `inkstant-gallery.service`, `inkstant-failsafe.service`, `/etc/systemd/system/pisugar-server.service.d/inkstant.conf`, `/usr/lib/systemd/system-shutdown/inkstant-poweroff`, `/etc/systemd/journald.conf.d/inkstant.conf`, `/etc/systemd/system.conf.d/inkstant.conf`, `/etc/modules-load.d/inkstant.conf`, `/etc/NetworkManager/dnsmasq-shared.d/inkstant.conf`, `/etc/NetworkManager/system-connections/inkstant-*.nmconnection`, `/etc/cloud/cloud-init.disabled`, `/var/log/inkstant-install.log` |
+| **Files added** | `/opt/inkstant/`, `/usr/local/bin/inkstant-ctl`, `/etc/inkstant/device.toml`, `/var/lib/inkstant/`, `/var/cache/inkstant/` (the pisugar-server download), `/etc/systemd/system/inkstant.service`, `inkstant-gallery.service`, `inkstant-failsafe.service`, `/etc/systemd/system/pisugar-server.service.d/inkstant.conf`, `/usr/lib/systemd/system-shutdown/inkstant-poweroff`, `/etc/systemd/journald.conf.d/inkstant.conf`, `/etc/systemd/system.conf.d/inkstant.conf`, `/etc/modules-load.d/inkstant.conf`, `/etc/NetworkManager/dnsmasq-shared.d/inkstant.conf`, `/etc/NetworkManager/system-connections/inkstant-*.nmconnection`, `/etc/cloud/cloud-init.disabled`, `/var/log/inkstant-install.log` |
 | **Files edited** (backed up first) | `/boot/firmware/config.txt`, `/boot/firmware/cmdline.txt` |
 | **Files moved** | `/etc/netplan/*.yaml` → `/var/lib/inkstant/backup/netplan/` |
 | **Settings changed** | I2C and SPI on (`raspi-config`); Wi-Fi country (only if unset); PiSugar settings (§6.5) |
@@ -2708,9 +2711,9 @@ The camera checks itself on its first start after an install or update, so a bui
 
 - **Re-running:** always safe. Finished steps print `ok`, and photos and settings are never touched. Re-run after a dropped connection, a failed step you've since fixed, or to repair a damaged setup.
 - **Updating:** normally from the gallery (§16.1), which runs the new release's `install.sh --update`. That version keeps every answer, changes nothing while the camera is in use, and restarts through the camera app. Settings changed in the gallery since the install (the camera Wi-Fi name, developer mode) win over the install's answers, on an update and on a re-run alike (fixed 2026-10-17: an update put them back). If the update stops after switching to the new release, `update.sh` switches back to the old one.
-- **Reconfiguring:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` with §15.5's flags applies those choices again, without reinstalling packages.
+- **Reconfiguring:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` with §15.5's flags applies those choices again, without reinstalling packages. `--no-home` doesn't forget a saved home network: remove it in Settings.
 - **Uninstalling:** `sudo /opt/inkstant/current/install/uninstall.sh`:
-  1. Stop and disable the Inkstant services; remove every file in §15.7 except the photos and the log.
+  1. Stop and disable the Inkstant services; remove the files in §15.7, except everything in `/var/lib/inkstant` but its JSON files (the photos, thumbnails and backups), the log, the download cache and the two boot-file backups.
   2. Put config.txt and cmdline.txt back: remove the block, un-comment the recorded lines, remove the recorded tokens.
   3. Re-enable the services recorded as disabled; remove `cloud-init.disabled`.
   4. Remove the `inkstant-*` Wi-Fi profiles, and offer to restore the netplan files from the backup.
@@ -2724,8 +2727,8 @@ The camera checks itself on its first start after an install or update, so a bui
 |---|---|---|
 | "No internet" at preflight | Wi-Fi not joined, or the clock is wrong | Check `ping -c1 archive.raspberrypi.com`; wait a minute after boot for network time |
 | apt waits a long time, then fails on the lock | First-boot updates still running | Wait and run again; the script already waits 5 minutes |
-| "PiSugar not found" | PiSugar not seated or switched off; the Pi not sitting flat on its spring pins | Reseat it, press its power button, run again |
-| "PiSugar firmware too old" | Firmware before 1.2.4 | Contact PiSugar support (§13.4) |
+| "No PiSugar on I2C" | PiSugar not seated or switched off; the Pi not sitting flat on its spring pins | Reseat it, press its power button, run again |
+| "PiSugar firmware … is too old" | Firmware before 1.2.4 | Contact PiSugar support (§13.4) |
 | "No camera found" (warning) | Ribbon reversed or loose; wrong port on a Pi 5 | Reseat the ribbon the way the [camera docs](https://www.raspberrypi.com/documentation/accessories/camera.html) show for your board; run again |
 | SSH dropped during the install | Network blip | Log in and run the same command again |
 | After the reboot: the light is solid but a tap gets no wink | No photo was taken: a setup check failed, or another problem the gallery explains | Share, open Settings → Advanced → Setup check, follow the hint |
@@ -2759,7 +2762,7 @@ From the gallery's settings page, at home only (decided 2026-10-15):
 4. **`update.sh`:**
    - Report each step with `inkstant-ctl update-report <state> <step>` (control command `update.report`, §12), shown in the gallery's "Updating" page (§11.4.9).
    - Download `inkstant.tar.gz` and `SHA256SUMS` over HTTPS and verify (step `downloading`).
-   - Unpack to `/opt/inkstant/releases/<version>/` and run its `install.sh --update`, which switches the `current` symlink (step `installing`).
+   - Unpack to a temporary folder in `/var/tmp` and run its `install.sh --update`, which copies the release to `/opt/inkstant/releases/<version>/` and switches the `current` symlink (step `installing`).
    - Write the result to `/var/lib/inkstant/update.json`, a record for diagnosing a failed update (the gallery learns the state through `update.report`), then run `inkstant-ctl shutdown --reboot` (step `restarting`). The camera app runs its shutdown sequence (§8.13, reason `update`) before the restart, or powers off if PWR was pressed.
    - **On any failure** (or the 30-minute limit): leave `current` on the old release, write `update.json` with the error, and report `failed`. The camera app clears `update_running`; the gallery shows the error; a deferred PWR press shuts down now.
 5. **Keep two releases** (current and previous). `inkstant-ctl rollback` switches back over SSH.
@@ -2821,30 +2824,30 @@ From the gallery's settings page, at home only (decided 2026-10-15):
 - **Least privilege:**
   - The gallery runs as `inkstant-web`, sandboxed by systemd, with read-only photos.
   - Every change goes through the control socket, which checks the caller's user and every argument (§12).
-- **Secrets:** home Wi-Fi passwords live only in root-only NetworkManager keyfiles. The hotspot password is in `settings.json` (root 0600) and on the share screen.
+- **Secrets:** home Wi-Fi passwords live only in root-only NetworkManager keyfiles. The hotspot password is in `settings.json` (root 0600), on the share screen and in the gallery's Settings.
 - **Updates:** HTTPS from GitHub plus SHA-256; signatures later (§16.1).
 
 ## 19. Testing
 
 ### 19.1 Off the Pi (pytest, in CI)
 
-- **State machine:** every row of §8.2, plus §1.4's insert/remove table, as table-driven tests on `machine.py`.
+- **State machine:** every row of §8.2, plus §1.4's insert/remove table, as scenario tests on the camera app with fake hardware (`test_app.py`).
 - **Timers, sleep and the battery saver:** the effective times in §8.7 for every combination of settings and saver; sleep never at or above the turn-off time; use and camera use from each source; the automatic saver turning on at its level, ignoring bounces, dismissal and plugging in (§8.9).
-- **Light:** `led_steady` for every state in §8.6, and the wink, with a fake clock.
+- **Light:** the LED controller's steady looks and the wink (`test_hw.py`).
 - **BTN:** the tap reader against a fake I2C bus (read, clear, errors); a tap from both readers acted on once (§6.6); taps, double taps and holds in every state of §8.2.
-- **Scheduling:** next wake with intervals, quiet hours (including over midnight), daylight-saving changes and the 120 s minimum; timed-wake detection at the window edges.
+- **Scheduling:** a timed wake end to end (`test_app.py`). Still to write: unit tests for `next_wake` with intervals, quiet hours (including over midnight), daylight-saving changes and the 120 s minimum, and for timed-wake detection at the window edges.
 - **Photo store:** IDs, sequence recovery, atomic commit, startup recovery with planted orphans.
 - **Images:**
   - `.epd` round trip and 180° rotation (checked against a slow reference).
   - Packing matches Waveshare's `getbuffer` output on the same indices.
-  - A golden test for the dithered output of a reference image.
+  - Planned: a golden test for the dithered output of a reference image.
 - **Display driver:** a fake SPI/GPIO recorder checks the exact byte sequence and DC levels against §6.3; abort at every step; every timeout.
 - **PiSugar client:** recorded socket transcripts, including tap lines mixed into replies, error replies and disconnects.
 - **Watchdog:** a fake I2C that relocks between our writes, to exercise read-back and retry.
 - **Gallery:**
   - Flask test client with a fake control socket: every route, the Host check, the `X-Inkstant` check, ID checks.
   - ZIP streams checked with Python's `zipfile`, `unzip -t` and `7z t`; `Content-Length` equals the bytes sent; the ZIP64 path forced with a small threshold.
-  - The browser tests, phone checklist and accessibility scan in §19.3 (Playwright against the simulator).
+  - The phone checklist in §19.3. The browser tests and accessibility scan there are planned, not written yet.
 - **Control socket:** permission rules by user (faked peer credentials).
 - **Network:** generated `nmcli --offline` arguments; keyfile write paths.
 
@@ -2859,8 +2862,8 @@ From the gallery's settings page, at home only (decided 2026-10-15):
 
 ### 19.3 Gallery web app
 
-- **Server side (pytest):** templates render with sample photo sets (0, 1, 61, 5,000 photos, and some with no date). Every response carries the headers in §11.8. No template contains an inline script or style.
-- **Browser (Playwright, in CI, against the simulator in §19.2):**
+- **Server side (pytest):** templates render with a small sample set, one photo with no date. Every response carries the headers in §11.8. No template contains an inline script or style.
+- **Browser (Playwright against the simulator in §19.2; planned, not in CI yet):**
   - WebKit and Chromium, at 390 × 844, 412 × 915 and 1280 × 800.
   - **Flows:** scroll and load more; open the viewer, swipe, close with back; select a day and download (check the ZIP's headers and name); delete with confirmation; change a setting and reload; stop the server and see "Can't reach the camera"; dark mode.
   - An accessibility scan (axe-core) on each screen.
@@ -2877,10 +2880,10 @@ From the gallery's settings page, at home only (decided 2026-10-15):
 **In CI (no Pi needed):**
 
 - `shellcheck` on every shell script.
-- `configure.py` against a fake system (`--root`), seeded with the stock Pi OS 2026-10-06 `config.txt`, `cmdline.txt` and an Imager netplan file. The generated files are compared with expected copies, for each model family and each camera port.
+- `configure.py` against a fake system (`--root`), seeded with the stock Pi OS 2026-10-06 `config.txt`, `cmdline.txt` and an Imager netplan file. The generated files are checked line by line, for each board's config.txt sections and both camera ports.
 - **Run it twice:** the second run changes nothing.
 - **Uninstall afterwards:** `config.txt` and `cmdline.txt` come back byte-for-byte.
-- **Preflight logic** with faked `/etc/os-release`, model strings and disk sizes, including every unsupported board.
+- **Preflight logic** with faked `/etc/os-release` and model strings, including every unsupported board.
 
 **On real boards** (milestone M7, and before each release):
 
@@ -2896,7 +2899,7 @@ Each release's notes list the boards it was tested on.
 
 ### 19.5 On the Pi: bench scripts
 
-`tools/bench/` has one script per test. Run them as root with the camera app stopped (`sudo systemctl stop inkstant`); each prints a result and saves raw data to `/var/lib/inkstant/bench`:
+`tools/bench/` has one script per test. Run the Python scripts as root with the camera app stopped (`sudo systemctl stop inkstant`); each prints a result and saves raw data to `/var/lib/inkstant/bench`. The shell scripts manage the app themselves, and each one's header says how to run it:
 
 | Script | Measures | Bench test (§19.6) |
 |---|---|---|
@@ -2968,7 +2971,7 @@ The software's checks on real hardware, in M1 and M8 (§20), and the parts and c
 - [ ] Boot-to-ready time, before and after §13's changes; `quiet`, initramfs removal and HDMI probe skips
 - [ ] Battery cost of share mode (Wi-Fi on)
 - [ ] Pi 5 with the PiSugar 3 Plus: every spring pin lands on its header pin, then I2C, power and the `rtc_rtc2pi` clock
-- [x] Zero 2 W on the PiSugar 3 Plus, held by its two posts beside the header and the case's two spacers: a real build works (noted 2026-11-11). Still to check one by one: charging, power-off and the clock
+- [x] Zero 2 W on the PiSugar 3 Plus, held by two screws in its posts beside the header: a real build works (noted 2026-11-11). Still to check one by one: charging, power-off and the clock
 - [ ] PWR and BTN press reliably through the case's caps
 - [ ] The PiSugar's charging chip inside the case while charging at full current: it reaches 50 to 80 °C, so check the case leaves it air
 
@@ -2997,9 +3000,9 @@ The software's checks on real hardware, in M1 and M8 (§20), and the parts and c
 | A9 | Run until low battery | Warning at 15%; shutdown at 5% with no alarm, and the screen turns white first; no wake until charged and turned on |
 | A10 | Kill the camera app with `kill -STOP` | systemd restarts it (30 s), or the PiSugar power-cycles (60 s) |
 | A11 | Fill the storage | Banners at 1 GB and 500 MB; at 500 MB a tap gets no wink and takes no photo; deleting photos clears it |
-| A12 | Drain the battery fully, then charge and turn on | "Set the time" banner; slideshow paused (so the screen turns white at the next power-off); photos named by sequence only |
+| A12 | Drain the battery fully, then charge and turn on | "The camera's clock isn't set." banner; slideshow paused (so the screen turns white at the next power-off); photos named by sequence only |
 | A13 | Let it sleep, re-aim at something close, tap the shutter | The wink as soon as the tap is read; the photo is taken about 1 s later, in focus, and develops |
-| A14 | Battery saver: turn it on; later, run the battery down to 20% with it off | On: it sleeps after 1 min and turns off after 5, and sharing stops after 5 min without use. At 20% it turns on by itself ("On because the battery is low"); plugging in turns it off; "Turn off" keeps it off until the next plug-in |
+| A14 | Battery saver: turn it on; later, run the battery down to 20% with it off | On: it sleeps after 1 min and turns off after 5, and sharing stops after 5 min without use. At 20% it turns on by itself ("On because the battery is low"); plugging in turns it off; turning the switch off keeps it off until the next plug-in |
 | A15 | Share, then tap, double-tap and hold BTN | A tap takes no photo, and the light keeps blinking slowly; a double tap switches between home Wi-Fi and the camera's own; a hold stops sharing, and taps take photos again once the photo is back on the module; the "What the light means" sheet matches what the light does |
 | A16 | Start an update from the gallery and press PWR halfway | The light blinks slowly, BTN does nothing, the update finishes, and the camera turns off instead of restarting; next power-on runs the new version |
 
@@ -3030,12 +3033,12 @@ Milestones in order. Each ends with an exit check. M2 and the gallery half of M6
 
 **Biggest risks, tackled first in M1:**
 
-1. Full-resolution camera memory on a 512 MB board (the 3A+; the 3B+ has 1 GB).
+1. Full-resolution camera memory on a 512 MB board (the 3A+ or Zero 2 W; the 3B+ has 1 GB).
 2. The module on the header: going on straight every time, and taking it off and putting it on while the camera is on.
 3. PiSugar power-off, alarm and watchdog behaving as documented on our firmware.
 4. Android reaching the hotspot gallery (this one is M5).
 
-Each has a fallback or a mitigation written down (§6.4 ladder, the case's guide for the module in the README, §6.6/§13.4, §9.4).
+Each has a fallback or a mitigation written down (§6.4 ladder, the case's guide for the module in HARDWARE.md, §6.6/§13.4, §9.4).
 
 ## 21. Open questions
 

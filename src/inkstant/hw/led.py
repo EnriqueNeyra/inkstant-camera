@@ -1,6 +1,6 @@
 """The status light: one steady pattern, and a wink when the shutter takes a photo.
 
-It's the Pi's own green activity light (ACT), seen through a light pipe in the case;
+It's the Pi's own green activity light (ACT), seen through a small opening in the case;
 patterns are written to /sys/class/leds/ACT. Without the `pattern` trigger, an asyncio
 task blinks instead.
 """
@@ -159,7 +159,7 @@ class LedController:
             self._show_steady()
 
     def wink(self) -> None:
-        """Off for a moment: the shutter took a photo. Then back to the steady pattern."""
+        """Off for a moment: a tap was accepted and the photo is being taken. Then the steady pattern."""
         self._cancel_timer()
         self.winking = True
         self.shown = "wink"

@@ -13,7 +13,7 @@
 
 ### A Raspberry Pi instant camera. Each photo develops on a small colour e-paper print that pops off for you to keep, and is saved at full size for your phone. No app, account or internet needed.
 
-> **Building one?** The 3D-printable case and a step-by-step PDF guide to the whole build are in the **[Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack)**. The software, and everything on this page, is free.
+> **Building one?** The 3D-printable case and a step-by-step PDF guide to the whole build are in the **[Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans)**. The software, and everything on this page, is free.
 
 **[How it works](#how-it-works) · [What you need](#what-you-need) · [Build it](#build-it) · [Install the software](#install-the-software) · [Using Inkstant](#using-inkstant) · [Troubleshooting](#troubleshooting) · [For developers](#for-developers)**
 
@@ -21,7 +21,7 @@
 
 ## How it works
 
-- **Shoot:** tap the shutter button. The photo develops on the print in about 20 seconds.
+- **Shoot:** tap the shutter button. The photo develops on the print in about 15 seconds.
 - **Keep:** pull the print off. E-paper keeps its picture without power. Put a fresh print on and keep shooting.
 - **Share:** hold the shutter button and the print shows a QR code. Scan it to see every photo in your phone's browser.
 - **Slideshow:** while the camera is off, it wakes every hour to show another photo.
@@ -38,12 +38,12 @@ No soldering and no wiring: the boards plug into each other, and the camera conn
 |---|---|---|
 | **Raspberry Pi** | [Raspberry Pi 3B+](https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/) | Or a 3A+, 4B or Zero 2 W ([compare them](#which-raspberry-pi)) |
 | **Camera** | [Arducam 12MP IMX708 autofocus](https://www.amazon.com/dp/B0C9PYCV9S) | The 75° lens |
-| **Camera cable** | 15-pin to 15-pin, 150 mm | The camera's box may only have a 15-to-22-pin one, which fits only a Zero 2 W ([Raspberry Pi's](https://www.raspberrypi.com/products/camera-cable/)) |
+| **Camera cable** | 15-pin to 15-pin, 150 mm | The camera's box may only have a 15-to-22-pin one, which fits a Zero 2 W or Pi 5, not the others ([Raspberry Pi's](https://www.raspberrypi.com/products/camera-cable/)) |
 | **Battery** | [PiSugar 3 Plus](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series) | 5000 mAh. Its two buttons are the shutter and power |
 | **Prints** | [Waveshare 3.6" e-Paper HAT+ (E)](https://www.amazon.com/dp/B0G656R3M9) | One per print. Get the **HAT+ (E)**, not the bare screen |
 | **microSD card** | 32 GB or larger, A1-rated | |
-| **Case** | 3D-printed, from the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack) | STL and STEP files, with a PDF guide to printing and assembling it |
-| **Magnets** (optional) | Small disc magnets | To put a print on the fridge |
+| **Case** | 3D-printed, from the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans) | Bambu 3MF, STEP and STL files, with a PDF guide to printing and assembling it |
+| **Magnets** (optional) | Disc magnets, 6 mm across and 2 mm thick | 8 for each print, to stick it on the fridge |
 
 You'll also need a small screwdriver, a USB-C charger, and a computer on the same Wi-Fi.
 
@@ -59,7 +59,7 @@ The **3B+** is the main board and the easiest to buy. The 3A+, 4B and Zero 2 W r
 | Board | Camera cable | Good to know |
 |---|---|---|
 | **Pi 3B+** | 15-to-15 pin | Recommended |
-| **Pi 3A+** | 15-to-15 pin | Smallest and lightest on the battery, but often sold out |
+| **Pi 3A+** | 15-to-15 pin | Light on the battery, but often sold out |
 | **Pi 4B** | 15-to-15 pin | Focuses fastest, and uses the most battery |
 | **Pi Zero 2 W** | 15-to-22 pin | Buy it **with headers**. 2.4 GHz Wi-Fi only, and its light doesn't show through the case |
 
@@ -71,7 +71,7 @@ The Pi 3B and Pi 5 also run the software. [HARDWARE.md](HARDWARE.md#other-boards
 
 ## Build it
 
-This page covers the electronics and the software. For printing and assembling the case, with photos of every step, see the guide in the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack).
+This page covers the electronics and the software. For printing and assembling the case, with a picture of every step, see the guide in the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans).
 
 Work with everything switched off, and touch something metal before handling the camera board: static can damage it.
 
@@ -86,7 +86,7 @@ Charge it over USB-C, then switch it off: if its four lights are on, hold **PWR*
 
 Peel the film off the PiSugar's screw posts. Set the Pi on top, with the PiSugar's spring pins under the Pi's 40-pin header, and fit all four screws.
 
-**Zero 2 W:** only the two posts beside the header line up. Put the case's two printed spacers under its other holes, then fit the two screws.
+**Zero 2 W:** only the two posts beside the header line up. Fit those two screws. Nothing goes under the other two holes.
 
 ### 3. Connect the camera
 
@@ -98,7 +98,7 @@ Line the print's socket up over the Pi's header, with no pin left over at either
 
 ### 5. Close the case
 
-Print and assemble the case from the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack), following its PDF guide. To design your own instead, [HARDWARE.md](HARDWARE.md#what-the-case-has-to-do) has what a case needs.
+Print and assemble the case from the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans), following its PDF guide. To design your own instead, [HARDWARE.md](HARDWARE.md#what-the-case-has-to-do) has what a case needs.
 
 ---
 
@@ -155,12 +155,12 @@ Both are on the edge of the PiSugar.
 | Button | Do this | What happens |
 |---|---|---|
 | **BTN** (shutter) | Tap | Take a photo |
-| | Hold | Start or stop sharing |
+| | Hold for 2 seconds | Start or stop sharing |
 | | Double-tap while sharing | Switch between your home Wi-Fi and the camera's own |
 | **PWR** | Press, then press and hold | Turn on |
 | | Hold while on | Turn off |
 
-- **Hold still until the light winks.** The photo is taken a moment after the tap, while the PiSugar checks it isn't a double tap.
+- **Hold still for a second after the light winks.** The wink means the tap was read, and the photo is taken just after it.
 - BTN takes no photos while a photo develops or while sharing.
 
 ### The light
@@ -169,7 +169,7 @@ Both are on the edge of the PiSugar.
 |---|---|
 | **On** | Ready: tap BTN to take a photo |
 | **Slow blink** | Wait: starting, developing, sharing or turning off |
-| **Quick wink** | Your photo was taken |
+| **Quick wink** | Your photo is being taken |
 | **Off** | The camera is off |
 
 No wink after a tap means no photo. Start sharing, and the gallery says why at the top.
@@ -284,7 +284,7 @@ These work once the software is installed, in developer mode or while sharing at
 `share off`, `share on --hotspot` and `dev off` can turn the Wi-Fi off or move it, which ends your SSH session.
 
 - **Repair:** run the setup command again. It keeps your photos and settings.
-- **Change a setup option later:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` with the options below
+- **Change a setup option later:** `sudo /opt/inkstant/current/install/install.sh --reconfigure` with the options below. `--ref` only works with the setup command, and `--no-home` doesn't forget a saved network: use Settings for that
 - **Uninstall** (keeps your photos; add `--purge` to delete them): `sudo /opt/inkstant/current/install/uninstall.sh`
 - **The installer's log:** `/var/log/inkstant-install.log`
 
@@ -295,7 +295,7 @@ These work once the software is installed, in developer mode or while sharing at
 
 <br>
 
-Setup asks nothing; these change its defaults. Add them after `bash -s --`, for example `... | sudo bash -s -- --dev`. The gallery's Settings can change all of them later, except the Pi 5's camera port.
+Setup asks nothing; these change its defaults. Add them after `bash -s --`, for example `... | sudo bash -s -- --dev`. The gallery's Settings can change developer mode and both Wi-Fi networks later.
 
 | Option | What it does |
 |---|---|
@@ -391,7 +391,7 @@ Bump `VERSION`, then push a tag `v<VERSION>` (for example `v1.0.1`). CI runs the
 
 ### Project status
 
-The software is complete, tested against simulated hardware, and supported on the Pi 3B+, 3A+, 4B and Zero 2 W. Still to try: battery life, the PWR button, charging, swapping prints while the camera is on, and the light through the case. The case files are in the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack).
+The software is complete, tested against simulated hardware, and supported on the Pi 3B+, 3A+, 4B and Zero 2 W. Still to try: battery life, the PWR button, charging, swapping prints while the camera is on, and the light through the case. The case files are in the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans).
 
 ---
 
@@ -403,4 +403,4 @@ The software is complete, tested against simulated hardware, and supported on th
 
 Inkstant is free to build, use, change and share for **noncommercial** purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE): for yourself, as a gift, or with a school or club. Selling cameras, kits or the software needs permission; ask in a GitHub issue. Because it limits commercial use, it's "source-available" rather than open source.
 
-The case files in the [Inkstant Build Pack](https://syntropylabs.io/products/inkstant-camera-build-pack) are sold separately and aren't part of this repository. They're for personal, noncommercial use: please don't re-upload or share them.
+The case files in the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans) are sold separately and aren't part of this repository. They're for personal, noncommercial use: please don't re-upload or share them.

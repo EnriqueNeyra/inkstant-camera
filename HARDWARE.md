@@ -17,7 +17,7 @@ Every part of the camera, with the measurements an enclosure needs and links to 
 - **Every part is 3D-printed,** in as few parts as possible, and each prints without excessive supports. No light pipe or window in another material.
 - **It holds together securely with no extra hardware:** no screws, glue, inserts or standoffs beyond the screws that come with the PiSugar. The one exception is the optional magnets in each print's enclosure.
 - **The display needs no shading or recess** against sunlight: the small risk of sun damage is accepted.
-- **The case takes four boards: the Raspberry Pi 3B+, 3A+, 4B and Zero 2 W,** every one on the PiSugar 3 Plus (a body per board since 2026-10-23; since 2026-10-24, one tub for all four that holds the PiSugar, with a deck for each board). This guide gives every position on the 3B+, the reference board ✅ ([product page](https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/)); [Other boards](#other-boards) has what differs on the rest. The software also runs on the Pi 3B and 5. The 3B has the same footprint as the 3B+ ✅ ([product brief](https://pip.raspberrypi.com/documents/RP-008338-DS)), so it should fit the 3B+'s deck.
+- **The case takes four boards: the Raspberry Pi 3B+, 3A+, 4B and Zero 2 W,** every one on the PiSugar 3 Plus (a body per board since 2026-10-23; since 2026-10-24, one camera body for all four that holds the PiSugar, with a Pi cover for each board). This guide gives every position on the 3B+, the reference board ✅ ([product page](https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/)); [Other boards](#other-boards) has what differs on the rest. The software also runs on the Pi 3B and 5. The 3B has the same footprint as the 3B+ ✅ ([product brief](https://pip.raspberrypi.com/documents/RP-008338-DS)), so it should fit the 3B+'s Pi cover.
 
 ## Contents
 
@@ -71,7 +71,7 @@ Use these in the CAD where they exist, and check each against its drawing.
 |---|---|---|
 | Pi 3B+ | Two community models on GrabCAD: [Raspberry Pi 3 B+](https://grabcad.com/library/raspberry-pi-3-b-2) (STEP and SolidWorks, from Raspberry Pi's mechanical drawing) and [Raspberry Pi 3 Model B+ - Reference Model](https://grabcad.com/library/raspberry-pi-3-model-b-reference-model-1) (STEP, measured with calipers) | Raspberry Pi publishes no 3B+ model, but its [DXF (RP-008336-DS)](https://pip.raspberrypi.com/documents/RP-008336-DS) has every part's outline, and the [PDF drawing (RP-008337-DS)](https://pip.raspberrypi.com/documents/RP-008337-DS) the heights. Check both models against them 📐. GrabCAD needs a free account to download |
 | Print | None published (searched 2026-10-17: Waveshare, GrabCAD, step.parts, Printables, MakerWorld and Thingiverse) | Model it from Waveshare's [board size drawing](https://www.waveshare.com/img/devkit/LCD/3.6inch-e-Paper-E/3.6inch-e-Paper-HAT-plus-E-details-size.jpg) and [panel datasheet](https://files.waveshare.com/wiki/3.6inch_e-Paper_HAT%2B_E/3.6inch_e-Paper_HAT%2B.pdf), with the numbers [below](#the-print-waveshare-36-e-paper-hat-e) |
-| PiSugar 3 Plus | PiSugar's own [STEP](https://github.com/PiSugar/PiSugar/blob/master/model_pro/pisugar3plus.STEP) and [STL](https://github.com/PiSugar/PiSugar/blob/master/model_pro/pisugar3plus.STL) ✅ | The board and its parts, with no battery. The same folder has a SolidWorks part, [batt5000.SLDPRT](https://github.com/PiSugar/PiSugar/blob/master/model_pro/batt5000.SLDPRT), probably a 5000 mAh battery; whether it's this board's battery isn't confirmed 🧪 |
+| PiSugar 3 Plus | PiSugar's own [STEP](https://github.com/PiSugar/PiSugar/blob/master/model_pro/pisugar3plus.STEP) and [STL](https://github.com/PiSugar/PiSugar/blob/master/model_pro/pisugar3plus.STL) ✅ | The board and its parts, with no battery. The same folder has a SolidWorks part, [batt5000.SLDPRT](https://github.com/PiSugar/PiSugar/blob/master/model_pro/batt5000.SLDPRT), a 5000 mAh battery of 64 × 56 × 10, which matches this board's battery |
 | Camera | Raspberry Pi's [Camera Module 3 STEP (RP-008154-DS)](https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008154-DS-1-camera-module-3-step.zip) and [mechanical drawing (RP-008153-DS)](https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008153-DS-1-camera-module-3-standard-mechanical-drawing.pdf) ✅ | The Arducam board bought uses the Camera Module 3 outline; check it against the model 🧪 |
 
 ## Coordinate frame
@@ -104,7 +104,7 @@ The print is fully seated on the 3B+, measured from the Pi's top face (z = 0). `
 | −t − 4.2 | Bottom of BTN and PWR (they stick out 1.6 below the board) | ✅ PiSugar STEP |
 | −t − 5.8 | Bottom of the PiSugar's USB-C socket (3.2 below the board) | ✅ PiSugar STEP |
 | −t − 8.8 | Bottom of the battery plug, the lowest part on the board (6.2 below) | ✅ PiSugar STEP |
-| below that | The 5000 mAh battery, under the PiSugar's board | 🧪 measure: no published size |
+| below that | The 5000 mAh battery, under the PiSugar's board | 10.2 thick, measured on the real cell (2026-10-21) |
 
 Pulling the print only part-way onto the header raises it by however far it's left off. Each contact needs about 3 mm of engagement to hold reliably 📐, so test any partial-seating design on the bench 🧪.
 
@@ -198,7 +198,7 @@ The removable "print". Each print is a complete board: an E Ink Spectra 6 panel 
   - small ICs.
 
   All are low compared with the socket.
-- **The ID chip's pull-ups on pins 27 and 28:** these are what tell the camera a print is on ✅ (schematic; HAT+ spec 3.9 kΩ).
+- **The ID chip's pull-ups on pins 27 and 28:** the one on pin 27 is what tells the camera a print is on ✅ (schematic; HAT+ spec 3.9 kΩ).
 
 **Environment and handling** (✅ Waveshare)
 
@@ -242,11 +242,12 @@ The STEP model's own axes are: X 0 to 65, Y up (height 0 to 9.22), Z 0 to 57. Co
 | Reset button | about 53 | about 15 | low | For emergencies only. Needs no access 📐 |
 | 6-pin extension header (5VOUT, GND, MDAT, MSCL, SDAT, SSCL) | about 43 to 56 | about 38 | 🧪 | 2.54 pitch. Male pins may be fitted. Unused. Measure how far they stick out |
 | Inductors and other large parts | x 1 to 14 / 38.7 to 57 | y 15 to 38 / 21 to 35 | 3.6 / 2.0 | Mostly flat. Keep the battery clear of them |
+| Battery magnet disc | centre 50 | centre 28 | 2.0 | ø14. The battery's own disc snaps onto it: that's how the battery is held |
 
 **Battery:** a 5000 mAh Li-Po pouch (4.2 V max, protection built in ✅ TinyTronics) under the board.
 
-- Its size and thickness aren't published 🧪. Measure the board with the battery fitted.
-- A 5000 mAh pouch is typically 8 to 10 thick 📐.
+- PiSugar gives its size as 10 × 55 × 67 ✅ ([PiSugar docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series)).
+- The real cell (model 955564) measured 10.2 thick (2026-10-21).
 
 **Buttons and lights** (✅ PiSugar docs and the camera's software)
 
@@ -268,7 +269,7 @@ The camera bought is the [Arducam 12MP IMX708 75° autofocus module](https://www
 
 - **Board:** 25.0 × 23.862 × 1.12.
 - **Holes:** four ø2.2 holes (ø4.75 pads) for M2 screws. They're 2.0 in from the left and right edges, at heights 2.0 and 14.5 from the edge with the notch: a **21 × 12.5** pattern.
-- **Lens:** centred across the board (12.5 from each side), level with the upper holes (14.5 up).
+- **Lens:** centred across the board (12.5 from each side), about level with the upper holes (14.4 up on the drawing; the holes are at 14.5).
   - The lens block is 10.8 × 10.8.
   - The barrel is ø5.75 (standard) or ø6.95 (wide).
   - The lens front is 6.98 above the board's front face.
@@ -281,14 +282,14 @@ The camera bought is the [Arducam 12MP IMX708 75° autofocus module](https://www
 - **What the print shows:** the software crops the 16:9 frame to the print's 3:2, so the print shows about **57° × 41°** 📐 (calculated).
 - **Mounting:**
   - Mount the camera with its 25 mm side parallel to the print's long side (the x axis), facing −z.
-  - The setup script can flip the picture if the case holds it upside down.
+  - The software turns the picture 180° by default, since the Inkstant case holds the camera upside down. For a case that holds it the other way, turn on Flip camera in the gallery's Settings → Advanced. Flip display does the same for the print.
   - The window in front of the lens must clear the field of view, plus a margin for the cropped corners.
 - **Operating temperature:** 0 to 50 °C ✅.
 
 ## Camera cable
 
 - **Type:** a 15-pin to 15-pin flat cable, 1.0 pitch, 16 wide ✅ (Raspberry Pi docs). The metal contacts face away from each connector's latch.
-- **Length:** it depends on where the case puts the camera. Measure the route with a strip of paper before buying; 100, 150 and 200 mm are common 📐.
+- **Length:** 150 mm in the Inkstant case. For another case, measure the route with a strip of paper before buying; 100, 150 and 200 mm are common 📐.
 - **Bending:** the cable can be folded flat, but don't crease it hard across its contacts.
 - **Route:** the CAMERA connector is at x 43.55 to 47.5, near the port edge, and the cable leaves it upwards (+z) into the gap under the print. The USB and Ethernet sockets fill the far end of that gap (x 65.65 to 87, y 2.5 to 53.6, up to 16 high), so the cable can't run over them: it has to leave the gap over a board edge. Keep it clear of the print's socket. If a fold would press into the print, make a channel for it.
 
@@ -300,7 +301,7 @@ The camera's only light is the Pi's green **ACT** LED. The software drives it, a
 |---|---|
 | Solid | Ready |
 | Slow blink (0.5 s on, 0.5 s off) | Wait |
-| A 0.4 s wink off | A photo was taken |
+| A 0.4 s wink off | A photo is being taken |
 | Off | The camera is off |
 
 The red PWR LED next to it is turned off by the software on the bench Pi 4 ✅, but that isn't checked on a 3B+ yet: keep its light out of the opening 🧪.
@@ -317,7 +318,7 @@ The red PWR LED next to it is turned off by the software on the bench Pi 4 ✅, 
 
 **The print**
 
-- **Guide the print onto the header** so it can only go on straight and the right way round, never a pin along or a row over. Its four mounting holes line up with the Pi's, so guide posts through them are one way to do this 🧪 (check the hole size).
+- **Guide the print onto the header** so it can only go on straight and the right way round, never a pin along or a row over. Its four mounting holes line up with the Pi's, so guide posts through them are one way to do this 🧪 (check the hole size). The display comes with four standoffs fitted in those holes, 4.0 high (measured 2026-10-21); the Inkstant case leaves them on.
 - **Let the print be pulled straight off and pushed straight on,** with a grip that doesn't rock it, since rocking bends the pins. The print covers the whole Pi, so the grip has to be on the print's own enclosure.
 - **Hold the print firmly while it's on**, without screws. The 40-pin socket's own grip may be enough, or too much to pull easily 🧪.
 - **Protect the bare header when the print is off.** Recess the pins so a key or coin can't bridge them, and so a fingertip is less likely to touch them.
@@ -338,7 +339,7 @@ The red PWR LED next to it is turned off by the software on the bench Pi 4 ✅, 
 - **Plastic, not metal,** near the Wi-Fi antenna corner. Keep any magnets away from it.
 - **Mounting the Pi and PiSugar:** they come as one stack, joined by the four M2.5 screws that come with the PiSugar, through the Pi into its brass posts. The case holds that stack itself, for example by its board edges, with no extra hardware.
 - **Prints:** each print has its own printed enclosure, separate from the camera body, so it pops out like a piece of film. Every print's enclosure fits the guide the same way.
-- **Magnets:** each print's enclosure has somewhere to add small disc magnets, so a kept print can go on the fridge or any steel surface.
+- **Magnets:** each print's enclosure has somewhere to add disc magnets (the Inkstant case takes 6 mm × 2 mm discs, 8 for each print), so a kept print can go on the fridge or any steel surface.
   - The magnets are optional: a print without them docks and works the same.
   - They must stay put without glue (loose neodymium magnets are dangerous if swallowed), and hold the print's 53 g plus its enclosure.
   - The tall socket on the back mustn't hold them too far off the steel.
@@ -362,7 +363,7 @@ Notes for the CAD, not requirements. Everything here is 📐.
 | How far the print can be left off the header and still work (contact engagement), and the force to pull it off | The pull-off grip and how the print is held |
 | The print's board thickness and its mounting-hole diameter | Guide posts and how each print's enclosure fits |
 | The Pi's board thickness `t` | Every z below the Pi |
-| The PiSugar battery's length, width and thickness, how it's attached, and where its lead runs | The bottom of the stack |
+| Where the PiSugar battery's lead runs | The bottom of the stack |
 | How far the PiSugar's extension header pins stick out, if fitted | Clearance under the PiSugar |
 | The Arducam board: outline, holes, lens centre, depth, and which edge its connector is on | The camera mount and lens window |
 | The ACT and PWR LED positions on the actual 3B+, and whether the PWR LED stays off | The light's opening |
@@ -374,7 +375,7 @@ Notes for the CAD, not requirements. Everything here is 📐.
 
 ## Other boards
 
-The case also takes the 3A+, 4B and Zero 2 W, each with its own deck. The 3B and Pi 5 run the software too, but have no deck of their own. Everything else in this guide (the print, the PiSugar, the camera, the hole pattern, the header and the coordinate frame) is the same on all of them ✅, except on the Zero 2 W, which is smaller and has its own hole pattern.
+The case also takes the 3A+, 4B and Zero 2 W, each with its own Pi cover. The 3B and Pi 5 run the software too, but have no Pi cover of their own. Everything else in this guide (the print, the PiSugar, the camera, the hole pattern, the header and the coordinate frame) is the same on all of them ✅, except on the Zero 2 W, which is smaller and has its own hole pattern.
 
 **Pi 3B**
 
@@ -390,7 +391,7 @@ Sources: the [mechanical drawing (RP-008330-DS)](https://pip.raspberrypi.com/doc
 - **With the PiSugar 3 Plus:** the PiSugar's outline matches the board exactly.
 - **The print** reaches 22.25 past its far edge. That overhang leaves room beside the Pi for the camera.
 
-**Pi 4B** (the bench camera)
+**Pi 4B** (the bench camera until 2026-10-19)
 
 All ✅ from the [PDF drawing (RP-008343-DS)](https://pip.raspberrypi.com/documents/RP-008343-DS) or the [DXF (RP-008342-DS)](https://pip.raspberrypi.com/documents/RP-008342-DS), which is a full PCB assembly export with part outlines and silkscreen. [Schematic (RP-008345-DS)](https://pip.raspberrypi.com/documents/RP-008345-DS).
 
@@ -419,7 +420,7 @@ Sources: the [mechanical drawing (RP-008358-DS)](https://pip.raspberrypi.com/doc
 - **Ports along the port edge (y = 0):** mini-HDMI at x 12.4, USB (data) at x 41.4 and USB power at x 54, all centres ✅.
 - **Camera connector:** 22-pin, on the short edge opposite the microSD slot ✅ ([camera docs](https://www.raspberrypi.com/documentation/accessories/camera.html)), at about x 61.4 to 65, y 6.8 to 23.3 📐 read off the drawing. The camera needs a 22-pin to 15-pin cable ✅.
 - **Status light:** only the green ACT LED; there's no PWR LED ✅ (its [device tree](https://github.com/raspberrypi/linux/blob/rpi-6.18.y/arch/arm/boot/dts/broadcom/bcm2710-rpi-zero-2-w.dts)). The drawing doesn't show where it is: measure 🧪. It isn't at the microSD end, where the case's light opening is, so the Zero's body shows no light.
-- **On the PiSugar 3 Plus** (65 × 56): only the two posts beside the header land under the Zero's holes. The Zero is screwed to those two and stands on two printed spacers at its other two holes, and the PiSugar reaches 26 past its port edge 📐. The spring pins meet the same header pins as on the other boards. PiSugar lists the 3 Plus for the 3A, 3B, 3B+, 4B and 5, and its smaller PiSugar 3 for the Zero ✅ ([PiSugar docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series)). A real Zero 2 W build on the 3 Plus works all the same ✅ (noted 2026-11-11).
+- **On the PiSugar 3 Plus** (65 × 56): only the two posts beside the header land under the Zero's holes. The Zero is screwed to those two, with nothing under its other two holes, and the PiSugar reaches 26 past its port edge 📐. The spring pins meet the same header pins as on the other boards. PiSugar lists the 3 Plus for the 3A, 3B, 3B+, 4B and 5, and its smaller PiSugar 3 for the Zero ✅ ([PiSugar docs](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series)). A real Zero 2 W build on the 3 Plus works all the same ✅ (noted 2026-11-11).
 - **microSD:** the card sits on top of the Zero, not under it as on the other boards 📐.
 - **Wi-Fi:** 2.4 GHz only ✅.
 
@@ -475,7 +476,7 @@ The least checked. Source: the [mechanical drawing (RP-008347-DS)](https://pip.r
 
 - [12MP IMX708 autofocus module](https://www.arducam.com/arducam-12mp-imx708-autofocus-camera-module-with-hdr-pdaf-for-raspberry-pi.html) ([Amazon B0C9PYCV9S](https://www.amazon.com/dp/B0C9PYCV9S))
 
-**Checked on the bench camera** (Raspberry Pi 4B, 2026-10-17; nothing has been checked on a 3B+ yet)
+**Checked on the bench camera** (Raspberry Pi 4B, 2026-10-17; these haven't been repeated on a 3B+ yet)
 
 - The print works seated straight on the header.
 - Pin 27 reads high with the print on.

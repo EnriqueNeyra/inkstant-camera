@@ -21,7 +21,7 @@ and `inkstant-ctl status` shows no errors.
 | 9 | "Show on camera" on an older photo | The camera's screen develops that photo | | |
 | 10 | Delete one photo | It disappears from the grid and from the slideshow | | |
 | 11 | Settings: change quiet hours, save, reload | The change is kept | | |
-| 12 | Leave the phone idle for the share timeout | Share mode stops; the hotspot disappears; the screen returns to the photo | | |
+| 12 | On battery (unplugged), leave the phone idle for the share timeout | Share mode stops; the hotspot disappears; the screen returns to the photo | | |
 
 ## At home (the home Wi-Fi)
 

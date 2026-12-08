@@ -261,8 +261,8 @@ class FakeEpd:
         if not self.module_present():
             self._delay(TIMEOUT_RESET)
             raise ModuleMissing("no module")
-        self._delay(3.0)
-        self._delay(14.0)  # the refresh
+        self._delay(1.0)
+        self._delay(14.0)  # the refresh: the image shows at about 15 s
         self.shown.append(frame)
         self._write_png(frame)
         if on_shown:

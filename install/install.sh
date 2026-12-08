@@ -5,7 +5,7 @@
 #   sudo ./inkstant/install/install.sh [--dev] [--no-reboot] [--reconfigure] [--check] ...
 #
 # It asks nothing: every choice has a default, the flags below change them, and the gallery's
-# Settings can change all of them later. It reboots at the end.
+# Settings can change developer mode and both Wi-Fi networks later. It reboots at the end.
 #
 # This half needs root, the network and apt; install/configure.py writes every file.
 set -Eeuo pipefail
@@ -240,7 +240,7 @@ if command -v rpicam-hello >/dev/null 2>&1; then
   if grep -q "imx708" <<<"$cams"; then
     say "  ok       camera found: $(grep -m1 -o 'imx708[^ ]*' <<<"$cams")"
   elif grep -q "No cameras available" <<<"$cams"; then
-    say "  warning  No camera found: check the ribbon cable and its direction (README: connect the camera)."
+    say "  warning  No camera found: check the ribbon cable and its direction (README: Connect the camera)."
   else
     say "  warning  couldn't list cameras yet (it may need the reboot)"
   fi
