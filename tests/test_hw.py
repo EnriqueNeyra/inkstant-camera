@@ -17,26 +17,26 @@ FIX = Path(__file__).parent / "fixtures"
 
 
 # Status light --------------------------------------------------------------------------
-def test_led_steady_and_wink():
+def test_led_steady_and_short_blink():
     async def main():
         w = led.FakeLed()
         c = led.LedController(w)
         c.set_steady("ready")
         assert w.log[-1] == ("level", 1)
-        c.wink()
-        assert w.log[-1] == ("level", 0) and c.shown == "wink"
-        c.set_steady("wait")  # during the wink: written when it ends
+        c.short_blink()
+        assert w.log[-1] == ("level", 0) and c.shown == "short_blink"
+        c.set_steady("wait")  # during the short blink: written when it ends
         assert w.log[-1] == ("level", 0)
-        await asyncio.sleep(led.WINK_SECONDS + 0.05)
+        await asyncio.sleep(led.SHORT_BLINK_SECONDS + 0.05)
         assert w.log[-1] == ("pattern", led.STEADY["wait"][1], -1) and c.shown == "wait"
         c.set_steady("off")
-        assert w.log[-1] == ("level", 0) and not c.winking
+        assert w.log[-1] == ("level", 0) and not c.in_short_blink
 
     asyncio.run(main())
 
 
 def test_led_has_four_looks():
-    # Solid, a slow blink (also the kernel's blink while starting) and off, plus the wink.
+    # Solid, a slow blink (also the kernel's blink while starting) and off, plus the short blink.
     assert set(led.STEADY) == {"starting", "ready", "wait", "off"}
 
 
@@ -317,10 +317,10 @@ def test_selftest_says_when_a_module_is_in_but_untested(paths):
     def display(present):
         checks = selftest.run(paths, pisugar_get=lambda n: "x", display_probe=lambda: None,
                               module_present=lambda: present)
-        return next(c.detail for c in checks if c.name == "Display module")
+        return next(c.detail for c in checks if c.name == "Display")
 
-    assert display(True) == "module in, not tested"
-    assert display(False) == "no module in: not tested"
+    assert display(True) == "display on, not tested"
+    assert display(False) == "no display on: not tested"
 
 
 # PiSugar ------------------------------------------------------------------------------

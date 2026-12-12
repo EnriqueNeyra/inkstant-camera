@@ -15,7 +15,7 @@ and `inkstant-ctl status` shows no errors.
 | 3 | Join | Joins without typing the password; no "no internet" prompt blocks it | | |
 | 4 | Scan the second QR code (the address) | The gallery opens at `http://10.42.0.1` | | |
 | 5 | With mobile data **on**, open `http://10.42.0.1` by hand | The gallery opens (if not, note which phone) | | |
-| 6 | Grid, viewer, swipe, info sheet, the Photo / Print switch | Photos load; EXIF shows date and exposure; Print shows the photo in the display's six colours | | |
+| 6 | Grid, viewer, swipe, info sheet, the Photo / Print switch | Photos load; EXIF shows date and exposure; Print shows the photo in the display's six colors | | |
 | 7 | Download one photo | Saved to Photos (iPhone) / Downloads or Gallery (Android) | | |
 | 8 | Select 3 and download as ZIP | The ZIP downloads and opens; 3 full-size JPEGs | | |
 | 9 | "Show on camera" on an older photo | The camera's screen develops that photo | | |
@@ -29,7 +29,7 @@ and `inkstant-ctl status` shows no errors.
 |---|---|---|---|---|
 | 13 | Hold BTN for 2 s at home | The screen shows only the address QR code and "On <home network>" | | |
 | 14 | Scan it on a phone on the same Wi-Fi | The gallery opens at the camera's home address | | |
-| 15 | Tap BTN while sharing | No photo is taken: no wink, and the light keeps blinking slowly | | |
+| 15 | Tap BTN while sharing | No photo is taken: no short blink, and the light keeps blinking slowly | | |
 | 16 | Double-tap BTN while sharing at home | The camera switches to its own Wi-Fi and shows its two QR codes; a second double tap goes back to home Wi-Fi | | |
 | 17 | Hold BTN for 2 s | Share mode stops; the screen goes back to the last photo, and taps take photos again | | |
 

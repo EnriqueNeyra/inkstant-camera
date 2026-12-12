@@ -2,7 +2,7 @@
 """Display driver: show a test frame and time each step.
 
     sudo systemctl stop inkstant
-    sudo python3 tools/bench/epd_show.py                     # the six-colour test chart
+    sudo python3 tools/bench/epd_show.py                     # the six-color test chart
     sudo python3 tools/bench/epd_show.py --epd /var/lib/inkstant/epd/000001_20261016-120000.epd
     sudo python3 tools/bench/epd_show.py --white             # the white screen used at power-off
     sudo python3 tools/bench/epd_show.py --abort-after 8     # pull the module out mid-develop
@@ -24,7 +24,7 @@ WAITS = ["reset", "init", "power on", "refresh", "power off"]
 
 
 def chart_frame() -> bytes:
-    """Six colour bars, a white band and an orientation mark, using the palette's own indices."""
+    """Six color bars, a white band and an orientation mark, using the palette's own indices."""
     import numpy as np
     from PIL import Image, ImageDraw
 

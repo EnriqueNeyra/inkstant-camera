@@ -1,7 +1,7 @@
 """The .epd screen-image file. Standard library only: the slideshow wake loads it.
 
 16-byte header + 120,000-byte frame. The frame is the panel's native 400 × 600 portrait
-order, two pixels per byte, first pixel in the high nibble, panel colour codes.
+order, two pixels per byte, first pixel in the high nibble, panel color codes.
 """
 
 from __future__ import annotations
@@ -59,12 +59,12 @@ def oriented(frame: bytes, rotation: int) -> bytes:
 
 
 def solid(code: int) -> bytes:
-    """A frame of one colour, e.g. WHITE_CODE for the white screen."""
+    """A frame of one color, e.g. WHITE_CODE for the white screen."""
     return bytes([(code << 4) | code]) * FRAME_BYTES
 
 
 def codes(frame: bytes) -> list[int]:
-    """Every pixel's colour code, row by row (for the simulator and tests)."""
+    """Every pixel's color code, row by row (for the simulator and tests)."""
     out = []
     for b in frame:
         out.append(b >> 4)

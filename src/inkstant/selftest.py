@@ -270,11 +270,11 @@ def run(paths: Paths, *, family: str = "pi3", install: bool = False,
         result = display_probe()
         if result is None:
             present = module_present is not None and module_present()
-            checks.append(Check("Display module", True, False,
-                                "module in, not tested" if present else "no module in: not tested"))
+            checks.append(Check("Display", True, False,
+                                "display on, not tested" if present else "no display on: not tested"))
         else:
-            checks.append(Check("Display module", result, True, "answers" if result else "doesn't answer",
-                                "Take the print off and press it back on, straight, with every pin in its socket."))
+            checks.append(Check("Display", result, True, "answers" if result else "doesn't answer",
+                                "Take the display off and press it back on, straight, with every pin in its socket."))
     return checks
 
 

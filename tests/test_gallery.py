@@ -22,7 +22,7 @@ def gallery(paths):
             return status
         if cmd == "photos.show":
             if args["id"] == "000001_20261014-120000":
-                raise ipc.IpcError("no_module", "No display module in the camera.")
+                raise ipc.IpcError("no_module", "No display on the camera.")
             return {"queued": "now"}
         if cmd == "photos.delete":
             return {"deleted": args.get("ids", []), "missing": []}

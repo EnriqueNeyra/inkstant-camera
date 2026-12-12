@@ -44,7 +44,7 @@ SHARE_START_WAIT = 90.0
 TAP_ECHO = 0.5  # s: the same BTN tap read by both the camera and pisugar-server
 ERROR_TEXT = {
     "camera": "Camera problem",
-    "display": "Display module not responding",
+    "display": "Display not responding",
     "storage": "Couldn't save the photo",
     "storage_full": "Storage full",
     "pisugar": "Battery board not responding",
@@ -194,7 +194,7 @@ class CameraApp:
 
         def done(t):
             self._tasks.discard(t)
-            if not t.cancelled() and t.exception() is not None:
+            if not t.canceled() and t.exception() is not None:
                 self.log(f"task failed: {t.exception()!r}")
 
         task.add_done_callback(done)
@@ -372,7 +372,7 @@ class CameraApp:
             self.uptime_mark("ready")
             self._kick_rebuild()
 
-    # The status light: its steady pattern through update_led(), the shutter's wink through self.led.
+    # The status light: its steady pattern through update_led(), the shutter's short blink through self.led.
 
     # Events: shutter (a BTN tap, through on_btn) -------------------------------------------------
     def on_shutter(self, press_ns: int, wall: float) -> None:
@@ -390,7 +390,7 @@ class CameraApp:
             return
         self.last_camera_use = now
         self.capture_busy = True
-        self.led.wink()
+        self.led.short_blink()
         self.update_led()
         taken = datetime.fromtimestamp(wall) if self.clock_valid else None
         self.spawn(self._do_capture(press_ns, taken))
@@ -1433,7 +1433,7 @@ class CameraApp:
         if not store.valid_id(id) or not self.store.get(id):
             raise ipc.IpcError("not_found", "That photo isn't on the camera any more.")
         if not self.module_present:
-            raise ipc.IpcError("no_module", "No display module in the camera.")
+            raise ipc.IpcError("no_module", "No display on the camera.")
         if self.lifecycle != ACTIVE:
             raise ipc.IpcError("not_ready", "The camera is busy starting or turning off.")
         where = self.queue_job(Job(SHOW, id, why="show_on_camera"))
@@ -1552,7 +1552,7 @@ class CameraApp:
 
     async def cmd_share_start(self, force_hotspot: bool = False) -> dict:
         # Shielded: if the request gives up waiting, sharing still finishes starting (or tears down)
-        # instead of being cancelled halfway and left "starting".
+        # instead of being canceled halfway and left "starting".
         if self.lifecycle != ACTIVE:
             raise ipc.IpcError("not_ready", "The camera is busy starting or turning off.")
         if self.share in ("starting", "stopping"):

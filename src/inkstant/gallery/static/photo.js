@@ -8,7 +8,7 @@ let photos = [me];
 let total = 1;
 let offset = 0;
 
-async function neighbours() {
+async function neighbors() {
   try {
     const newer = await api("GET", `/api/photos?after=${me.seq}&limit=30`);
     const older = await api("GET", `/api/photos?before=${me.seq}&limit=30`);
@@ -32,4 +32,4 @@ const viewer = new Viewer({
 viewer.open(me.id, { push: false });
 onStatus((st) => viewer.updateShow(st));
 startPolling();
-neighbours();
+neighbors();

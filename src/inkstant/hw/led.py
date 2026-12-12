@@ -1,4 +1,4 @@
-"""The status light: one steady pattern, and a wink when the shutter takes a photo.
+"""The status light: one steady pattern, and a short blink when the shutter takes a photo.
 
 It's the Pi's own green activity light (ACT), seen through a small opening in the case;
 patterns are written to /sys/class/leds/ACT. Without the `pattern` trigger, an asyncio
@@ -17,7 +17,7 @@ STEADY = {
     "off": ("none", 0),
     "wait": ("pattern", "1 500 1 0 0 500 0 0"),
 }
-WINK_SECONDS = 0.4
+SHORT_BLINK_SECONDS = 0.4
 
 
 def pattern_steps(pattern: str) -> list[tuple[int, float]]:
@@ -97,10 +97,10 @@ class LedController:
         self.loop = loop
         self.log = log or (lambda *_: None)
         self.steady = "starting"
-        self.winking = False
+        self.in_short_blink = False
         self._timer: asyncio.TimerHandle | None = None
         self._soft_task: asyncio.Task | None = None
-        self.shown = "starting"  # what's on the light now: a steady name or "wink"
+        self.shown = "starting"  # what's on the light now: a steady name or "short_blink"
 
     def _loop(self) -> asyncio.AbstractEventLoop:
         return self.loop or asyncio.get_running_loop()
@@ -155,20 +155,20 @@ class LedController:
             raise ValueError(name)
         changed = name != self.steady
         self.steady = name
-        if not self.winking and (changed or self.shown != name):
+        if not self.in_short_blink and (changed or self.shown != name):
             self._show_steady()
 
-    def wink(self) -> None:
+    def short_blink(self) -> None:
         """Off for a moment: a tap was accepted and the photo is being taken. Then the steady pattern."""
         self._cancel_timer()
-        self.winking = True
-        self.shown = "wink"
+        self.in_short_blink = True
+        self.shown = "short_blink"
         self._stop_soft()
         try:
             self.w.set_level(0)
         except OSError as e:
             self.log(f"led: {e}")
-        self._timer = self._loop().call_later(WINK_SECONDS, self._end_wink)
+        self._timer = self._loop().call_later(SHORT_BLINK_SECONDS, self._end_short_blink)
 
     # Internals --------------------------------------------------------------
     def _cancel_timer(self) -> None:
@@ -176,9 +176,9 @@ class LedController:
             self._timer.cancel()
             self._timer = None
 
-    def _end_wink(self) -> None:
+    def _end_short_blink(self) -> None:
         self._timer = None
-        self.winking = False
+        self.in_short_blink = False
         self._show_steady()
 
     def close(self) -> None:

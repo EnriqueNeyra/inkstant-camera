@@ -43,7 +43,7 @@ def split_yuv420(arr: np.ndarray, width: int = LORES_W, height: int = LORES_H):
 
 
 def yuv_to_rgb(y: np.ndarray, u: np.ndarray, v: np.ndarray, crop: bool) -> Image.Image:
-    """Full-range BT.601 YCbCr (the camera's Sycc stills colour space) to an RGB image."""
+    """Full-range BT.601 YCbCr (the camera's Sycc stills color space) to an RGB image."""
     if crop:
         h, w = y.shape
         y = y[:, CROP_X : w - CROP_X]
@@ -57,7 +57,7 @@ def yuv_to_rgb(y: np.ndarray, u: np.ndarray, v: np.ndarray, crop: bool) -> Image
 
 
 def crop_3_2(img: Image.Image) -> Image.Image:
-    """Centre-crop any image to 3:2 (for rebuilding from a JPEG)."""
+    """Center-crop any image to 3:2 (for rebuilding from a JPEG)."""
     w, h = img.size
     target_w = round(h * 3 / 2)
     if target_w <= w:
@@ -70,8 +70,8 @@ def crop_3_2(img: Image.Image) -> Image.Image:
 
 # Screen image -------------------------------------------------------------------
 def to_panel_range(img: Image.Image, rgb=palette.RGB) -> Image.Image:
-    """Map 0..255 onto the panel's black..white. Its white is a light grey, so without this
-    everything brighter than that grey dithers to solid white and the highlights blow out."""
+    """Map 0..255 onto the panel's black..white. Its white is a light gray, so without this
+    everything brighter than that gray dithers to solid white and the highlights blow out."""
     lut: list[int] = []
     for black, white in zip(rgb[0], rgb[1], strict=True):
         lut.extend(round(black + v * (white - black) / 255) for v in range(256))
@@ -114,7 +114,7 @@ def _codes(frame: bytes) -> np.ndarray:
 
 
 def print_png(epd: bytes) -> bytes:
-    """The print as the panel shows it, for the gallery: a 600 × 400 PNG in the six colours."""
+    """The print as the panel shows it, for the gallery: a 600 × 400 PNG in the six colors."""
     frame, _ = epdfile.unpack(epd)
     img = Image.fromarray(_codes(frame).reshape(epdfile.HEIGHT, epdfile.WIDTH), "P")
     flat = [0] * 48

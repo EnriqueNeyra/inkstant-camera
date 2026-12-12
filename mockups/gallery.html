@@ -3,7 +3,7 @@
 <style>
 /* Layout: a contact sheet of phone frames, each one screen of the gallery, on a quiet page. */
 :root {
-  /* constants: light (L) and dark (D) values of the app's colour tokens */
+  /* constants: light (L) and dark (D) values of the app's color tokens */
   --L-bg:#EEF0F0; --L-surface:#FFFFFF; --L-surface-2:#E2E5E6; --L-line:#CDD2D4;
   --L-ink:#16181A; --L-ink-2:#454B50; --L-ink-3:#62696E;
   --L-accent:#3A3F9E; --L-accent-ink:#FFFFFF; --L-danger:#A3343A; --L-ok:#2C6643;
@@ -265,9 +265,9 @@ input.switch:checked::after { left: 20px; background: var(--accent-ink); }
 .lamp { width: 18px; height: 18px; border-radius: 50%; margin: 3px; background: #2fb54b; box-shadow: 0 0 8px #4ade80; }
 .lamp[data-p="off"] { background: var(--surface-2); box-shadow: none; }
 .lamp[data-p="wait"] { animation: l-wait 1s steps(1) infinite; }
-.lamp[data-p="wink"] { animation: l-wink 2s steps(1) infinite; }
+.lamp[data-p="short_blink"] { animation: l-short 2s steps(1) infinite; }
 @keyframes l-wait { 50% { opacity: .1; } }
-@keyframes l-wink { 80% { opacity: .1; } }
+@keyframes l-short { 80% { opacity: .1; } }
 
 /* placeholder photos: gradient "scenes" standing in for real photos */
 .p1 { background: linear-gradient(180deg,#9cc2e6 0 52%,#e9d7a9 52% 70%,#6fa3b8 70%); }
@@ -312,8 +312,8 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
   <header class="intro">
     <div class="brand"><span class="strip lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
     <h1>Inkstant gallery, screen by screen</h1>
-    <p>What a phone sees when it opens the camera's share-mode gallery: layout, colours, type and wording, kept in step with the real gallery in <code>src/inkstant/gallery</code>. The photos and numbers are placeholders. System fonts only, because the camera's own Wi-Fi has no internet.</p>
-    <div class="inks" aria-label="The display panel's six inks, with their panel colour codes">
+    <p>What a phone sees when it opens the camera's share-mode gallery: layout, colors, type and wording, kept in step with the real gallery in <code>src/inkstant/gallery</code>. The photos and numbers are placeholders. System fonts only, because the camera's own Wi-Fi has no internet.</p>
+    <div class="inks" aria-label="The display panel's six inks, with their panel color codes">
       <span><b style="background:var(--ink-k)"></b>Black · 0</span>
       <span><b style="background:var(--ink-w)"></b>White · 1</span>
       <span><b style="background:var(--ink-y)"></b>Yellow · 2</span>
@@ -381,7 +381,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           </section>
         </main>
       </div></div>
-      <figcaption><strong>Gallery</strong><span>Newest first, grouped by the camera's date. The first 60 photos come with the page; more load as you scroll. Badges show which photo is on the display module and which is developing. The status line and any banners sit under the bar.</span></figcaption>
+      <figcaption><strong>Gallery</strong><span>Newest first, grouped by the camera's date. The first 60 photos come with the page; more load as you scroll. Badges show which photo is on the display and which is developing. The status line and any banners sit under the bar.</span></figcaption>
     </figure>
 
     <figure>
@@ -492,7 +492,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           <button class="act danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
         </div>
       </div></div>
-      <figcaption><strong>Select mode</strong><span>Tap photos, or select a whole day from its header. Download shows the total size. Show on camera needs exactly one photo, so it's greyed out here.</span></figcaption>
+      <figcaption><strong>Select mode</strong><span>Tap photos, or select a whole day from its header. Download shows the total size. Show on camera needs exactly one photo, so it's grayed out here.</span></figcaption>
     </figure>
 
     <figure>
@@ -584,7 +584,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           <button class="act danger" type="button"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
         </div>
       </div></div>
-      <figcaption><strong>Photo viewer: print</strong><span>Print shows the 600 × 400 picture as the display module shows it, in its six colours. Download then saves that picture. The pattern here stands in for the real dither.</span></figcaption>
+      <figcaption><strong>Photo viewer: print</strong><span>Print shows the 600 × 400 picture as the display shows it, in its six colors. Download then saves that picture. The pattern here stands in for the real dither.</span></figcaption>
     </figure>
 
     <figure>
@@ -600,7 +600,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           <h2 class="glabel">Camera</h2>
           <div class="group">
             <div class="row2"><span>Battery</span><span class="v"><span class="meter" aria-hidden="true"><i style="width:72%"></i></span>72%<span class="ok" aria-label="charging"> ⚡</span></span></div>
-            <div class="row2"><span>Display</span><span class="v">Module in · <span class="thumb p14" aria-hidden="true"></span></span></div>
+            <div class="row2"><span>Display</span><span class="v">On the camera · <span class="thumb p14" aria-hidden="true"></span></span></div>
             <div class="row2"><span>Camera</span><span class="v">Ready</span></div>
             <div class="row2 stack">
               <div class="rowhead"><span>Sharing</span><span class="v">Camera Wi-Fi “Inkstant-4F2A”</span></div>
@@ -619,7 +619,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
             </span></span></div>
             <label class="row2"><span>Quiet hours</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
           </div>
-          <p class="foot">While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the print off first to keep its photo.</p>
+          <p class="foot">While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the display off first to keep its photo.</p>
           <h2 class="glabel">Power</h2>
           <div class="group">
             <label class="row2"><span>Sleep after</span><span class="v"><select><option>1 min</option><option>2 min</option><option>3 min</option><option selected>5 min</option><option>10 min</option><option>15 min</option><option>Never</option></select></span></label>
@@ -744,7 +744,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           </div>
           <h2 class="glabel">Software</h2>
           <div class="group">
-            <div class="row2"><span>Version</span><span class="v mono">1.0.3</span></div>
+            <div class="row2"><span>Version</span><span class="v mono">1.0.4</span></div>
             <div class="row2 stack">
               <button class="btn quiet" type="button" disabled>Check for updates</button>
               <span class="sub">Needs internet. Share at home to update.</span>
@@ -755,7 +755,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           </details>
         </main>
       </div></div>
-      <figcaption><strong>Settings: storage and software</strong><span>The end of the page. Updates need internet, so the button is greyed out on the camera's own Wi-Fi. Advanced is closed until tapped.</span></figcaption>
+      <figcaption><strong>Settings: storage and software</strong><span>The end of the page. Updates need internet, so the button is grayed out on the camera's own Wi-Fi. Advanced is closed until tapped.</span></figcaption>
     </figure>
 
     <figure>
@@ -777,7 +777,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
               </div>
               <div class="row2 stack">
                 <label class="rowhead"><span>Flip display</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
-                <span class="sub">For a picture that shows upside down on the print. It turns over straight away.</span>
+                <span class="sub">For a picture that shows upside down on the display. It turns over right away.</span>
               </div>
               <label class="row2"><span>Developer mode</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
               <div class="row2 stack">
@@ -815,7 +815,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           <h2 class="glabel">Camera</h2>
           <div class="group">
             <div class="row2"><span>Battery</span><span class="v"><span class="meter" aria-hidden="true"><i style="width:72%"></i></span>72%<span class="ok" aria-label="charging"> ⚡</span></span></div>
-            <div class="row2"><span>Display</span><span class="v">Module in · <span class="thumb p14" aria-hidden="true"></span></span></div>
+            <div class="row2"><span>Display</span><span class="v">On the camera · <span class="thumb p14" aria-hidden="true"></span></span></div>
             <div class="row2"><span>Camera</span><span class="v">Ready</span></div>
             <div class="row2 stack">
               <div class="rowhead"><span>Sharing</span><span class="v">Camera Wi-Fi “Inkstant-4F2A”</span></div>
@@ -834,7 +834,7 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
             </span></span></div>
             <label class="row2"><span>Quiet hours</span><span class="v"><input type="checkbox" role="switch" class="switch"></span></label>
           </div>
-          <p class="foot">While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the print off first to keep its photo.</p>
+          <p class="foot">While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the display off first to keep its photo.</p>
         </main>
         <div class="dim"></div>
         <div class="msheet" role="dialog" aria-labelledby="light-title">
@@ -843,8 +843,8 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
           <ul class="legend">
             <li><span class="lamp" data-p="solid"></span><span><b>Solid</b> On: tap the shutter button to take a photo.</span></li>
             <li><span class="lamp" data-p="wait"></span><span><b>Slow blink</b> Wait, a tap won't take a photo: starting up, developing a photo, sharing, or finishing before it turns off.</span></li>
-            <li><span class="lamp" data-p="wink"></span><span><b>A short wink</b> Your photo is being taken. No wink means no photo: this page says why at the top.</span></li>
-            <li><span class="lamp" data-p="off"></span><span><b>Off</b> The camera is off. When the slideshow changes the picture, it blinks while the camera starts, then goes off. Once it's off, it's safe to take the print off.</span></li>
+            <li><span class="lamp" data-p="short_blink"></span><span><b>Short blink</b> Your photo is being taken. No short blink means no photo: this page says why at the top.</span></li>
+            <li><span class="lamp" data-p="off"></span><span><b>Off</b> The camera is off. When the slideshow changes the picture, it blinks while the camera starts, then goes off. Once it's off, it's safe to take the display off.</span></li>
           </ul>
           <button class="btn quiet wide" type="button">Close</button>
         </div>
@@ -907,14 +907,14 @@ footer code { font-family: var(--font-mono); font-size: .75rem; }
         <div class="mdlg" role="alertdialog" aria-labelledby="del-title">
           <h3 id="del-title">Delete 3 photos?</h3>
           <p>They'll be removed from the camera. Copies already saved on a phone aren't affected.</p>
-          <p>The display module keeps showing it until it gets another photo.</p>
+          <p>The display keeps showing it until it gets another photo.</p>
           <div class="row">
             <button class="btn quiet" type="button">Cancel</button>
             <button class="btn danger" type="button">Delete</button>
           </div>
         </div>
       </div></div>
-      <figcaption><strong>Delete confirmation</strong><span>Deleting always asks first, so there's no undo. The extra line appears because one of the photos is on the display module.</span></figcaption>
+      <figcaption><strong>Delete confirmation</strong><span>Deleting always asks first, so there's no undo. The extra line appears because one of the photos is on the display.</span></figcaption>
     </figure>
 
     <figure>

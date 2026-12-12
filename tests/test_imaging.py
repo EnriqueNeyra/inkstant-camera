@@ -93,7 +93,7 @@ def test_frame_orientation_roundtrip():
 
 
 def test_highlights_keep_their_detail():
-    # Light grey and near-white used to dither to the same solid white (the panel's white is a grey).
+    # Light gray and near-white used to dither to the same solid white (the panel's white is a gray).
     def white_share(level):
         frame = pipeline.screen_frame(Image.new("RGB", (972, 648), (level, level, level)))
         codes = np.frombuffer(frame, dtype=np.uint8)
