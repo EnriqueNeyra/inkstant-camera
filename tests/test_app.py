@@ -143,7 +143,7 @@ def test_power_on_shoot_develop(paths, health_url):
             assert h.app.lifecycle == machine.ACTIVE and h.steady() == "ready"
             assert ("timer",) not in h.led.log  # the kernel's starting blink was left alone
             pid = await h.shoot()
-            assert ("level", 0) in h.led.log  # the wink
+            assert ("level", 0) in h.led.log  # the short blink
             await h.idle_display()
             assert h.app.state.current == pid and h.app.state.undeveloped is None
             assert h.app.state.display_content == "photo"
@@ -568,7 +568,7 @@ def test_no_photos_while_sharing(paths, health_url):
             start = asyncio.ensure_future(h.app.share_start())
             await h.until(lambda: h.app.share == "starting")
             assert h.steady() == "wait"  # the slow blink: the shutter won't take a photo
-            winks = h.led.log.count(("level", 0))
+            blinks = h.led.log.count(("level", 0))
             await h.press()
             gate.set()
             await start
@@ -576,7 +576,7 @@ def test_no_photos_while_sharing(paths, health_url):
             assert h.app.share == "on" and h.steady() == "wait"
             await h.press()
             await asyncio.sleep(0.2)
-            assert h.app.store.list() == [] and h.led.log.count(("level", 0)) == winks  # no photo, no wink
+            assert h.app.store.list() == [] and h.led.log.count(("level", 0)) == blinks  # no photo, no short blink
             assert h.logs.count("shutter: refused") == 2
             await h.app.share_stop()
             await h.idle_display()
@@ -874,7 +874,7 @@ def test_storage_full_refuses_shutter(paths, health_url, monkeypatch):
             await h.press()
             await asyncio.sleep(0.2)
             assert h.app.store.list() == [] and h.steady() == "ready"
-            assert ("level", 0) not in h.led.log  # no wink: the gallery says why
+            assert ("level", 0) not in h.led.log  # no short blink: the gallery says why
             st = await h.cmd("status")
             assert st["storage"]["state"] == "full"
         finally:
@@ -947,7 +947,7 @@ def test_update_defers_power_button(paths, health_url):
 
 async def display_check(h):
     r = await h.cmd("selftest.run")
-    return next(c for c in r["checks"] if c["name"] == "Display module"), r["failed"]
+    return next(c for c in r["checks"] if c["name"] == "Display"), r["failed"]
 
 
 def test_setup_check_tests_the_print_without_changing_it(paths, health_url):
@@ -960,7 +960,7 @@ def test_setup_check_tests_the_print_without_changing_it(paths, health_url):
             png = paths.root / "display.png"
             before = (len(h.epd.shown), png.stat().st_mtime_ns)
             check, failed = await display_check(h)
-            assert (check["ok"], check["detail"]) == (True, "answers") and "Display module" not in failed
+            assert (check["ok"], check["detail"]) == (True, "answers") and "Display" not in failed
             assert h.logs.count("display: PROBE()") == 1 and h.app.display_job is None
             assert (len(h.epd.shown), png.stat().st_mtime_ns) == before  # no refresh
             assert h.app.state.current == pid and h.app.state.display_content == "photo"
@@ -968,12 +968,12 @@ def test_setup_check_tests_the_print_without_changing_it(paths, health_url):
             h.epd.module_present = lambda: False  # on the header, but BUSY never answers
             check, failed = await display_check(h)
             assert (check["ok"], check["critical"], check["detail"]) == (False, True, "doesn't answer")
-            assert "Display module" in failed and check["hint"].startswith("Take the print off")
+            assert "Display" in failed and check["hint"].startswith("Take the display off")
             assert h.app.state.display_content == "photo" and "display" not in h.app.errors.codes()
 
             await h.remove_module()
             check, _ = await display_check(h)
-            assert (check["ok"], check["detail"]) == (True, "no module in: not tested")
+            assert (check["ok"], check["detail"]) == (True, "no display on: not tested")
             assert h.logs.count("display: PROBE()") == 2
         finally:
             await h.stop()
@@ -1032,8 +1032,8 @@ def test_pulling_the_print_off_aborts_the_setup_check_probe(paths, health_url):
             t0 = time.monotonic()
             await h.remove_module()
             result, failed = await asyncio.wait_for(check, 3)
-            assert (result["ok"], result["detail"]) == (True, "no module in: not tested")
-            assert "Display module" not in failed
+            assert (result["ok"], result["detail"]) == (True, "no display on: not tested")
+            assert "Display" not in failed
             assert time.monotonic() - t0 < 3 and h.app.display_job is None and h.app.display == "idle"
         finally:
             await h.stop()
@@ -1083,7 +1083,7 @@ def test_no_print_and_low_battery_show_in_the_gallery_not_the_light(paths, healt
             st = await h.cmd("status")
             assert st["module_present"] is False and st["battery"]["low"] is True
             assert h.steady() == "ready"
-            # Only the four looks: solid, the slow blink, the wink (off for a moment) and off.
+            # Only the four looks: solid, the slow blink, the short blink (off for a moment) and off.
             assert {e[1] for e in h.led.log if e[0] == "pattern"} <= {led.STEADY["wait"][1]}
         finally:
             await h.stop()

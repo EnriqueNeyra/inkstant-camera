@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Focus, exposure and colour settling.
+"""Focus, exposure and color settling.
 
-Logs every frame's lens position, AfState, exposure, gain and colour gains after you re-aim
+Logs every frame's lens position, AfState, exposure, gain and color gains after you re-aim
 from far to near, and after you switch a lamp on or off. Run it with and without the tuning
 override at each frame rate, then compare the settle times.
 

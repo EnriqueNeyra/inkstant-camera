@@ -767,7 +767,7 @@ def cmd_summary(a) -> int:
     say("Inkstant is installed.")
     say(f"  Camera Wi-Fi:  {s['hotspot']['ssid']}")
     say(f"  Password:      {password}")
-    say("  To take a photo: tap the PiSugar's BTN. To share: hold it for 2 seconds; the print shows a QR code.")
+    say("  To take a photo: tap the PiSugar's BTN. To share: hold it for 2 seconds; the display shows a QR code.")
     say("  The light: a blink while starting, then solid when ready (README: The light).")
     if dev:
         say("  Developer mode is on: the camera joins your home Wi-Fi at every start, so SSH keeps working.")

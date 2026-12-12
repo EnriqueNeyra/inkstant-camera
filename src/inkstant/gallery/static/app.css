@@ -37,7 +37,7 @@ svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-widt
 svg.i.sm { width: 16px; height: 16px; }
 .mono { font-family: var(--font-mono); }
 
-/* Logo strip: the panel's colours in code order */
+/* Logo strip: the panel's colors in code order */
 .strip { display: inline-grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
 .strip i { display: block; width: 6px; height: 14px; border-radius: 1px; }
 .strip i:nth-child(1){background:var(--ink-k)} .strip i:nth-child(2){background:var(--ink-w)}
@@ -230,9 +230,9 @@ input[type="time"] { font: inherit; font-size: 1rem; min-height: 40px; border: 1
 .lamp { width: 18px; height: 18px; border-radius: 50%; margin: 3px; background: #2fb54b; box-shadow: 0 0 8px #4ade80; }
 .lamp[data-p="off"] { background: var(--surface-2); box-shadow: none; }
 .lamp[data-p="wait"] { animation: l-wait 1s steps(1) infinite; }
-.lamp[data-p="wink"] { animation: l-wink 2s steps(1) infinite; }
+.lamp[data-p="short_blink"] { animation: l-short 2s steps(1) infinite; }
 @keyframes l-wait { 50% { opacity: .1; } }
-@keyframes l-wink { 80% { opacity: .1; } }
+@keyframes l-short { 80% { opacity: .1; } }
 .noscroll { overflow: hidden; }
 .sentinel { height: 1px; }
 .errorpage { padding: 72px var(--gutter); text-align: center; }

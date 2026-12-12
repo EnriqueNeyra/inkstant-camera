@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Tune the dithering palette on the real panel.
 
-Shows calibration screens: the six pure colours with ramps, or a reference photo dithered
+Shows calibration screens: the six pure colors with ramps, or a reference photo dithered
 with two candidate palettes side by side (left half A, right half B). Pick the one that looks
-closest to the photo, then put its colours in src/inkstant/imaging/palette.py and raise
+closest to the photo, then put its colors in src/inkstant/imaging/palette.py and raise
 PALETTE_VERSION by one; the camera rebuilds every screen image on its next start.
 
     sudo systemctl stop inkstant
@@ -69,7 +69,7 @@ def dither(img, rgb, color: float, contrast: float):
 
 
 def chart(rgb, color: float, contrast: float):
-    """Six swatches, then ramps from black to white through each colour, dithered."""
+    """Six swatches, then ramps from black to white through each color, dithered."""
     from PIL import Image, ImageDraw
 
     from inkstant.imaging import palette
@@ -85,9 +85,9 @@ def chart(rgb, color: float, contrast: float):
     for row, target in enumerate(targets):
         for x in range(600):
             f = x / 599
-            if f < 0.5:  # black → colour
+            if f < 0.5:  # black → color
                 col = tuple(int(t * f * 2) for t in target)
-            else:  # colour → white
+            else:  # color → white
                 col = tuple(int(t + (255 - t) * (f - 0.5) * 2) for t in target)
             for y in range(row * 50, row * 50 + 48):
                 ramps.putpixel((x, y), col)
@@ -177,7 +177,7 @@ def main() -> int:
     frame = to_frame(img)
     if a.png:
         pipeline.frame_to_image(frame).save(a.png)
-        print(f"Preview written to {a.png} (in the panel's colours, as the gallery shows a print)")
+        print(f"Preview written to {a.png} (in the panel's colors, as the gallery shows a print)")
         return 0
     show(frame)
     print("\nTo adopt a palette: set RGB (and ENHANCE) in src/inkstant/imaging/palette.py and raise "

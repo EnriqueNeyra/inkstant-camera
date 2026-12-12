@@ -78,7 +78,7 @@ def light() -> dict:
     led.set_level(0)
     time.sleep(0.4)
     led.set_level(1)
-    answers["wink"] = c.ask("  that was the shutter wink (off 0.4 s). Visible? ").strip()
+    answers["short_blink"] = c.ask("  that was the shutter's short blink (off 0.4 s). Visible? ").strip()
     led.set_timer()
     print("Left on the boot-time timer blink.")
     return {"triggers": led.triggers(), "answers": answers}

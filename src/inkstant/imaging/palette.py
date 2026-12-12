@@ -1,4 +1,4 @@
-"""The panel's six colours.
+"""The panel's six colors.
 
 Indices 0 to 5 are dither palette entries; CODES are what the panel understands
 (Waveshare epd3in6e: black 0, white 1, yellow 2, red 3, blue 5, green 6).
@@ -15,7 +15,7 @@ CODES = (0, 1, 2, 3, 5, 6)
 # Measured on our panel: the median of each swatch in a phone photo of tools/palette_tuner.py's
 # chart, indoors. Black, red, yellow and blue fall within published Spectra 6 measurements
 # (epdoptimize, esp32-photoframe). Green is Pimoroni's (version 5): ours measured (85, 112, 103),
-# so pale and grey that the dither used it as the grey in white walls, which looked green.
+# so pale and gray that the dither used it as the gray in white walls, which looked green.
 RGB = (
     (24, 21, 38),
     (212, 223, 225),
@@ -28,7 +28,7 @@ RGB = (
 # Pimoroni's measured values for its Spectra 6 panel (inky_e640.py), used before version 3.
 PIMORONI = ((0, 0, 0), (161, 164, 165), (208, 190, 71), (156, 72, 75), (61, 59, 94), (58, 91, 70))
 
-# The panel as a phone screen should show it (the gallery's print, the simulator): our colours,
+# The panel as a phone screen should show it (the gallery's print, the simulator): our colors,
 # scaled so the panel's white looks like paper.
 DISPLAY_RGB = {code: tuple(min(255, round(c * 235 / w)) for c, w in zip(rgb, RGB[1], strict=True))
                for code, rgb in zip(CODES, RGB, strict=True)}
@@ -47,9 +47,9 @@ def lut():
 
 
 def palette_image(rgb=RGB):
-    """A `P` image holding the six colours at 0..5; the rest repeat black, as Waveshare pads.
+    """A `P` image holding the six colors at 0..5; the rest repeat black, as Waveshare pads.
     The padding is this palette's black: a plain (0, 0, 0) would be nearer to dark pixels than a
-    measured black, and Pillow would dither against a colour the panel doesn't have."""
+    measured black, and Pillow would dither against a color the panel doesn't have."""
     from PIL import Image
 
     flat = []

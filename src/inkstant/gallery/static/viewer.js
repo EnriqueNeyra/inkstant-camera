@@ -61,7 +61,7 @@ export class Viewer {
     this.full.addEventListener("load", () => {
       this.full.classList.add("loaded");
       $("#v-stage").classList.add("ready");
-      this._preloadNeighbours();
+      this._preloadNeighbors();
     });
     this.full.addEventListener("error", () => {
       if (this.root.hidden || !this.full.getAttribute("src")) return;
@@ -194,7 +194,7 @@ export class Viewer {
     $("#v-show-why").textContent = why;
   }
 
-  _preloadNeighbours() {
+  _preloadNeighbors() {
     for (const d of [1, -1]) {
       const p = this.list()[this.index + d];
       if (p && !this.preloaded.has(p.id)) {
