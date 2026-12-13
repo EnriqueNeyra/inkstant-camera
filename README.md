@@ -34,14 +34,13 @@ No soldering and no wiring: the boards plug into each other, and the camera conn
 
 | Part | What to get |
 |---|---|
-| **Raspberry Pi** | [Raspberry Pi 3B+](https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/). The 3A+, 4B and Zero 2 W also work |
-| **Camera** | [Arducam 12MP IMX708 autofocus](https://www.amazon.com/dp/B0C9PYCV9S), the 75° lens |
-| **Camera cable** | [15-pin to 15-pin](https://www.raspberrypi.com/products/camera-cable/), 150 mm (15-to-22-pin for a Zero 2 W) |
-| **Battery** | [PiSugar 3 Plus](https://docs.pisugar.com/docs/product-wiki/battery/pisugar3/pisugar-3-series). Its two buttons are the shutter and power |
-| **Display** | [Waveshare 3.6" e-Paper HAT+ (E)](https://www.amazon.com/dp/B0G656R3M9), one for each print you want to keep |
-| **microSD card** | 32 GB or larger |
+| **Raspberry Pi** | [Raspberry Pi 3B+](https://link.amazon/B0am0FB8O). The 3A+, 4B and Zero 2 W also work |
+| **Camera** | [Arducam 12MP IMX708 autofocus](https://link.amazon/B05J7C7qA), the 75° lens |
+| **Battery** | [PiSugar 3 Plus](https://link.amazon/B01DgiUBF). Its two buttons are the shutter and power |
+| **Display** | [Waveshare 3.6" e-Paper HAT+ (E)](https://link.amazon/B0hKlJVjP), as many as you want |
+| **microSD card** | [32 GB](https://link.amazon/B0brHZKUL) or larger |
+| **Magnets** (optional) | [6 × 2 mm discs](https://link.amazon/B0evoHkTf), 8 for each display, to stick it on the fridge |
 | **Case** | 3D-printed, from the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans) |
-| **Magnets** (optional) | 6 × 2 mm discs, 8 for each display, to stick it on the fridge |
 
 ---
 
@@ -76,7 +75,7 @@ The [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-came
 ssh your-username@inkstant.local
 ```
 
-**3.** Run setup. It takes 15 to 25 minutes, then restarts the camera.
+**3.** Run setup. It takes about 15 minutes, then restarts the camera.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/EnriqueNeyra/inkstant-camera/main/setup.sh | sudo bash
