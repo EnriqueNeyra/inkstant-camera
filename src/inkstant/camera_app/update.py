@@ -21,6 +21,12 @@ def newer(latest: str, current: str) -> bool:
     return parse(latest) > parse(current)
 
 
+def valid(v: object) -> bool:
+    """A release version as it's tagged, like 1.0.5. update.sh puts it in the download URL, so
+    nothing else may pass: curl resolves "../" in a URL, which could point it at another repository."""
+    return isinstance(v, str) and re.fullmatch(r"\d+\.\d+\.\d+", v) is not None
+
+
 class NoRelease(OSError):
     """Nothing is published yet, so there's nothing to update to."""
 

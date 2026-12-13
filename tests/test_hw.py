@@ -374,6 +374,26 @@ def test_pisugar_client_against_fake_server(paths):
     asyncio.run(main())
 
 
+def test_pisugar_server_with_no_board(paths):
+    async def main():
+        server = pisugar.FakePiSugarServer(paths.pisugar_sock)
+        server.no_board = True
+        await server.start()
+        client = pisugar.PiSugarClient(paths.pisugar_sock)
+        assert await client.connect(timeout=2)
+        try:
+            with pytest.raises(pisugar.NoBoardError):
+                await client.battery()  # not float("I2C not connected")
+            with pytest.raises(pisugar.NoBoardError):
+                await client.alarm_disable()
+            assert server.log.count("get battery") == 1  # not retried like an I/O error
+        finally:
+            await client.close()
+            await server.stop()
+
+    asyncio.run(main())
+
+
 def test_pisugar_unavailable(paths):
     async def main():
         client = pisugar.PiSugarClient(paths.pisugar_sock)

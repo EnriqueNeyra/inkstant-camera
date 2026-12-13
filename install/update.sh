@@ -3,6 +3,8 @@
 #   systemd-run --unit=inkstant-update --collect -p RuntimeMaxSec=1800 .../install/update.sh VERSION
 set -Eeuo pipefail
 VERSION="${1:?usage: update.sh VERSION}"
+# The version goes into the download URL, so only a plain release number may: curl resolves "../".
+[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "update.sh: not a release version: $VERSION" >&2; exit 2; }
 REPO="EnriqueNeyra/inkstant-camera"
 BASE="https://github.com/$REPO/releases/download/v$VERSION"
 CTL=/usr/local/bin/inkstant-ctl

@@ -21,6 +21,12 @@ from inkstant import ipc, store, version
 from inkstant.gallery import zipstream
 from inkstant.paths import Paths
 
+# The logs download takes the camera's own services and the kernel, not the whole journal: anyone on
+# the camera's Wi-Fi can download it, and sudo logs whole command lines, setup's passwords included.
+LOG_UNITS = ("inkstant", "inkstant-gallery", "inkstant-update", "inkstant-failsafe", "pisugar-server",
+             "NetworkManager")
+LOG_SOURCES = ([arg for u in LOG_UNITS for arg in ("-u", u)], ["-k"])
+
 PAGE = 60
 ONE_YEAR = 31_536_000
 ACTIVITY_EVERY = 10.0
@@ -327,12 +333,13 @@ def create_app(paths: Paths | None = None, *, control_sock: Path | None = None,
     def api_logs():
         out = b""
         for boot in ("-1", "0"):
-            try:
-                p = subprocess.run(["journalctl", "-b", boot, "--no-pager", "-o", "short-iso"],
-                                   capture_output=True, timeout=20)
-                out += p.stdout
-            except (OSError, subprocess.TimeoutExpired):
-                pass
+            for which in LOG_SOURCES:
+                try:
+                    p = subprocess.run(["journalctl", "-b", boot, *which, "--no-pager", "-o", "short-iso"],
+                                       capture_output=True, timeout=20)
+                    out += p.stdout
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
         out = out[-2_000_000:] or b"No logs available.\n"
         name = f"inkstant-logs-{datetime.now().strftime('%Y%m%d-%H%M%S')}.txt"
         return Response(out, mimetype="text/plain", headers={"Content-Disposition": f'attachment; filename="{name}"'})

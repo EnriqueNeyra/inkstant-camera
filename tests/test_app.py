@@ -52,7 +52,7 @@ class Harness:
         self.logs = []
 
     async def start(self, module=True, battery="80.0", plugged="false", cfg=None, epd_speed=0.002,
-                    camera_fail=False, wait_ready=True, direct_taps=False):
+                    camera_fail=False, wait_ready=True, direct_taps=False, no_board=False):
         p = self.paths
         # The first-start setup check would fail on a laptop; mark it passed.
         p.selftest.write_text(json.dumps({"version": __import__("inkstant.version").version.VERSION,
@@ -66,6 +66,7 @@ class Harness:
         self.server = pisugar.FakePiSugarServer(p.pisugar_sock)
         self.server.values["battery"] = battery
         self.server.values["battery_power_plugged"] = plugged
+        self.server.no_board = no_board
         await self.server.start()
         self.led = led.FakeLed()
         self.epd = epd.FakeEpd(p.root / "display.png", self.pins.module_present, speed=epd_speed)
@@ -189,6 +190,61 @@ def test_pisugar_set_up_again_once_it_answers(paths, health_url):
     run(main())
 
 
+def test_runs_on_usb_power_without_a_pisugar(paths, health_url):
+    async def main():
+        # A bench Pi on micro-USB: pisugar-server runs, but every answer is "I2C not connected".
+        # The same answers come from a PiSugar powering the Pi with its I2C pins not touching.
+        h = Harness(paths, health_url)
+        # It reached 20% on its battery before, so the automatic saver was on.
+        state.save_state(paths.state, state.State(saver_auto_active=True), tmp_dir=paths.tmp)
+        await h.start(no_board=True)  # the slideshow is on by default
+        try:
+            assert h.app.lifecycle == machine.ACTIVE and h.app.no_board
+            assert not h.app.plugged and h.app.battery_level is None and not h.app.battery_low
+            assert "pisugar" in h.app.errors.codes()  # the gallery says the board isn't answering
+            assert not h.app.saver and not h.app.state.saver_auto_active
+            assert not h.bus.regs[0x06] & 0x80  # no watchdog to turn on
+            assert "pisugar: no battery board answering (I2C not connected)" in h.logs
+            await h.shoot()
+            await h.idle_display()
+            await h.app.read_battery()
+            await h.app.poll_plug()
+            assert h.app.no_board and h.app.lifecycle == machine.ACTIVE
+            assert h.logs.count("pisugar: no battery board answering (I2C not connected)") == 1
+            # Its power may be a battery it can't read, so developer mode doesn't keep it on.
+            await h.cmd("settings.set", dev_mode=True)
+            h.clock.advance(59 * 60)
+            await h.app.tick()
+            assert h.app.lifecycle == machine.ACTIVE
+            h.clock.advance(60 + 1)
+            await h.app.tick()
+            await asyncio.wait_for(h.task, 10)
+            assert "auto-off" in h.logs
+            # No alarm can wake it, so turning off whitens the print even with the slideshow on.
+            assert h.epd.shown[-1] == epdfile.solid(epdfile.WHITE_CODE)
+            assert not any(line.startswith("task failed") for line in h.logs)
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_pisugar_attached_after_starting_without_one(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start(no_board=True)
+        try:
+            h.server.no_board = False
+            await h.app.read_battery()
+            await h.until(lambda: h.app.pisugar_ready)
+            assert not h.app.no_board and not h.app.plugged and h.app.battery_level == 80.0
+            assert h.bus.regs[0x06] & 0x80 and "pisugar" not in h.app.errors.codes()
+        finally:
+            await h.stop()
+
+    run(main())
+
+
 def test_no_module_then_insert_develops_newest(paths, health_url):
     async def main():
         h = Harness(paths, health_url)
@@ -229,11 +285,63 @@ def test_sleep_then_shutter_wakes_and_shoots(paths, health_url):
         h = Harness(paths, health_url)
         await h.start()
         try:
-            h.clock.advance(5 * 60 + 1)
+            assert settings.DEFAULTS["sleep_min"] == 30 and settings.DEFAULTS["auto_off_min"] == 60
+            h.clock.advance(29 * 60)
+            await h.app.tick()
+            assert h.app.camera_state == "ready"
+            h.clock.advance(60 + 1)
             await h.app.tick()
             assert h.app.camera_state == "asleep" and h.steady() == "ready"  # the shutter still works
             await h.shoot()
             assert "wake shot" in h.cam.history and h.app.camera_state == "ready"
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_capture_stall_from_sleep_restarts_the_camera(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start()
+        try:
+            h.clock.advance(30 * 60 + 1)
+            await h.app.tick()
+            assert h.app.camera_state == "asleep"
+            capture = h.cam.capture
+
+            def stall(*args, **kwargs):  # Picamera2 raises TimeoutError when frames stop coming
+                h.cam.capture = capture
+                raise TimeoutError
+
+            h.cam.capture = stall
+            await h.press()
+            await h.until(lambda: not h.app.capture_busy and h.app.camera_state == "ready")
+            assert "capture: TimeoutError()" in h.logs  # a camera problem, cleared by the restart
+            assert "storage" not in h.app.errors.codes()  # not "Couldn't save the photo"
+            assert "close" in h.cam.history and h.cam.history.count("open") == 2  # started again
+            await h.shoot()  # and the next tap takes a photo
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_power_off_while_taking_a_photo_saves_it_without_developing(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start()
+        try:
+            shown = len(h.epd.shown)
+            h.cam.delay = 0.5
+            await h.press()
+            assert h.app.capture_busy
+            await h.cmd("power.button")
+            await asyncio.wait_for(h.task, 15)
+            photos = h.app.store.list()
+            assert len(photos) == 1 and h.app.state.undeveloped == photos[0].id  # develops next start
+            assert len(h.epd.shown) == shown and h.app.display_job is None  # no refresh began
+            assert ("poweroff",) in h.sys.calls
         finally:
             await h.stop()
 
@@ -248,7 +356,10 @@ def test_auto_off_arms_wake_and_keeps_photo(paths, health_url):
             await h.shoot()
             await h.idle_display()
             shown = len(h.epd.shown)
-            h.clock.advance(10 * 60 + 1)
+            h.clock.advance(59 * 60)
+            await h.app.tick()
+            assert h.app.lifecycle == machine.ACTIVE
+            h.clock.advance(60 + 1)
             await h.app.tick()
             await asyncio.wait_for(h.task, 10)
             assert ("poweroff",) in h.sys.calls
@@ -859,6 +970,33 @@ def test_update_check_before_any_release(paths, health_url, monkeypatch):
             await h.cmd("share.start")
             r = await h.cmd("update.check")
             assert r["available"] is False and r["latest"] is None
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_update_start_takes_only_a_newer_release(paths, health_url, monkeypatch):
+    from inkstant import version
+    from inkstant.camera_app import update
+
+    started = []
+    monkeypatch.setattr(update, "start_command", lambda v, root: started.append(v) or ["true"])
+    major, minor, patch = update.parse(version.VERSION)
+
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start(module=False)
+        try:
+            await h.cmd("share.start")
+            for bad in (None, "", "1.0", "v9.0.0", "9.0.0 ", "9.0.0/../../../../../x/y/releases/download/v1",
+                        "1/../../../../../x/y/releases/download/v1", version.VERSION, "0.9.9"):
+                with pytest.raises(ipc.IpcError) as e:
+                    await h.cmd("update.start", version=bad)
+                assert e.value.code == "invalid", bad
+            assert started == []
+            nxt = f"{major}.{minor}.{patch + 1}"
+            assert (await h.cmd("update.start", version=nxt)) == {"started": nxt} and started == [nxt]
         finally:
             await h.stop()
 

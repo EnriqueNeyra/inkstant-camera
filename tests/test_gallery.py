@@ -163,3 +163,21 @@ def test_photo_page_and_404(gallery):
     assert c.get("/p/999999", headers=H).status_code == 404
     assert c.get("/settings", headers=H).status_code == 200
     assert c.get("/api/nothing", headers=H).get_json()["error"]["code"] == "not_found"
+
+
+def test_logs_take_only_the_cameras_services_and_kernel(gallery, monkeypatch):
+    from types import SimpleNamespace
+
+    from inkstant.gallery import app as gallery_app
+
+    c, calls, ids = gallery
+    runs = []
+    monkeypatch.setattr(gallery_app.subprocess, "run",
+                        lambda cmd, **kw: runs.append(cmd) or SimpleNamespace(stdout=b"line\n"))
+    r = c.get("/api/logs", headers=H)
+    assert r.status_code == 200 and r.headers["Content-Disposition"].startswith("attachment")
+    assert len(runs) == 4  # two boots, services then kernel
+    for cmd in runs:
+        units = {cmd[i + 1] for i, a in enumerate(cmd) if a == "-u"}
+        assert cmd[0] == "journalctl" and (units or "-k" in cmd)  # never the whole journal
+        assert not units or units == set(gallery_app.LOG_UNITS)

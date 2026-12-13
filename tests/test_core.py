@@ -71,7 +71,7 @@ def test_settings_load_repairs_bad_field(paths):
     raw = dict(settings.DEFAULTS, auto_off_min=999)
     paths.settings.write_text(json.dumps(raw))
     s = settings.load(paths.settings)
-    assert s["auto_off_min"] == 10
+    assert s["auto_off_min"] == 60
 
 
 # state ----------------------------------------------------------------------

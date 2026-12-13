@@ -17,8 +17,8 @@ SCHEMA_VERSION = 1
 DEFAULTS: dict[str, Any] = {
     "version": SCHEMA_VERSION,
     "slideshow": {"enabled": True, "interval_min": 60, "order": "shuffle", "quiet_hours": None},
-    "sleep_min": 5,
-    "auto_off_min": 10,
+    "sleep_min": 30,
+    "auto_off_min": 60,
     "battery_saver": {"enabled": False, "auto": True},
     "share_timeout_min": 10,
     "low_battery_shutdown_pct": 5,
@@ -33,7 +33,7 @@ DEFAULTS: dict[str, Any] = {
 # What the gallery offers; the server accepts any value in range.
 OPTIONS = {
     "slideshow.interval_min": [5, 10, 15, 30, 60, 120, 180, 360, 720, 1440],
-    "sleep_min": [1, 2, 3, 5, 10, 15, None],
+    "sleep_min": [1, 2, 3, 5, 10, 15, 30, None],
     "auto_off_min": [1, 2, 5, 10, 15, 20, 30, 45, 60],
     "share_timeout_min": [5, 10, 15, 20, 30, 45, 60],
     "low_battery_shutdown_pct": [4, 5, 8, 10, 15, 20],
@@ -116,8 +116,8 @@ def validate(s: dict[str, Any]) -> dict[str, Any]:
         raise SettingsError("slideshow.order", "Choose shuffle or newest first.")
     out["slideshow"]["order"] = order
     out["slideshow"]["quiet_hours"] = _quiet_hours(ss.get("quiet_hours"))
-    out["sleep_min"] = _int("sleep_min", s.get("sleep_min", 5), 1, 15, nullable=True)
-    out["auto_off_min"] = _int("auto_off_min", s.get("auto_off_min", 10), 1, 60)
+    out["sleep_min"] = _int("sleep_min", s.get("sleep_min", 30), 1, 60, nullable=True)
+    out["auto_off_min"] = _int("auto_off_min", s.get("auto_off_min", 60), 1, 60)
     bs = s.get("battery_saver", {})
     if not isinstance(bs, dict):
         raise SettingsError("battery_saver", "Bad battery saver settings.")
