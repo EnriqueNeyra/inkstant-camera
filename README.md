@@ -11,7 +11,7 @@
 </p>
 <p align="center"><sub>Renders of the 3D-printed case.</sub></p>
 
-### A Raspberry Pi instant camera. Each photo develops on a small color e-paper display that pops off the back as a print to keep, and is saved at full size for your phone. No app, account or internet needed.
+### A Raspberry Pi instant camera. Each photo develops on a small color e-paper display on the back, and the next photo replaces it, so one display is all you need. Every photo is also saved at full size for your phone. No app, account or internet needed.
 
 <p align="center">
   <b>Building one?</b> The <a href="https://syntropylabs.io/products/inkstant-camera-build-plans"><b>Inkstant Camera Build Plans</b></a> include all the 3D model files for the camera enclosure, and a complete step-by-step PDF build guide, so you can go from parts to your first photo.
@@ -27,7 +27,8 @@
 ## How it works
 
 - **Shoot:** tap the shutter button. The photo develops on the display in about 15 seconds.
-- **Keep:** pull the display off. E-paper keeps its picture without power. Put a fresh one on and keep shooting.
+- **Keep shooting:** each new photo develops over the last one on the same display, and every photo is saved on the camera at full size.
+- **Keep a print (optional):** pull the display off. E-paper keeps its picture without power. Put another display on to keep shooting.
 - **Share:** hold the shutter button and the display shows a QR code. Scan it to see every photo in your phone's browser.
 - **Slideshow:** while the camera is off, it wakes every hour to show another photo.
 
@@ -42,7 +43,7 @@ No soldering and no wiring: the boards plug into each other, and the camera conn
 | **Raspberry Pi** | Any one: [Pi 3B+](https://link.amazon/B0am0FB8O), [Pi 3A+](https://www.raspberrypi.com/products/raspberry-pi-3-model-a-plus/), [Pi 4B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) or [Pi Zero 2 W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) |
 | **Camera** | [Arducam 12MP IMX708 autofocus](https://link.amazon/B05J7C7qA), the 75° lens |
 | **Battery** | [PiSugar 3 Plus](https://link.amazon/B01DgiUBF). Its two buttons are the shutter and power |
-| **Display** | [Waveshare 3.6" e-Paper HAT+ (E)](https://link.amazon/B0hKlJVjP), as many as you want |
+| **Display** | [Waveshare 3.6" e-Paper HAT+ (E)](https://link.amazon/B0hKlJVjP). One is enough; get more if you want to keep prints |
 | **microSD card** | [32 GB](https://link.amazon/B0brHZKUL) or larger |
 | **Magnets** (optional) | [6 × 2 mm discs](https://link.amazon/B0evoHkTf), 8 for each display, to stick it on the fridge |
 | **Case** | 3D-printed, from the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans) |
