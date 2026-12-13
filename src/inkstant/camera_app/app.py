@@ -30,7 +30,7 @@ from inkstant.camera_app.display import BLANK, DEVELOP, PROBE, SHARE_SCREEN, SHO
 from inkstant.camera_app.machine import ACTIVE, SHUTTING_DOWN, STARTING, WAKE
 from inkstant.hw import led as led_mod
 from inkstant.hw.network import HOME_PREFIX
-from inkstant.hw.pisugar import PiSugarClient, PiSugarError, ensure_settings
+from inkstant.hw.pisugar import NoBoardError, PiSugarClient, PiSugarError, ensure_settings
 from inkstant.imaging import epdfile, palette
 from inkstant.paths import Paths
 
@@ -182,6 +182,7 @@ class CameraApp:
         self.external_stop = False
         self._watchdog_off = False
         self.pisugar_ready = False  # its settings, charge limit and watchdog are set up
+        self.no_board = False  # pisugar-server runs but there's no PiSugar: on the Pi's own USB power
         self._pisugar_setting_up = False
         self._camera_opening = False
         self._taps_stop = threading.Event()
@@ -194,7 +195,7 @@ class CameraApp:
 
         def done(t):
             self._tasks.discard(t)
-            if not t.canceled() and t.exception() is not None:
+            if not t.cancelled() and t.exception() is not None:
                 self.log(f"task failed: {t.exception()!r}")
 
         task.add_done_callback(done)
@@ -738,6 +739,13 @@ class CameraApp:
             return
         self._pisugar_setting_up = True
         try:
+            try:
+                await self.pisugar.get("battery")
+            except NoBoardError:
+                self._board_missing()
+                return
+            except PiSugarError:
+                pass  # ensure_settings says what's wrong
             problems = await ensure_settings(self.pisugar, CTL_COMMAND, self.log)
             for p in problems:
                 self.log(f"pisugar: {p}")
@@ -759,10 +767,16 @@ class CameraApp:
         try:
             level = await self.pisugar.battery()
             plugged = await self.pisugar.plugged()
+        except NoBoardError:
+            self._board_missing()
+            return
         except PiSugarError as e:
             self.log(f"battery: {e}")
             self.errors.set("pisugar")
             return
+        if self.no_board:
+            self.log("pisugar: battery board found")
+            self.no_board = False
         if self.pisugar_ready:
             self.errors.clear("pisugar")
         elif not initial:
@@ -788,6 +802,19 @@ class CameraApp:
                 self.request_shutdown("low_battery")
         else:
             self.low_count = 0
+
+    def _board_missing(self) -> None:
+        """No PiSugar on the Pi (a bench Pi on micro-USB): run as if plugged in, with no battery,
+        no watchdog, no BTN or power button through the board, and no timed wakes."""
+        if not self.no_board:
+            self.log("pisugar: no battery board; running on USB power")
+        self.no_board = True
+        self.plugged = True
+        self.battery_readings = []
+        self.battery_level = None
+        self.battery_low = False
+        self.low_count = 0
+        self.errors.clear("pisugar")
 
     async def apply_saver(self) -> None:
         if self.camera_state in ("ready", "fallback"):
@@ -1160,8 +1187,8 @@ class CameraApp:
             reboot = reboot or why == "reboot"
             service_only = why is None
         # 3: the next wake decides whether the screen turns white.
-        if reason == "low_battery":
-            next_wake = None
+        if reason == "low_battery" or self.no_board:
+            next_wake = None  # with no board there's no alarm to wake it
         elif previous == WAKE and self.wake_armed:
             next_wake = self.state.next_wake_utc
         else:

@@ -52,7 +52,7 @@ class Harness:
         self.logs = []
 
     async def start(self, module=True, battery="80.0", plugged="false", cfg=None, epd_speed=0.002,
-                    camera_fail=False, wait_ready=True, direct_taps=False):
+                    camera_fail=False, wait_ready=True, direct_taps=False, no_board=False):
         p = self.paths
         # The first-start setup check would fail on a laptop; mark it passed.
         p.selftest.write_text(json.dumps({"version": __import__("inkstant.version").version.VERSION,
@@ -66,6 +66,7 @@ class Harness:
         self.server = pisugar.FakePiSugarServer(p.pisugar_sock)
         self.server.values["battery"] = battery
         self.server.values["battery_power_plugged"] = plugged
+        self.server.no_board = no_board
         await self.server.start()
         self.led = led.FakeLed()
         self.epd = epd.FakeEpd(p.root / "display.png", self.pins.module_present, speed=epd_speed)
@@ -183,6 +184,50 @@ def test_pisugar_set_up_again_once_it_answers(paths, health_url):
             await h.app.read_battery()
             await h.until(lambda: h.app.pisugar_ready)
             assert h.bus.regs[0x06] & 0x80 and "pisugar" not in h.app.errors.codes()
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_runs_on_usb_power_without_a_pisugar(paths, health_url):
+    async def main():
+        # A bench Pi on micro-USB: pisugar-server runs, but every answer is "I2C not connected".
+        h = Harness(paths, health_url)
+        await h.start(no_board=True)  # the slideshow is on by default
+        try:
+            assert h.app.lifecycle == machine.ACTIVE and h.app.no_board
+            assert h.app.plugged and h.app.battery_level is None and not h.app.battery_low
+            assert "pisugar" not in h.app.errors.codes()
+            assert not h.bus.regs[0x06] & 0x80  # no watchdog to turn on
+            assert "pisugar: no battery board; running on USB power" in h.logs
+            await h.shoot()
+            await h.idle_display()
+            await h.app.read_battery()
+            await h.app.poll_plug()
+            assert h.app.plugged and h.app.lifecycle == machine.ACTIVE
+            assert h.logs.count("pisugar: no battery board; running on USB power") == 1
+            # No alarm can wake it, so turning off whitens the print even with the slideshow on.
+            await h.cmd("power.button")
+            await asyncio.wait_for(h.task, 10)
+            assert h.epd.shown[-1] == epdfile.solid(epdfile.WHITE_CODE)
+            assert not any(line.startswith("task failed") for line in h.logs)
+        finally:
+            await h.stop()
+
+    run(main())
+
+
+def test_pisugar_attached_after_starting_without_one(paths, health_url):
+    async def main():
+        h = Harness(paths, health_url)
+        await h.start(no_board=True)
+        try:
+            h.server.no_board = False
+            await h.app.read_battery()
+            await h.until(lambda: h.app.pisugar_ready)
+            assert not h.app.no_board and not h.app.plugged and h.app.battery_level == 80.0
+            assert h.bus.regs[0x06] & 0x80
         finally:
             await h.stop()
 
