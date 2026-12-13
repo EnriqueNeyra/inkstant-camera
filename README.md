@@ -11,7 +11,7 @@
 </p>
 <p align="center"><sub>Renders of the 3D-printed case.</sub></p>
 
-### A Raspberry Pi instant camera. Each photo develops on a small color e-paper display on the back, and the next photo replaces it, so one display is all you need. Every photo is also saved at full size for your phone. No app, account or internet needed.
+### A Raspberry Pi instant camera. Each photo develops on a small color e-paper display on the back. Pull it off to keep it, like an instant print, or leave it on and the next photo replaces it. Every photo is also saved at full size for your phone. No app, account or internet needed.
 
 <p align="center">
   <b>Building one?</b> The <a href="https://syntropylabs.io/products/inkstant-camera-build-plans"><b>Inkstant Camera Build Plans</b></a> include all the 3D model files for the camera enclosure, and a complete step-by-step PDF build guide, so you can go from parts to your first photo.
@@ -27,8 +27,8 @@
 ## How it works
 
 - **Shoot:** tap the shutter button. The photo develops on the display in about 15 seconds.
-- **Keep shooting:** each new photo develops over the last one on the same display, and every photo is saved on the camera at full size.
-- **Keep a print (optional):** pull the display off. E-paper keeps its picture without power. Put another display on to keep shooting.
+- **Keep it:** pull the display off, like an instant print. E-paper keeps its picture without power. Put another display on and keep shooting.
+- **Or shoot over it:** leave the display on and the next photo replaces it, so one display is enough. Every photo is saved on the camera at full size.
 - **Share:** hold the shutter button and the display shows a QR code. Scan it to see every photo in your phone's browser.
 - **Slideshow:** while the camera is off, it wakes every hour to show another photo.
 
