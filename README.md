@@ -60,8 +60,6 @@ As an Amazon Associate I earn from qualifying purchases.
 4. **Install the software** with one command.
 5. **Push a display on the back** and take a photo.
 
-<p align="center"><a href="https://syntropylabs.io/products/inkstant-camera-build-plans"><img src="docs/images/build-plans.jpg" width="100%" alt="The Inkstant Camera Build Plans: the guide's cover and two of its step pages"></a></p>
-
 The [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans) have the case files and a PDF guide with a picture of every step.
 
 ---
