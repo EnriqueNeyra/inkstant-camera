@@ -11,7 +11,7 @@
 </p>
 <p align="center"><sub>Renders of the 3D-printed case.</sub></p>
 
-### A Raspberry Pi instant camera. Each photo develops on a small color e-paper display on the back. Pull it off to keep it, like an instant print, or leave it on and the next photo replaces it. Every photo is also saved at full size for your phone. No app, account or internet needed.
+### A Raspberry Pi instant camera. Each photo develops on a small color e-paper display on the back. Pull it off to keep it, like an instant print, or leave it on and the next photo replaces it. Every photo is also saved at full size on the camera. No app, account or internet needed.
 
 <p align="center">
   <b>Building one?</b> The <a href="https://syntropylabs.io/products/inkstant-camera-build-plans"><b>Inkstant Camera Build Plans</b></a> include all the 3D model files for the camera enclosure, and a complete step-by-step PDF build guide, so you can go from parts to your first photo.
