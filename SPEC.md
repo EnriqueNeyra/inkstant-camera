@@ -53,7 +53,7 @@ What the camera does and the rules it follows, from the user's side. Sections 4 
 - **No film:** with no module on, photos are still saved. The newest one develops on the next module put on.
 - **Every photo on your phone:** hold the shutter for 2 s and the module shows a QR code. It opens the photo gallery in the phone's browser, over the home Wi-Fi or the camera's own Wi-Fi. No app, no internet, no account.
 - **Slideshow:** while the camera is off, it wakes on a timer to put the next photo on the module in the camera (on by default, hourly). Whenever it won't wake itself again, it turns the screen white as it powers off. Take the module off first to keep its photo.
-- **Battery:** the camera sleeps after 5 minutes without use and turns off after 10. A battery saver turns itself on at 20%.
+- **Battery:** the camera sleeps after 30 minutes without use and turns off after an hour. A battery saver turns itself on at 20%.
 
 ### 1.2 Controls
 
@@ -150,11 +150,11 @@ Each module (the "print" in the README and on the camera's screens) is a complet
 - **Turning on:** PWR short press, then press and hold. The light blinks slowly while starting, then goes solid when ready: about 12 to 19 s once tuned (20 to 30 s before) 📐 (§4.6). Plugging in to charge doesn't turn the camera on.
 - **Turning off:** a long PWR press. Any screen update finishes first. The screen turns white if no slideshow wake is scheduled, then the camera powers off. About 10 s later the PiSugar cuts power completely, so the Pi draws nothing (§6.6, §13.4).
 - **Sleep (decided 2026-10-15):**
-  - After the "Sleep after" time without camera use (default 5 min), the camera stops its image sensor. That's the largest single draw, about 250 mA of roughly 600 mA (§14).
+  - After the "Sleep after" time without camera use (default 30 min), the camera stops its image sensor. That's the largest single draw, about 250 mA of roughly 600 mA (§14).
   - The Pi stays on, and sharing and the gallery keep working.
   - The light stays solid, since a tap still shoots (decided 2026-10-17, replacing a short flash every 4 s).
   - Tapping the shutter wakes the camera and takes the photo about 1 s later, once focus and exposure have caught up (decided 2026-10-15). Putting a module on also wakes it. 📐 🧪
-- **Turn off after** (default 10 min) without any use, counted from the last use. With the defaults, that's 5 minutes after it fell asleep (decided 2026-10-15).
+- **Turn off after** (default 60 min) without any use, counted from the last use. With the defaults, that's 30 minutes after it fell asleep (decided 2026-10-15; defaults raised from 5 and 10 min on 2026-12-13).
   - Paused during share mode (which has its own timeout) and during a software update.
   - In developer mode it never turns off while charging.
 - **What counts as use:**
@@ -228,8 +228,8 @@ On the gallery's settings page (decided 2026-10-14; sleep and battery saver adde
 | Change picture every | 1 hour | 5, 10, 15, 30 min; 1, 2, 3, 6, 12, 24 h |
 | Order (slideshow) | Shuffle | Shuffle · Newest first |
 | Quiet hours | Off | From and to times, which can cross midnight |
-| Sleep after | 5 min | 1, 2, 3, 5, 10, 15 min, or Never |
-| Turn off after | 10 min | 1, 2, 5, 10, 15, 20, 30, 45, 60 min |
+| Sleep after | 30 min | 1, 2, 3, 5, 10, 15, 30 min, or Never |
+| Turn off after | 60 min | 1, 2, 5, 10, 15, 20, 30, 45, 60 min |
 | Battery saver | Off | On / off |
 | Turn on at 20% (battery saver) | On | On / off |
 | Stop sharing after | 10 min | 5, 10, 15, 20, 30, 45, 60 min without use; on battery only |
@@ -332,6 +332,10 @@ Every product decision, with the date it was made. The user decides product beha
 | 2026-11-28 | Orientation | Setup no longer asks whether the camera or display is upside down: the Inkstant case as assembled is the intended build, with both upside down, so the camera turns its frames 180° and the print gets 180°. Settings → Advanced has **Flip camera** (new photos) and **Flip display** (the print, redrawn at once), both off by default. device.toml no longer holds orientation, and values from earlier installs are ignored. Found on the bench 3B+ after a fresh install: photos came out upside down because setup defaulted the camera to upright | 1.9, 5.3, 5.4, 11.4, 15.5 |
 | 2026-11-27 | Slideshow | A slideshow wake with no module on turns off at once instead of waiting out the 120 s wake timeout, and still arms the next wake, so the slideshow carries on once a module is back on. A camera put away with its print off was spending two minutes on every hourly wake | 8.11 |
 | 2026-12-12 | Wording | The light's four looks are named Solid, Slow blink, Short blink and Off everywhere ("wink" is gone). Instructions and the gallery say "display", not "display module" or "print"; "print" stays only as the selling word. American spelling throughout. The README is a short overview, and the step-by-step build guide is the PDF in the Inkstant Camera Build Plans | 1.3, 11 |
+| 2026-12-13 | Sleep | Defaults raised to sleep after 30 idle minutes and turn off after 60, from 5 and 10. Out and about, a camera that turned itself off after 10 minutes needed a full start before the next photo; asleep, a tap still shoots in about a second. "Sleep after" gains 30 min and accepts up to 60. Saved settings keep their values; the battery saver's 1 and 5 min are unchanged | 1.5, 1.8, 8.8 |
+| 2026-12-13 | No battery board | When pisugar-server answers "I2C not connected", the camera runs without battery readings instead of crashing into the failsafe power-off. It can't tell a bench Pi on micro-USB from a PiSugar whose I2C pins aren't touching, so it shows the board error and keeps its on-battery limits | 8.10, 8.14 |
+| 2026-12-13 | Security | `update.start` takes only a release number newer than the camera's, and `update.sh` checks it again: a crafted version with `../` could make curl fetch another repository's release and run its installer as root. The logs download takes only the camera's services and the kernel, since sudo logs setup's passwords on its command line | 10.5, 12, 16.1, 18 |
+| 2026-12-13 | Robustness | A capture that times out (the stream stalled) is a camera problem that restarts the camera, not "Couldn't save the photo": TimeoutError is an OSError, so the save handler caught it and, from sleep, left the camera stuck waking. Shutdown lets a photo being taken save, starts no new screen update, and powers off even if a step fails. The next wake is recorded once the alarm is set, even if reading it back fails. Setup no longer turns the watchdog back on after shutdown turned it off | 8.13, 8.14 |
 
 ### 2.2 Rejected
 
@@ -694,8 +698,8 @@ Every field is validated on load and on every change. Defaults and options come 
 | `slideshow.interval_min` | int | 60 | 5 to 1440 |
 | `slideshow.order` | str | `"shuffle"` | `shuffle`, `newest` |
 | `slideshow.quiet_hours` | object or null | null | `{"start": "HH:MM", "end": "HH:MM"}`, start ≠ end, can cross midnight |
-| `sleep_min` | int or null | 5 | 1 to 15; null is "Never" |
-| `auto_off_min` | int | 10 | 1 to 60 |
+| `sleep_min` | int or null | 30 | 1 to 60; null is "Never" |
+| `auto_off_min` | int | 60 | 1 to 60 |
 | `battery_saver.enabled` | bool | false | Turned on by hand |
 | `battery_saver.auto` | bool | true | Turn on by itself at 20% (§8.9) |
 | `share_timeout_min` | int | 10 | 5 to 60 (battery only) |
@@ -1356,6 +1360,7 @@ Decided 2026-10-15 (§1.5). 📐
 - **Low-battery shutdown:** median at or under `low_battery_shutdown_pct`, not plugged in, on two readings in a row → shut down with reason `low_battery`, with the slideshow alarm off (§1.5).
 - **In `WAKE`:** the battery is read first. At or under the shutdown level, skip the screen update, disable the alarm, and shut down.
 - **Backup:** pisugar-server's `auto_shutdown_level` stays at 3% with a 10 s delay. It runs our power-button command (§3, finding 2).
+- **No battery board answering:** pisugar-server answers every request with "I2C not connected" when there's no PiSugar (a bench Pi on its own micro-USB) and also when a PiSugar powers the Pi with its I2C pins not touching. The camera can't tell the two apart, so it runs with no battery level, watchdog, BTN, power button or timed wakes, shows the `pisugar` error, and keeps its on-battery limits: developer mode doesn't keep it on, and sharing times out. The automatic battery saver goes off, since it follows a level the camera can't read. Turning off whitens the print, since no alarm can wake it. A board that starts answering is set up as usual. (Decided 2026-12-13; before, the camera crashed and the failsafe turned it off.)
 
 ### 8.11 Slideshow wake
 
@@ -1397,7 +1402,7 @@ Decided 2026-10-15 (§1.5). 📐
 
 `CameraApp.request_shutdown(reason)` starts the shutdown once; later calls are ignored while it runs. Reasons: `power_button`, `auto_off`, `low_battery`, `slideshow`, `wake_timeout`, `system`, `update`.
 
-1. Lifecycle → `SHUTTING_DOWN`. BTN is ignored. The light shows wait while steps 2 and 3 run a screen update, otherwise off (§8.6).
+1. Lifecycle → `SHUTTING_DOWN`. BTN is ignored, and no new screen update starts (a photo saved now stays undeveloped for the next start). A photo being taken gets up to 20 s to save first. The light shows wait while steps 2 and 3 run a screen update, otherwise off (§8.6).
 2. If a screen update is running, wait for it (up to 30 s from step 1), then abort it if needed. Drop the pending job.
 3. **Work out the next wake** (§8.12; for `low_battery` there is none). **White screen** (§2.1), only when all of these hold:
    - there is no next wake: the slideshow is off, the clock is unset, there are no photos, or the battery is too low;
@@ -1410,6 +1415,7 @@ Decided 2026-10-15 (§1.5). 📐
 6. Save state (`last_shutdown`), with fsync.
 7. Disable the PiSugar watchdog (§6.6). The app has kept feeding it up to this point.
 8. `systemctl poweroff --no-block`. systemd then stops the app (SIGTERM), which exits at once since the work is done.
+   - If any step fails unexpectedly, the app logs it, turns the watchdog off and powers off anyway, so a failing SD card or a slow `systemctl` can't leave the camera on with its light off.
    - For reason `update` (asked for by the updater, §16.1) it's `systemctl reboot --no-block`, which the shutdown hook ignores.
    - If `power_after_update` is set, the update's shutdown becomes a power-off: reason `power_button`, with the white-screen rule applied as for any power-off.
 
@@ -1423,7 +1429,7 @@ If shutdown started from outside (SIGTERM from `sudo poweroff`, say), the same s
 | `display` | BUSY timeout with a module detected | The "display isn't responding" banner (§11.4.8) | Cleared by the next good screen update, or by putting the module back on |
 | `storage` | Write failed (not out of space) | "Couldn't save the photo" | Next good save |
 | `storage_full` | Below 500 MiB free (§8.15) | "Storage full" banner | Deleting photos |
-| `pisugar` | No socket, or watchdog setup failed | "Battery board not responding" | The battery poll (every 60 s) tries again; once pisugar-server answers, the PiSugar's settings, charge limit and watchdog are set up again (fixed 2026-10-17: before, a late pisugar-server left the watchdog off) |
+| `pisugar` | No socket, watchdog setup failed, or "I2C not connected" (§8.10) | "Battery board not responding" | The battery poll (every 60 s) tries again; once pisugar-server answers, the PiSugar's settings, charge limit and watchdog are set up again (fixed 2026-10-17: before, a late pisugar-server left the watchdog off) |
 | `wifi` | Share mode couldn't start any network | Logged | Share mode off |
 | (setup check) | A critical setup-check item failed (§15.8) | "Setup check found a problem" banner, from `setup_check` in the status rather than an error code | Fix and run the check again |
 | `clock` | RTC unset | "The camera's clock isn't set." banner, with **Use this phone's time** | Time set |
@@ -1584,7 +1590,7 @@ The server side of the phone web app. What the phone shows and does is §11.
 | `DELETE /api/wifi/home/<n>` | Forget a home network | 204 |
 | `POST /api/share/stop` | Stop sharing | 204 |
 | `GET`, `POST /api/update` | Check for a newer release; start the update (§16.1) | JSON |
-| `GET /api/logs` | Download logs: `journalctl -b 0 -b -1`, at most 2 MB | Text |
+| `GET /api/logs` | Download logs: the camera's services (inkstant, inkstant-gallery, inkstant-update, inkstant-failsafe, pisugar-server, NetworkManager) and the kernel, for this boot and the one before, at most 2 MB. Not the whole journal: sudo logs whole command lines, setup's passwords included (fixed 2026-12-13) | Text |
 | `GET /healthz` | For the camera app's start-up check; answers only on 127.0.0.1 | `ok` |
 
 ### 10.3 Status payload
@@ -1980,7 +1986,7 @@ Grouped sections on one scrolling page, at most 640 px wide. Labels sit above ea
 | | Order | Two-way switch | Shuffle · Newest first |
 | | Quiet hours | Toggle; when on, From and To time pickers (`<input type="time">`) | Can cross midnight |
 | | *Footnote* | "While the camera is off it wakes to show the next photo. With the slideshow off, the screen turns white when the camera turns off; take the display off first to keep its photo." | |
-| **Power** | Sleep after | Select | 1, 2, 3, 5, 10, 15 min, or Never. Footnote: "Asleep, the camera takes about a second longer to shoot." When it's at or above "Turn off after": "The camera turns off before it would sleep." |
+| **Power** | Sleep after | Select | 1, 2, 3, 5, 10, 15, 30 min, or Never. Footnote: "Asleep, the camera takes about a second longer to shoot." When it's at or above "Turn off after": "The camera turns off before it would sleep." |
 | | Turn off after | Select | 1, 2, 5, 10, 15, 20, 30, 45, 60 min without use |
 | | Battery saver | Toggle, with a status line: "On" · "On because the battery is low" (the toggle shows on; turning it off clears the automatic saver, §8.9) · "Off" | Footnote: "Sleeps after 1 min, turns off after 5, and stops sharing after 5 min." |
 | | Turn on at 20% | Toggle (the level follows §8.9 when the shutdown level is high) | On by default |
@@ -2156,7 +2162,7 @@ Every message lives in `strings.js` (and in the templates for server-rendered te
 | `share.stop` | — | — | ✓ | |
 | `share.activity` | — | — | ✓ | |
 | `update.check` | — | `current`, `latest` | ✓ | GitHub API, only while sharing at home |
-| `update.start` | `version` | — | ✓ | §16.1. Refused unless sharing at home and charging or above 30% |
+| `update.start` | `version` | — | ✓ | §16.1. Refused unless sharing at home and charging or above 30%, and unless `version` is a release number like `1.0.5`, newer than the camera's |
 | `update.report` | `state`, `step`, `message` | — | | From `update.sh` (§16.1): sets `update_running` and the step shown in the gallery |
 | `selftest.get` / `selftest.run` | — | Results per check | ✓ | §17; the setup check in §11.4.6 |
 | `power.button` | — | `action` (`turn_on`, `shutdown`, `deferred`, `ignored`) | | From `inkstant-ctl power-button`; `deferred` during a software update (§8.2) |
@@ -2431,8 +2437,8 @@ Each measure is specified in the section listed; the savings are estimates until
 | Measure | Saves (estimate) | Costs | Status | § |
 |---|---|---|---|---|
 | The Pi fully unpowered when off (PiSugar delayed power cut, then hibernate) | Everything but the PiSugar's standby | Nothing | ✅ decided | 13.4 |
-| **Sleep** after 5 idle minutes (setting) | Most of the camera's ~250 mA while idle | About 1 s on the first shot after it | Decided 2026-10-15 | 8.8 |
-| Turn off after 10 idle minutes (setting) | All on-time after that | A full start (§1.5) for the next shot | Decided | 8.7 |
+| **Sleep** after 30 idle minutes (setting) | Most of the camera's ~250 mA while idle | About 1 s on the first shot after it | Decided 2026-10-15 | 8.8 |
+| Turn off after 60 idle minutes (setting) | All on-time after that | A full start (§1.5) for the next shot | Decided | 8.7 |
 | **Battery saver**, by hand or by itself at 20% | Shorter sleep and turn-off times, the lowest frame rate, sharing stops sooner | About 0.5 s slower refocusing (none while the normal rate is also 5 fps); more first shots wait for a wake | Decided 2026-10-15 | 8.9 |
 | Slideshow wakes skip the camera, Wi-Fi and heavy imports, with a 120 s cap | Seconds and current per wake | Nothing | 📐 | 8.11 |
 | A slideshow wake with no module on turns off at once, not at the 120 s cap | About 120 s of on-time per wake while the camera is put away with its print off | A print slid on during that wake waits for the next one | Decided 2026-11-27 | 8.11 |
@@ -2457,7 +2463,7 @@ Each would save current only while the camera is on. The cost is in seconds, or 
 
 | Saving | Saves | Added delay | Other cost | Status |
 |---|---|---|---|---|
-| **Camera standby:** stop the stream when idle; restart it at the next press | Most of the camera's ~250 mA while idle | About 1 s. Restart and first frame take about 0.3 to 0.5 s; the sensor is powered down 5 s after the stream stops ✅. Then focus waits for its frame checks, and exposure and color carry on at their tuned pace | If the press didn't wait for focus, the photo would be quick but could be blurred | **Adopted as sleep** after 5 min (2026-10-15), waiting for focus |
+| **Camera standby:** stop the stream when idle; restart it at the next press | Most of the camera's ~250 mA while idle | About 1 s. Restart and first frame take about 0.3 to 0.5 s; the sensor is powered down 5 s after the stream stops ✅. Then focus waits for its frame checks, and exposure and color carry on at their tuned pace | If the press didn't wait for focus, the photo would be quick but could be blurred | **Adopted as sleep** after 5 min (2026-10-15; 30 min since 2026-12-13), waiting for focus |
 | **Lower frame rate:** 2 fps instead of 5 | Unknown: part of the camera's draw | Up to 0.3 s more shutter delay, 0.15 s on average. Refocusing takes about 2.5 s instead of 1 s | Exposure and color settle 2.5 times slower too | Not adopted. The battery saver uses 5 fps, the slowest rate tested |
 | **Idle step-down:** drop to 1 or 2 fps after 30 s without a press; back to the normal rate at the press | Unknown | Up to 0.5 to 1 s more on the first shot after a pause, the most common shot | Focus tracks slowly while idle, so that first shot is the likeliest to be soft | Not adopted; sleep does the same job better |
 | **Small stream, switch to full resolution at each press** | The ISP and memory traffic for 3 MP frames instead of 12 MP | About 0.3 to 1 s per photo: stop, reconfigure, restart and wait for a full-resolution frame, then switch back. No measurement found for this camera; Arducam's 64 MP camera took about 3 s on a Pi 5 ✅ ([forum](https://forum.arducam.com/t/64mp-still-capture-with-preview-on-pi-5-why-so-much-delay-when-using-switch-mode/6770)) | About 20 MB more camera memory to keep both set-ups allocated; otherwise every switch reallocates about 69 MB, which Picamera2 warns can fragment memory ✅ [picamera2.py](https://github.com/raspberrypi/picamera2/blob/v0.3.38/picamera2/picamera2.py) | Not adopted |
@@ -2760,6 +2766,7 @@ From the gallery's settings page, at home only (decided 2026-10-15):
    - `update_running` is set (§8.1). The light shows wait, and BTN is refused (taps and holds), so nothing stops sharing mid-download.
    - PWR is deferred: the camera turns off when the update finishes, instead of restarting (§8.2, §8.13).
 3. **Start:** `update.start` runs `systemd-run --unit=inkstant-update --collect -p RuntimeMaxSec=1800 /opt/inkstant/current/install/update.sh <version>`, so the update survives the camera app being stopped, and gives up after 30 minutes.
+   - The version becomes part of the download URL, so `update.start` takes only a release number (digits and two dots) newer than the camera's, and `update.sh` checks the form again. curl resolves `../` in a URL, so anything else could fetch another repository's release, whose own SHA256SUMS would pass (fixed 2026-12-13). A newer-only rule also stops a downgrade to an older release.
 4. **`update.sh`:**
    - Report each step with `inkstant-ctl update-report <state> <step>` (control command `update.report`, §12), shown in the gallery's "Updating" page (§11.4.9).
    - Download `inkstant.tar.gz` and `SHA256SUMS` over HTTPS and verify (step `downloading`).
@@ -2826,7 +2833,8 @@ From the gallery's settings page, at home only (decided 2026-10-15):
   - The gallery runs as `inkstant-web`, sandboxed by systemd, with read-only photos.
   - Every change goes through the control socket, which checks the caller's user and every argument (§12).
 - **Secrets:** home Wi-Fi passwords live only in root-only NetworkManager keyfiles. The hotspot password is in `settings.json` (root 0600), on the share screen and in the gallery's Settings.
-- **Updates:** HTTPS from GitHub plus SHA-256; signatures later (§16.1).
+- **Updates:** HTTPS from GitHub plus SHA-256, from this repository only: the version must be a plain release number newer than the camera's (§16.1). Signatures later.
+- **Logs download:** only the camera's services and the kernel, since anyone who can open the gallery can download it (§10.5).
 
 ## 19. Testing
 
@@ -2994,7 +3002,7 @@ The software's checks on real hardware, in M1 and M8 (§20), and the parts and c
 | A2 | Shoot five photos with no module, then put one on | Only the fifth develops (§1.4) |
 | A3 | Take the module off mid-develop, then put another on | The second module gets the same photo; no hang |
 | A4 | Long-press PWR while developing | Shuts down after the image is shown |
-| A5 | Leave it idle 10 minutes, once with the slideshow on and once off | Asleep at 5 min (the light stays solid); off at 10. Slideshow on: the last photo stays. Slideshow off: the screen turns white first, with the light blinking slowly until it's done |
+| A5 | Leave it idle an hour, once with the slideshow on and once off | Asleep at 30 min (the light stays solid); off at 60. Slideshow on: the last photo stays. Slideshow off: the screen turns white first, with the light blinking slowly until it's done |
 | A6 | Slideshow at 5 min on battery overnight | One change per interval, none in quiet hours; the battery matches the estimate |
 | A7 | Share away: join by QR, open the gallery, save one photo, download a ZIP | Works on iPhone and Android |
 | A8 | Share at home | QR with the home IP opens the gallery; the clock syncs |

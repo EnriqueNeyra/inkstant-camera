@@ -40,6 +40,7 @@ CTL_COMMAND = "/usr/local/bin/inkstant-ctl power-button"
 INSERT_SETTLE = 0.3
 WAKE_TIMEOUT = 120.0
 SHUTDOWN_DISPLAY_WAIT = 30.0
+SHUTDOWN_CAPTURE_WAIT = 20.0
 SHARE_START_WAIT = 90.0
 TAP_ECHO = 0.5  # s: the same BTN tap read by both the camera and pisugar-server
 ERROR_TEXT = {
@@ -398,39 +399,45 @@ class CameraApp:
 
     async def _do_capture(self, press_ns: int, taken: datetime | None) -> None:
         try:
-            while self.camera_state == "waking":  # a module insertion is already waking it
-                await asyncio.sleep(0.05)
-            wake_first = self.camera_state == "asleep"
-            if wake_first:
-                self.camera_state = "waking"
-                self.update_led()
-            if self.camera_state not in ("ready", "fallback", "waking"):
-                raise RuntimeError(f"camera is {self.camera_state}")
-            result = await self.capture.capture(press_ns, taken, wake_first, self.running_fps())
-            if wake_first:
-                self.camera_state = "ready"
-                self.last_camera_use = self.clock()
+            # The camera and the save fail differently, so each has its own handler: a stalled
+            # stream raises TimeoutError, which is an OSError, and must restart the camera.
+            try:
+                while self.camera_state == "waking":  # a module insertion is already waking it
+                    await asyncio.sleep(0.05)
+                wake_first = self.camera_state == "asleep"
+                if wake_first:
+                    self.camera_state = "waking"
+                    self.update_led()
+                if self.camera_state not in ("ready", "fallback", "waking"):
+                    raise RuntimeError(f"camera is {self.camera_state}")
+                result = await self.capture.capture(press_ns, taken, wake_first, self.running_fps())
+                if wake_first:
+                    self.camera_state = "ready"
+                    self.last_camera_use = self.clock()
+            except Exception as e:
+                self.log(f"capture: {e!r}")
+                self.errors.set("camera", f"Camera problem: {e}")
+                self.camera_state = "failed"
+                with contextlib.suppress(Exception):
+                    await self.capture.close()
+                self.camera_state = "off"
+                self.spawn(self.start_camera())
+                return
             seq = max(self.state.next_seq, self.store.max_seq() + 1)
             pid = store.make_id(seq, taken)
-            await self.in_io(self.store.commit, pid, result.epd, result.thumb, result.jpeg, result.print_png)
+            try:
+                await self.in_io(self.store.commit, pid, result.epd, result.thumb, result.jpeg, result.print_png)
+            except OSError as e:
+                if e.errno == errno.ENOSPC:
+                    self.storage = "full"
+                    self.errors.set("storage_full")
+                else:
+                    self.errors.set("storage", f"Couldn't save the photo: {e.strerror or e}")
+                self.log(f"capture: save failed: {e}")
+                return
             self.state.next_seq = seq + 1
             self.save_state()
             self.on_photo_committed(pid)
-        except OSError as e:
-            if e.errno == errno.ENOSPC:
-                self.storage = "full"
-                self.errors.set("storage_full")
-            else:
-                self.errors.set("storage", f"Couldn't save the photo: {e.strerror or e}")
-            self.log(f"capture: save failed: {e}")
-        except Exception as e:
-            self.log(f"capture: {e!r}")
-            self.errors.set("camera", f"Camera problem: {e}")
-            self.camera_state = "failed"
-            with contextlib.suppress(Exception):
-                await self.capture.close()
-            self.camera_state = "off"
-            self.spawn(self.start_camera())
         finally:
             self.capture_busy = False
             self.update_led()
@@ -564,6 +571,10 @@ class CameraApp:
     def queue_job(self, job: Job) -> str:
         if not self.module_present:
             return "no_module"
+        if self.lifecycle == SHUTTING_DOWN:
+            # Shutdown only finishes the screen update already running (and may whiten the
+            # screen itself); a photo saved now stays undeveloped for the next start.
+            return "shutting_down"
         if job.kind in (DEVELOP, SHOW):
             job.epd_path = self.store.epd_path(job.photo_id)
             if not job.epd_path.exists():
@@ -742,7 +753,7 @@ class CameraApp:
             try:
                 await self.pisugar.get("battery")
             except NoBoardError:
-                self._board_missing()
+                await self._board_missing()
                 return
             except PiSugarError:
                 pass  # ensure_settings says what's wrong
@@ -750,11 +761,17 @@ class CameraApp:
             for p in problems:
                 self.log(f"pisugar: {p}")
             await self._apply_charge_limit()
+            if self._watchdog_off:
+                return  # shutting down: the watchdog stays off
             try:
                 await self.in_io(self.hw.watchdog.enable)
             except Exception as e:
                 self.log(f"watchdog: {e}")
                 self.errors.set("pisugar", "Battery board not responding (watchdog)")
+                return
+            if self._watchdog_off:  # shutdown turned it off while this turned it on
+                with contextlib.suppress(Exception):
+                    await self.in_io(self.hw.watchdog.disable)
                 return
             self.pisugar_ready = True
             self.errors.clear("pisugar")
@@ -768,7 +785,7 @@ class CameraApp:
             level = await self.pisugar.battery()
             plugged = await self.pisugar.plugged()
         except NoBoardError:
-            self._board_missing()
+            await self._board_missing()
             return
         except PiSugarError as e:
             self.log(f"battery: {e}")
@@ -803,18 +820,26 @@ class CameraApp:
         else:
             self.low_count = 0
 
-    def _board_missing(self) -> None:
-        """No PiSugar on the Pi (a bench Pi on micro-USB): run as if plugged in, with no battery,
-        no watchdog, no BTN or power button through the board, and no timed wakes."""
+    async def _board_missing(self) -> None:
+        """pisugar-server answers "I2C not connected": no PiSugar on the Pi (a bench Pi on micro-USB),
+        or one powering the Pi with its I2C pins not touching. The two look the same, so the camera
+        runs with no battery level, watchdog, BTN, power button or timed wakes, shows the board
+        error, and keeps its on-battery limits: developer mode doesn't keep it on, and sharing
+        times out. The automatic battery saver goes off, since it follows a level it can't read."""
         if not self.no_board:
-            self.log("pisugar: no battery board; running on USB power")
+            self.log("pisugar: no battery board answering (I2C not connected)")
         self.no_board = True
-        self.plugged = True
+        self.plugged = False
         self.battery_readings = []
         self.battery_level = None
         self.battery_low = False
         self.low_count = 0
-        self.errors.clear("pisugar")
+        self.errors.set("pisugar")
+        if self.state.saver_auto_active or self.state.saver_auto_dismissed:
+            self.state.saver_auto_active = self.state.saver_auto_dismissed = False
+            self.save_state()
+            self.log("battery saver: automatic saver off")
+            await self.apply_saver()
 
     async def apply_saver(self) -> None:
         if self.camera_state in ("ready", "fallback"):
@@ -961,9 +986,13 @@ class CameraApp:
             else:
                 when = datetime.fromtimestamp(t).astimezone()
                 await self.pisugar.alarm_set(when)
-                enabled, armed = await self.pisugar.alarm_read()
-                self.log(f"slideshow: next wake {when.isoformat(timespec='seconds')} (read back {enabled}, {armed})")
-                self.state.next_wake_utc = t
+                self.state.next_wake_utc = t  # set, so a wake at t is a timed one
+                try:
+                    enabled, armed = await self.pisugar.alarm_read()
+                    readback = f"read back {enabled}, {armed}"
+                except PiSugarError as e:
+                    readback = f"couldn't read it back: {e}"
+                self.log(f"slideshow: next wake {when.isoformat(timespec='seconds')} ({readback})")
             self.wake_armed = True
         except PiSugarError as e:
             self.log(f"slideshow: couldn't arm the wake: {e}")
@@ -1160,12 +1189,34 @@ class CameraApp:
             self._shutdown_task = self.spawn(self._shutdown(reason, reboot))
 
     async def _shutdown(self, reason: str, reboot: bool = False) -> None:
+        """The shutdown sequence (§8.13). Whatever fails in it, the camera still turns off: left on
+        it would drain the battery, and with the watchdog on the PiSugar would cut its power."""
+        try:
+            await self._shutdown_steps(reason, reboot)
+        except Exception as e:
+            self.log(f"shutdown: {e!r}; turning off anyway")
+            self._watchdog_off = True
+            with contextlib.suppress(Exception):
+                await self.in_io(self.hw.watchdog.disable)
+            with contextlib.suppress(Exception):
+                self.led.set_steady("off")
+            if not self.external_stop:
+                with contextlib.suppress(Exception):
+                    await self.in_io(self.hw.system.reboot if reboot else self.hw.system.poweroff)
+        finally:
+            self._stopped.set()
+
+    async def _shutdown_steps(self, reason: str, reboot: bool) -> None:
         if self.power_after_update and reason == "update":
             reason, reboot = "power_button", False
         self.log(f"shutdown: {reason}{' (reboot)' if reboot else ''}")
         previous = self.lifecycle
         self.lifecycle = SHUTTING_DOWN
         start = self.clock()
+        # 1: let a photo being taken save first, so it isn't cut off by the power going.
+        deadline = self.clock() + SHUTDOWN_CAPTURE_WAIT
+        while self.capture_busy and self.clock() < deadline:
+            await asyncio.sleep(0.05)
         # 2: let a running screen update finish (up to 30 s), drop the pending one.
         self.pending_job = None
         if self.display_job is not None:
@@ -1237,7 +1288,6 @@ class CameraApp:
                 await self.in_io(self.hw.system.reboot)
             else:
                 await self.in_io(self.hw.system.poweroff)
-        self._stopped.set()
 
     # Rebuilding screen images ------------------------------------------------------------------------------
     def _queue_rebuild(self, pid: str) -> None:
@@ -1613,8 +1663,10 @@ class CameraApp:
             raise ipc.IpcError("battery", "Charge the camera, or wait until it's above 30%.")
         if self.update_running:
             raise ipc.IpcError("busy", "An update is already running.")
-        if not isinstance(target, str) or not target:
+        if not update.valid(target):
             raise ipc.IpcError("invalid", "Which version?")
+        if not update.newer(target, version.VERSION):
+            raise ipc.IpcError("invalid", f"The camera already has {version.VERSION}.")
         cmd = update.start_command(target, str(self.paths.opt / "current"))
         res = await self.in_io(lambda: __import__("subprocess").run(cmd, capture_output=True, text=True, timeout=20))
         if res.returncode != 0:

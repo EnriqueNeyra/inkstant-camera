@@ -7,7 +7,7 @@ let lastStatus = null;
 
 const OPTIONS = {
   "slideshow.interval_min": [5, 10, 15, 30, 60, 120, 180, 360, 720, 1440],
-  sleep_min: [1, 2, 3, 5, 10, 15, null],
+  sleep_min: [1, 2, 3, 5, 10, 15, 30, null],
   auto_off_min: [1, 2, 5, 10, 15, 20, 30, 45, 60],
   share_timeout_min: [5, 10, 15, 20, 30, 45, 60],
   low_battery_shutdown_pct: [4, 5, 8, 10, 15, 20],

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import io
+import subprocess
 import sys
 import tarfile
 import time
@@ -21,8 +22,26 @@ INCLUDE = ["VERSION", "LICENSE", "README.md", "src", "bin", "system", "install",
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache"}
 
 
+def tracked_files() -> set[str] | None:
+    """The files git tracks, so a build in a working copy leaves out untracked ones (local test
+    scripts, .DS_Store). None outside a git checkout: then everything is packed."""
+    try:
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {f for f in out.decode().split("\0") if f}
+
+
+TRACKED = tracked_files()
+TRACKED_DIRS = None if TRACKED is None else {str(Path(f).parents[i]) for f in TRACKED
+                                              for i in range(len(Path(f).parents) - 1)}
+
+
 def add_tree(tar: tarfile.TarFile, path: Path, arc: str) -> None:
     if any(p in SKIP_PARTS for p in path.parts) or path.suffix == ".pyc" or path.name == "_build.py":
+        return
+    rel = str(path.relative_to(ROOT))
+    if TRACKED is not None and rel not in (TRACKED_DIRS if path.is_dir() else TRACKED):
         return
     if path.is_dir():
         info = tar.gettarinfo(str(path), arc)

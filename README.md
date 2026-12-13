@@ -42,6 +42,8 @@ No soldering and no wiring: the boards plug into each other, and the camera conn
 | **Magnets** (optional) | [6 × 2 mm discs](https://link.amazon/B0evoHkTf), 8 for each display, to stick it on the fridge |
 | **Case** | 3D-printed, from the [Inkstant Camera Build Plans](https://syntropylabs.io/products/inkstant-camera-build-plans) |
 
+As an Amazon Associate I earn from qualifying purchases.
+
 ---
 
 ## Build it
